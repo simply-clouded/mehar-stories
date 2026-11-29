@@ -18,7 +18,9 @@ W, H = 600, 600  # every picture is a square; the page puts the words underneath
 # Mehar's look, drawn from her family's reference photos (the photos themselves are
 # never stored in this repository): a round face with rosy cheeks and a wide smile,
 # big dark eyes, a chin-length dark-brown bob lighter at the tips with a long
-# side-swept fringe and a pearl clip, a red pinafore over a white collared blouse.
+# side-swept fringe and a pearl clip. Her clothes change from story to story (see
+# _outfit and OUTFITS below; the red pinafore is the default) and so does her face
+# (see MOODS).
 MEHAR = {
     "skin": "#f1c6a3",
     "skin_shade": "#d9a07c",
@@ -170,31 +172,113 @@ def _defs_mehar():
 
 
 def _eye(x, kind, c):
+    """One eye centred at (x, -148). kind: open | happy | closed | wide | squeeze | down."""
     ink = c["lash"]
+    side = 1 if x > 0 else -1
     if kind == "closed":
         return (f'<path d="M{x-7},-148 Q{x},-141 {x+7},-148" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
                 f'<path d="M{x+6},-147 l3,1.5 M{x-6},-147 l-3,1.5" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>')
     if kind == "happy":
         return (f'<path d="M{x-7.5},-145 Q{x},-155 {x+7.5},-145" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
                 f'<path d="M{x+7},-147 l3,-2" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>')
-    side = 1 if x > 0 else -1
-    return (f'<ellipse cx="{x}" cy="-148" rx="7.2" ry="8" fill="#ffffff"/>'
-            f'<ellipse cx="{x+0.6}" cy="-147.4" rx="5.6" ry="6.6" fill="{c["iris"]}"/>'
-            f'<circle cx="{x+0.6}" cy="-147.2" r="3.1" fill="#120a06"/>'
-            f'<circle cx="{x+2.6}" cy="-150.2" r="2" fill="#fff"/>'
-            f'<circle cx="{x-1.6}" cy="-144.6" r="0.9" fill="#fff" opacity="0.8"/>'
-            f'<path d="M{x-8},-148.5 Q{x},-158.5 {x+8},-148.5" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
+    if kind == "squeeze":   # scrunched-up laughing eyes, > <
+        tip, back = (x + 5, x - 5) if side < 0 else (x - 5, x + 5)
+        return (f'<path d="M{back},-154 L{tip},-148 L{back},-142" fill="none" stroke="{ink}" stroke-width="3" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>')
+    if kind == "wide":      # big round surprised eyes
+        return (f'<ellipse cx="{x}" cy="-149" rx="8.2" ry="9.6" fill="#ffffff"/>'
+                f'<ellipse cx="{x+0.4}" cy="-148.4" rx="5.4" ry="6.4" fill="{c["iris"]}"/>'
+                f'<circle cx="{x+0.4}" cy="-148.2" r="2.8" fill="#120a06"/>'
+                f'<circle cx="{x+2.4}" cy="-151.4" r="2.1" fill="#fff"/>'
+                f'<circle cx="{x-1.6}" cy="-145.4" r="1" fill="#fff" opacity="0.85"/>'
+                f'<path d="M{x-9},-150.5 Q{x},-163 {x+9},-150.5" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
+                f'<path d="M{x+side*8.5},-153 l{side*3.4},-2.8" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>')
+    eye = (f'<ellipse cx="{x}" cy="-148" rx="7.2" ry="8" fill="#ffffff"/>'
+           f'<ellipse cx="{x+0.6}" cy="-147.4" rx="5.6" ry="6.6" fill="{c["iris"]}"/>'
+           f'<circle cx="{x+0.6}" cy="-147.2" r="3.1" fill="#120a06"/>'
+           f'<circle cx="{x+2.6}" cy="-150.2" r="2" fill="#fff"/>'
+           f'<circle cx="{x-1.6}" cy="-144.6" r="0.9" fill="#fff" opacity="0.8"/>')
+    if kind == "down":      # heavy lids, looking down: sad, sleepy or thinking hard
+        return (eye.replace('cy="-147.4"', 'cy="-145.6"').replace('cy="-147.2"', 'cy="-145"')
+                .replace('cy="-150.2"', 'cy="-147.6"')
+                + f'<path d="M{x-8.5},-157 L{x+8.5},-157 L{x+8.5},-148.5 Q{x},-152.5 {x-8.5},-148.5 Z" fill="{c["skin"]}"/>'
+                f'<path d="M{x-8},-148.5 Q{x},-152.5 {x+8},-148.5" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
+                f'<path d="M{x+side*7.5},-149.5 l{side*3},-1" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>')
+    return (eye + f'<path d="M{x-8},-148.5 Q{x},-158.5 {x+8},-148.5" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
             f'<path d="M{x+side*7.5},-150 l{side*3.2},-2.4" stroke="{ink}" stroke-width="1.6" stroke-linecap="round"/>')
 
 
-def mehar_head(eyes="open", mouth="smile", look=0, hair="bob"):
+# Her faces. Each mood is just a handy bundle of eyes, mouth, brows and extras; pass
+# eyes=/mouth=/brows= yourself to mix your own. A story should show several of them.
+MOODS = {
+    "happy":      dict(eyes="open", mouth="smile"),
+    "joy":        dict(eyes="happy", mouth="open", blush=True),
+    "laugh":      dict(eyes="squeeze", mouth="grin", blush=True),
+    "cheeky":     dict(eyes="wink", mouth="tongue"),            # the tongue-out giggle
+    "surprised":  dict(eyes="wide", mouth="oh", brows="up"),
+    "amazed":     dict(eyes="wide", mouth="open", brows="up", sparkle=True),
+    "curious":    dict(eyes="open", mouth="hmm", brows="up", look=3),
+    "thinking":   dict(eyes="down", mouth="hmm", brows="up", look=4, think=True),
+    "worried":    dict(eyes="open", mouth="wobbly", brows="worried"),
+    "scared":     dict(eyes="wide", mouth="wobbly", brows="worried", sweat=True),
+    "sad":        dict(eyes="down", mouth="frown", brows="worried", tear=True),
+    "cross":      dict(eyes="open", mouth="pout", brows="cross", blush=True),
+    "determined": dict(eyes="open", mouth="brave", brows="cross"),
+    "shy":        dict(eyes="happy", mouth="soft", blush=True, look=-3),   # the sideways smile
+    "proud":      dict(eyes="happy", mouth="smile", brows="up", blush=True),
+    "sleepy":     dict(eyes="down", mouth="yawn"),
+    "asleep":     dict(eyes="closed", mouth="soft"),
+}
+
+
+def _brow(ex, kind, c):
+    """Her one visible brow (the fringe covers the other)."""
+    a, m, b = {"soft": (-162, -165.5, -162), "up": (-168, -172, -168),
+               "worried": (-167, -166, -161.5), "cross": (-158.5, -162.5, -164)}.get(kind, (-162, -165.5, -162))
+    return (f'<path d="M{ex-6},{a} Q{ex},{m} {ex+6},{b}" fill="none" stroke="{c["hair"]}" '
+            f'stroke-width="2" stroke-linecap="round" opacity="0.85"/>')
+
+
+def _hat(kind, c):
+    if kind == "crown":
+        return ('<path d="M-22,-186 L-24,-210 L-12,-198 L0,-216 L12,-198 L24,-210 L22,-186 Z" fill="#ffd23f" stroke="#d9a520" stroke-width="2"/>'
+                '<circle cx="0" cy="-196" r="3.5" fill="#ef5350"/><circle cx="-14" cy="-192" r="2.4" fill="#3f7be8"/><circle cx="14" cy="-192" r="2.4" fill="#4cbf6b"/>')
+    if kind == "tiara":
+        return ('<path d="M-30,-180 Q0,-196 30,-180" fill="none" stroke="#e8e3f5" stroke-width="4" stroke-linecap="round"/>'
+                f'<path d="{star_path(0, -198, 8)}" fill="#fff3a8" stroke="#e6c84a" stroke-width="1.2"/>'
+                '<circle cx="-15" cy="-188" r="2.6" fill="#ff9ec4"/><circle cx="15" cy="-188" r="2.6" fill="#9fd8ff"/>')
+    if kind == "bobble":   # woolly hat for snowy worlds
+        return ('<path d="M-46,-162 C-48,-206 48,-206 46,-162 Z" fill="#e2445c"/>'
+                '<rect x="-49" y="-170" width="98" height="14" rx="7" fill="#ffffff"/>'
+                '<path d="M-30,-190 l8,10 M-12,-198 l6,12 M8,-198 l-4,12 M26,-190 l-8,10" stroke="#c0304a" stroke-width="3" stroke-linecap="round"/>'
+                '<circle cx="0" cy="-206" r="11" fill="#ffffff"/>')
+    if kind == "sunhat":   # straw explorer hat
+        return ('<ellipse cx="0" cy="-178" rx="64" ry="12" fill="#e9c66f" stroke="#c9a24a" stroke-width="2"/>'
+                '<path d="M-34,-180 C-34,-212 34,-212 34,-180 Z" fill="#f0d27e" stroke="#c9a24a" stroke-width="2"/>'
+                '<rect x="-34" y="-190" width="68" height="8" fill="#4cbf6b"/>')
+    if kind == "flower":   # a flower tucked over her ear
+        return ''.join(f'<circle cx="{44 + 7*math.cos(a)}" cy="{-168 + 7*math.sin(a)}" r="5.5" fill="#ff7fb6"/>'
+                       for a in (0, 1.26, 2.51, 3.77, 5.03)) + '<circle cx="44" cy="-168" r="3.6" fill="#ffd23f"/>'
+    return ""
+
+
+def mehar_head(eyes="open", mouth="smile", look=0, hair="bob", brows="soft", blush=False,
+               tear=False, sweat=False, sparkle=False, think=False, hat=None):
     """Mehar's head, centred near (0, -150).
 
     Drawn from her family's photos: a round face with full rosy cheeks and a wide
     smile, big dark eyes with lashes, and a chin-length bob in dark brown that turns
     lighter at the tips, parted on one side with a long fringe swept across, and a
-    pearl-white hair clip. hair="bun" adds the little top bun with a bow she
-    sometimes wears; hair="sprout" the tied-up "palm tree" from when she was small.
+    pearl-white hair clip.
+
+    eyes:  open | happy | closed | wide | squeeze | down | wink
+    mouth: smile | soft | open | oh | yawn | grin | tongue | hmm | frown | wobbly | pout | brave
+    brows: soft | up | worried | cross
+    hair:  bob | bun (top bun with a white bow) | sprout (the tied-up "palm tree") |
+           pigtails (two little bunches with pink bows) | headband (white frilly band)
+    hat:   None | crown | tiara | bobble | sunhat | flower | space (a glass astronaut helmet)
+    extras: blush, tear, sweat (a worried drop), sparkle (wonder), think (a little
+           thought bubble).
     """
     c = MEHAR
     hc = "url(#mehar-hair)"
@@ -208,6 +292,12 @@ def mehar_head(eyes="open", mouth="smile", look=0, hair="bob"):
         p.append(f'<path d="M0,-188 C-3,-198 -10,-203 -16,-208 M0,-188 C-1,-200 -1,-208 2,-216 M0,-188 C3,-199 9,-204 16,-206" '
                  f'fill="none" stroke="{c["hair"]}" stroke-width="4.5" stroke-linecap="round"/>'
                  f'<ellipse cx="0" cy="-189" rx="7" ry="4.5" fill="{c["tie"]}"/>')
+    elif hair == "pigtails":
+        for sx in (-1, 1):
+            p.append(f'<path d="M{sx*24},-188 C{sx*28},-198 {sx*34},-203 {sx*41},-204 M{sx*24},-188 C{sx*31},-193 {sx*38},-193 {sx*44},-190 '
+                     f'M{sx*24},-188 C{sx*24},-198 {sx*27},-205 {sx*31},-210" fill="none" stroke="{c["hair"]}" stroke-width="6" stroke-linecap="round"/>'
+                     f'<path d="M{sx*24},-188 l{sx*-10},-8 l0,14 z M{sx*24},-188 l{sx*10},-9 l1,14 z" fill="#ff9ec4" stroke="#f27aa6" stroke-width="1"/>'
+                     f'<circle cx="{sx*24}" cy="-188" r="3.6" fill="#ff9ec4" stroke="#f27aa6" stroke-width="1"/>')
     p += [
         # the bob behind the face, ends flicking out at the chin
         f'<path d="M-46,-148 C-50,-198 50,-202 46,-148 C46,-130 48,-118 55,-109 C45,-104 37,-108 33,-114 L-33,-114 '
@@ -225,14 +315,23 @@ def mehar_head(eyes="open", mouth="smile", look=0, hair="bob"):
         f'<path d="M-26,-184 C-36,-176 -42,-162 -43,-146 M28,-186 C38,-176 43,-160 43,-140 M4,-189 C-8,-186 -20,-178 -28,-168" '
         f'fill="none" stroke="{c["hair_shine"]}" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>',
         # pearl hair clip
-        f'<rect x="16" y="-184" width="24" height="7" rx="3.5" fill="#fffaf0" stroke="#e2d6c2" stroke-width="1" transform="rotate(28 28 -180)"/>' if hair == "bob" else "",
+        f'<rect x="16" y="-184" width="24" height="7" rx="3.5" fill="#fffaf0" stroke="#e2d6c2" stroke-width="1" transform="rotate(28 28 -180)"/>'
+        if hair == "bob" and hat not in ("bobble", "sunhat") else "",
+        # white frilly headband, like the one from her baby photos
+        ('<path d="M-44,-160 C-40,-200 40,-200 44,-160" fill="none" stroke="#e8e0d4" stroke-width="10" stroke-linecap="round"/>'
+         '<path d="M-44,-160 C-40,-200 40,-200 44,-160" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 4"/>'
+         '<circle cx="-30" cy="-186" r="5" fill="#ffffff" stroke="#e8e0d4"/><circle cx="-38" cy="-178" r="4" fill="#ffffff" stroke="#e8e0d4"/>')
+        if hair == "headband" else "",
         # cheeks, brows, nose
-        f'<ellipse cx="-21" cy="-131" rx="8.5" ry="6.5" fill="{c["cheek"]}" opacity="0.45"/>',
-        f'<ellipse cx="21" cy="-131" rx="8.5" ry="6.5" fill="{c["cheek"]}" opacity="0.45"/>',
-        f'<path d="M{ex-6},-162 Q{ex},-165.5 {ex+6},-162" fill="none" stroke="{c["hair"]}" stroke-width="2" stroke-linecap="round" opacity="0.85"/>',
+        f'<ellipse cx="-21" cy="-131" rx="{10 if blush else 8.5}" ry="{7.5 if blush else 6.5}" fill="{c["cheek"]}" opacity="{0.7 if blush else 0.45}"/>',
+        f'<ellipse cx="21" cy="-131" rx="{10 if blush else 8.5}" ry="{7.5 if blush else 6.5}" fill="{c["cheek"]}" opacity="{0.7 if blush else 0.45}"/>',
+        _brow(ex, brows, c),
         f'<path d="M-2.6,-136.5 Q0,-133.8 2.6,-136.5" fill="none" stroke="{c["skin_shade"]}" stroke-width="2.4" stroke-linecap="round"/>',
-        _eye(-ex, eyes, c), _eye(ex, eyes, c),
     ]
+    if eyes == "wink":
+        p += [_eye(-ex, "happy", c), _eye(ex, "open", c)]
+    else:
+        p += [_eye(-ex, eyes, c), _eye(ex, eyes, c)]
     if mouth == "smile":   # her wide, toothy smile
         p.append('<path d="M-12.5,-127 Q0,-109 12.5,-127 Q0,-123.5 -12.5,-127 Z" fill="#7a2f2a"/>'
                  '<path d="M-8.5,-125.6 Q0,-123.4 8.5,-125.6 L7.5,-122.6 Q0,-121.2 -7.5,-122.6 Z" fill="#fff"/>'
@@ -245,16 +344,56 @@ def mehar_head(eyes="open", mouth="smile", look=0, hair="bob"):
         p.append('<ellipse cx="0" cy="-122" rx="5.5" ry="7" fill="#7a2f2a"/>')
     elif mouth == "oh":
         p.append('<circle cx="0" cy="-123" r="4" fill="#7a2f2a"/>')
+    elif mouth == "grin":    # a big laugh
+        p.append('<path d="M-15,-129 Q0,-102 15,-129 Q0,-125 -15,-129 Z" fill="#7a2f2a"/>'
+                 '<path d="M-10.5,-127.6 Q0,-125 10.5,-127.6 L9.5,-123.8 Q0,-122.2 -9.5,-123.8 Z" fill="#fff"/>'
+                 '<ellipse cx="0" cy="-113.5" rx="6.5" ry="3.6" fill="#ff8d8d"/>')
+    elif mouth == "tongue":  # cheeky, tongue poking out
+        p.append('<path d="M-11,-126 Q0,-117 11,-126" fill="none" stroke="#6a2f22" stroke-width="2.6" stroke-linecap="round"/>'
+                 '<path d="M-6,-122 Q-6,-110 0,-110 Q6,-110 6,-122 Z" fill="#ff7f8a" stroke="#d65a66" stroke-width="1.2"/>'
+                 '<path d="M0,-120 L0,-114" stroke="#d65a66" stroke-width="1.2" stroke-linecap="round"/>')
+    elif mouth == "hmm":     # a little sideways mouth
+        p.append('<path d="M-2,-123 Q4,-121 9,-126" fill="none" stroke="#6a2f22" stroke-width="2.6" stroke-linecap="round"/>')
+    elif mouth == "frown":
+        p.append('<path d="M-8,-119 Q0,-127 8,-119" fill="none" stroke="#6a2f22" stroke-width="2.6" stroke-linecap="round"/>')
+    elif mouth == "wobbly":
+        p.append('<path d="M-10,-122 q2.5,-3 5,0 t5,0 t5,0 t5,0" fill="none" stroke="#6a2f22" stroke-width="2.4" stroke-linecap="round"/>')
+    elif mouth == "pout":
+        p.append('<ellipse cx="0" cy="-121" rx="5" ry="3.6" fill="#d9636b"/><path d="M-3,-121.5 L3,-121.5" stroke="#9c3b40" stroke-width="1.2"/>')
+    elif mouth == "brave":   # lips pressed, one corner up: "I can do this"
+        p.append('<path d="M-9,-123 Q0,-120 10,-127" fill="none" stroke="#6a2f22" stroke-width="2.8" stroke-linecap="round"/>')
+    if tear:
+        p.append(f'<path d="M{ex+3},-139 Q{ex-1},-131 {ex+3},-128 Q{ex+7},-131 {ex+3},-139 Z" fill="#8fd3ff" stroke="#5fb6ee" stroke-width="1"/>')
+    if sweat:
+        p.append('<path d="M40,-176 Q34,-166 40,-162 Q46,-166 40,-176 Z" fill="#8fd3ff" stroke="#5fb6ee" stroke-width="1"/>')
+    if sparkle:
+        p += [f'<path d="{star_path(-58, -182, 7, 4, 0.35)}" fill="#ffe680"/>',
+              f'<path d="{star_path(60, -176, 9, 4, 0.35)}" fill="#ffe680"/>',
+              f'<path d="{star_path(52, -206, 5, 4, 0.35)}" fill="#ffffff"/>']
+    if think:
+        p.append('<circle cx="46" cy="-196" r="4" fill="#ffffff" opacity="0.9"/><circle cx="56" cy="-210" r="6" fill="#ffffff" opacity="0.9"/>'
+                 '<ellipse cx="76" cy="-232" rx="18" ry="13" fill="#ffffff" opacity="0.9"/>'
+                 '<text x="76" y="-226" font-size="18" text-anchor="middle" font-family="sans-serif" fill="#6a5acd">?</text>')
+    if hat == "space":   # glass helmet goes over everything
+        p.append('<circle cx="0" cy="-152" r="66" fill="#bfe6ff" opacity="0.22" stroke="#e6f6ff" stroke-width="5"/>'
+                 '<path d="M-44,-190 Q-30,-208 -8,-212" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>')
+    else:
+        p.append(_hat(hat, c))
     return "".join(p)
 
 
-def _arm(x1, y1, x2, y2, sleeve):
+def _arm(x1, y1, x2, y2, sleeve, edge=None, long=False, hand=None, cuff=None):
     c = MEHAR
-    mx, my = x1 + (x2 - x1) * 0.38, y1 + (y2 - y1) * 0.38
-    return (f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{c["skin"]}" stroke-width="10" stroke-linecap="round"/>'
-            f'<circle cx="{x2}" cy="{y2}" r="6.5" fill="{c["skin"]}"/>'
-            f'<path d="M{x1},{y1} L{mx:.1f},{my:.1f}" stroke="{c["blouse_line"]}" stroke-width="17" stroke-linecap="round"/>'
-            f'<path d="M{x1},{y1} L{mx:.1f},{my:.1f}" stroke="{sleeve}" stroke-width="15" stroke-linecap="round"/>')
+    reach = 0.86 if long else 0.38
+    mx, my = x1 + (x2 - x1) * reach, y1 + (y2 - y1) * reach
+    out = (f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{c["skin"]}" stroke-width="10" stroke-linecap="round"/>'
+           f'<circle cx="{x2}" cy="{y2}" r="6.5" fill="{hand or c["skin"]}"/>')
+    if sleeve:
+        out += (f'<path d="M{x1},{y1} L{mx:.1f},{my:.1f}" stroke="{edge or c["blouse_line"]}" stroke-width="{14 if long else 17}" stroke-linecap="round"/>'
+                f'<path d="M{x1},{y1} L{mx:.1f},{my:.1f}" stroke="{sleeve}" stroke-width="{12 if long else 15}" stroke-linecap="round"/>')
+        if cuff:
+            out += f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="6.5" fill="{cuff}"/>'
+    return out
 
 
 def paintbrush(x, y, angle=-35, tip=PAINT["blue"], s=1):
@@ -265,57 +404,212 @@ def paintbrush(x, y, angle=-35, tip=PAINT["blue"], s=1):
             f'<path d="M-6,-80 Q0,-108 6,-80 Z" fill="{tip}"/></g>')
 
 
-def mehar(x, y, s=1, arms="down", eyes="open", mouth="smile", outfit="dress",
-          brush=None, look=0, flip=False, hair="bob", legs=True):
-    """Mehar standing, feet at (x, y). About 215*s pixels tall.
-
-    arms: down | wave | up | brush | hold (left hand out, to hold a friend's paw)
-    outfit: dress (red pinafore over a white puff-sleeve blouse) | pyjama
-    legs=False hides the legs (for riding Moti, sitting behind things).
-    """
+def _legs(leg, shoe, boots=False, bare=False, edge=None):
     c = MEHAR
-    pj = outfit == "pyjama"
-    sleeve = c["pyjama"] if pj else c["blouse"]
-    p = []
-    if legs:
-        if pj:
-            p.append(f'<rect x="-18" y="-46" width="14" height="42" rx="6" fill="{c["pyjama"]}"/>'
-                     f'<rect x="4" y="-46" width="14" height="42" rx="6" fill="{c["pyjama"]}"/>'
-                     f'<ellipse cx="-11" cy="-3" rx="10" ry="6" fill="{c["skin"]}"/><ellipse cx="11" cy="-3" rx="10" ry="6" fill="{c["skin"]}"/>')
-        else:
-            p.append(f'<rect x="-16" y="-46" width="10" height="42" rx="5" fill="{c["tights"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
+    fill = c["skin"] if bare else leg
+    line = f' stroke="{edge}" stroke-width="1.2"' if edge else ""
+    tall = (f'<rect x="-18" y="-24" width="14" height="22" rx="4" fill="{shoe}"/>'
+            f'<rect x="4" y="-24" width="14" height="22" rx="4" fill="{shoe}"/>') if boots else ""
+    return (f'<rect x="-16" y="-46" width="10" height="42" rx="5" fill="{fill}"{line}/>'
+            f'<rect x="6" y="-46" width="10" height="42" rx="5" fill="{fill}"{line}/>' + tall +
+            f'<path d="M-24,-2 Q-24,-12 -11,-12 Q0,-12 -1,-2 Z" fill="{shoe}"/>'
+            f'<path d="M24,-2 Q24,-12 11,-12 Q0,-12 1,-2 Z" fill="{shoe}"/>')
+
+
+# Her wardrobe. The first few are clothes from her family's photos; the rest are for
+# imaginary worlds. Each entry: legs, body (drawn over the legs), sleeve colour, sleeve
+# edge, long sleeves or not, and an optional cuff/glove colour.
+def _outfit(name):
+    c = MEHAR
+    if name == "pyjama":
+        stars = "".join(f'<path d="{star_path(dx, dy, 4)}" fill="#ffe680"/>'
+                        for dx, dy in ((-14, -60), (12, -78), (18, -52), (-6, -92), (-20, -82), (4, -56)))
+        return dict(legs=f'<rect x="-18" y="-46" width="14" height="42" rx="6" fill="{c["pyjama"]}"/>'
+                         f'<rect x="4" y="-46" width="14" height="42" rx="6" fill="{c["pyjama"]}"/>'
+                         f'<ellipse cx="-11" cy="-3" rx="10" ry="6" fill="{c["skin"]}"/><ellipse cx="11" cy="-3" rx="10" ry="6" fill="{c["skin"]}"/>',
+                    body=f'<path d="M-21,-108 Q0,-113 21,-108 L34,-42 Q0,-36 -34,-42 Z" fill="{c["pyjama"]}"/>' + stars,
+                    sleeve=c["pyjama"], edge=c["blouse_line"], long=False)
+    if name in ("kurta", "kurta_green"):
+        # festive kurta: red with white-and-gold print, or green with gold dots
+        red = name == "kurta"
+        base, dark, trim = ("#c62839", "#8f1c2a", "#fff3d6") if red else ("#2f7d3a", "#1f5a29", "#e8c45a")
+        dot_style = 'r="2.6" fill="#f6e7c4" stroke="#e8b04a" stroke-width="1"' if red else 'r="1.6" fill="#e8c45a"'
+        dots = "".join(f'<circle cx="{dx}" cy="{dy}" {dot_style}/>'
+                       for dx, dy in ((-10, -90), (10, -88), (-22, -66), (0, -70), (22, -64), (-30, -44), (-10, -46), (12, -44), (32, -42)))
+        return dict(legs=_legs(base, "#e0b040"),
+                    body=f'<path d="M-21,-108 Q0,-113 21,-108 L26,-80 L48,-30 Q0,-20 -48,-30 L-26,-80 Z" fill="{base}"/>'
+                         f'<path d="M-26,-80 Q0,-74 26,-80" fill="none" stroke="{trim}" stroke-width="3"/>'
+                         f'<path d="M-48,-30 Q0,-20 48,-30" fill="none" stroke="{trim}" stroke-width="4"/>'
+                         f'<path d="M-46,-35 Q0,-26 46,-35" fill="none" stroke="{dark}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+                         f'<path d="M-9,-109 Q0,-98 9,-109" fill="none" stroke="{trim}" stroke-width="3"/>' + dots,
+                    sleeve=base, edge=dark, long=True, cuff=trim)
+    if name == "coat":       # navy puffer coat and blue snow boots
+        quilt = "".join(f'<path d="M{-30 - i*3},{-92 + i*16} Q0,{-86 + i*16} {30 + i*3},{-92 + i*16}" fill="none" stroke="#16214d" stroke-width="2"/>' for i in range(4))
+        return dict(legs=_legs("#2a1f2e", "#2f6fe0", boots=True),
+                    body=f'<path d="M-24,-110 Q0,-116 24,-110 L38,-42 Q0,-34 -38,-42 Z" fill="#22336f"/>' + quilt +
+                         '<path d="M0,-110 L0,-38" stroke="#16214d" stroke-width="2.5"/>'
+                         '<path d="M-24,-112 Q0,-100 24,-112 L22,-104 Q0,-94 -22,-104 Z" fill="#3a4c8c"/>',
+                    sleeve="#22336f", edge="#16214d", long=True)
+    if name == "sweater":    # grey knit jumper with a white lace band and a bow
+        return dict(legs=_legs("#9da2aa", "#f4f1ea", edge="#868b93"),
+                    body='<path d="M-21,-108 Q0,-113 21,-108 L34,-42 Q0,-36 -34,-42 Z" fill="#aab0b8"/>'
+                         '<path d="M-28,-60 L30,-92" stroke="#ffffff" stroke-width="7" stroke-dasharray="4 2"/>'
+                         '<path d="M-33,-46 Q0,-40 33,-46" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="4 2"/>'
+                         '<path d="M2,-76 l-7,-4 v8 z M2,-76 l7,-4 v8 z" fill="#ffffff"/>'
+                         '<path d="M-8,-109 Q0,-103 8,-109" fill="none" stroke="#8d939b" stroke-width="3"/>',
+                    sleeve="#aab0b8", edge="#8d939b", long=True)
+    if name == "romper":     # pink summer romper with white straps
+        return dict(legs=_legs(c["skin"], "#ff8fb1", bare=True),
+                    body=f'<path d="M-20,-106 Q0,-110 20,-106 L30,-46 L4,-42 L0,-50 L-4,-42 L-30,-46 Z" fill="#f7b8c6"/>'
+                         + "".join(f'<path d="M{-24 - i},{-96 + i*10} L{24 + i},{-96 + i*10}" stroke="#fbd3dc" stroke-width="3"/>' for i in range(5))
+                         + '<path d="M-14,-106 L-16,-118 M14,-106 L16,-118" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>'
+                         '<path d="M-6,-104 l-6,-4 v8 z M-6,-104 l5,-4 v8 z" fill="#ffffff"/>',
+                    sleeve=None, long=False)
+    if name == "gown":       # white tulle princess gown with a band of roses
+        roses = "".join(f'<circle cx="{dx}" cy="-78" r="5" fill="#ffffff" stroke="#e8e0d4" stroke-width="1.4"/>'
+                        f'<path d="M{dx-2},-79 q2,-3 4,0" fill="none" stroke="#e8e0d4" stroke-width="1"/>' for dx in (-20, -10, 0, 10, 20))
+        return dict(legs='<path d="M-20,-2 Q-20,-10 -9,-10 Q0,-10 -1,-2 Z M20,-2 Q20,-10 9,-10 Q0,-10 1,-2 Z" fill="#f2d7e0"/>',
+                    body='<path d="M-24,-80 C-50,-50 -66,-20 -62,-6 Q0,6 62,-6 C66,-20 50,-50 24,-80 Z" fill="#fbf6f2" stroke="#ece3da" stroke-width="2"/>'
+                         '<path d="M-40,-30 Q-30,-50 -16,-60 M40,-30 Q30,-50 16,-60 M0,-8 L0,-60" stroke="#ece3da" stroke-width="1.6" fill="none"/>'
+                         '<path d="M-20,-108 Q0,-113 20,-108 L24,-78 L-24,-78 Z" fill="#fffdfa" stroke="#ece3da" stroke-width="1.4"/>' + roses
+                         + "".join(f'<circle cx="{dx}" cy="{dy}" r="1.6" fill="#ffd6e6"/>' for dx, dy in ((-34, -30), (-14, -40), (20, -24), (40, -16), (6, -50), (-46, -14))),
+                    sleeve="#fffdfa", edge="#ece3da", long=False, puff=True)
+    if name == "teddy":      # black satin suit with white piping and teddy patches
+        return dict(legs=_legs("#23252e", "#f4f1ea"),
+                    body='<path d="M-21,-108 Q0,-113 21,-108 L32,-42 Q0,-36 -32,-42 Z" fill="#23252e"/>'
+                         '<path d="M-14,-109 L0,-88 L14,-109 M0,-88 L0,-40 M-31,-44 Q0,-38 31,-44" fill="none" stroke="#ffffff" stroke-width="2"/>'
+                         '<circle cx="-14" cy="-66" r="7" fill="#c9905a"/><circle cx="-19" cy="-72" r="3" fill="#c9905a"/><circle cx="-9" cy="-72" r="3" fill="#c9905a"/>'
+                         '<circle cx="15" cy="-56" r="6" fill="#d9b48a"/><circle cx="11" cy="-61" r="2.6" fill="#d9b48a"/><circle cx="19" cy="-61" r="2.6" fill="#d9b48a"/>',
+                    sleeve="#23252e", edge="#ffffff", long=True)
+    if name == "raincoat":   # yellow raincoat and red wellies, for puddles and storms
+        return dict(legs=_legs(c["tights"], "#e2333f", boots=True, edge=c["blouse_line"]),
+                    body='<path d="M-22,-110 Q0,-115 22,-110 L38,-40 Q0,-32 -38,-40 Z" fill="#ffc928"/>'
+                         '<path d="M0,-108 L0,-38" stroke="#e0a800" stroke-width="2"/>'
+                         '<circle cx="-6" cy="-90" r="2.6" fill="#e0a800"/><circle cx="-6" cy="-72" r="2.6" fill="#e0a800"/><circle cx="-6" cy="-54" r="2.6" fill="#e0a800"/>'
+                         '<rect x="12" y="-66" width="16" height="10" rx="2" fill="#f0b800"/>',
+                    sleeve="#ffc928", edge="#e0a800", long=True)
+    if name == "explorer":   # khaki explorer tunic, satchel and brown boots
+        return dict(legs=_legs("#5d7d3a", "#7a4a26", boots=True),
+                    body='<path d="M-21,-108 Q0,-113 21,-108 L32,-44 Q0,-38 -32,-44 Z" fill="#cfae6c"/>'
+                         '<path d="M-8,-109 L0,-98 L8,-109" fill="none" stroke="#a7864a" stroke-width="2.4"/>'
+                         '<rect x="-24" y="-82" width="14" height="12" rx="2" fill="#bf9c5a"/><rect x="10" y="-82" width="14" height="12" rx="2" fill="#bf9c5a"/>'
+                         '<path d="M-18,-108 L26,-52" stroke="#7a4a26" stroke-width="5"/>'
+                         '<rect x="18" y="-58" width="22" height="18" rx="4" fill="#8a5a33"/><rect x="18" y="-58" width="22" height="7" rx="3" fill="#6e4426"/>',
+                    sleeve="#cfae6c", edge="#a7864a", long=False)
+    if name == "astronaut":  # white space suit with orange patches
+        return dict(legs=_legs("#f2f4fa", "#b9c0cf", boots=True, edge="#c9cfdc"),
+                    body='<path d="M-24,-110 Q0,-116 24,-110 L34,-42 Q0,-34 -34,-42 Z" fill="#f2f4fa" stroke="#c9cfdc" stroke-width="2"/>'
+                         '<rect x="-14" y="-92" width="28" height="18" rx="4" fill="#cfd6e4"/>'
+                         '<circle cx="-6" cy="-83" r="3" fill="#ef5350"/><circle cx="4" cy="-83" r="3" fill="#4cbf6b"/>'
+                         '<rect x="-28" y="-60" width="56" height="7" fill="#ff9a3d"/>',
+                    sleeve="#f2f4fa", edge="#c9cfdc", long=True, hand="#b9c0cf")
+    # "dress": the red pinafore over a white Peter Pan collar blouse
+    return dict(legs=f'<rect x="-16" y="-46" width="10" height="42" rx="5" fill="{c["tights"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
                      f'<rect x="6" y="-46" width="10" height="42" rx="5" fill="{c["tights"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
                      f'<path d="M-24,-2 Q-24,-12 -11,-12 Q0,-12 -1,-2 Z" fill="{c["shoes"]}"/>'
                      f'<path d="M24,-2 Q24,-12 11,-12 Q0,-12 1,-2 Z" fill="{c["shoes"]}"/>'
-                     f'<path d="M-16,-11 L-6,-11 M6,-11 L16,-11" stroke="{c["shoes"]}" stroke-width="2.4"/>')
-    left = {"down": (-34, -62), "wave": (-36, -64), "up": (-46, -148), "brush": (-34, -62), "hold": (-58, -74)}[arms]
-    right = {"down": (34, -62), "wave": (46, -146), "up": (46, -148), "brush": (52, -110), "hold": (34, -62)}[arms]
-    # body
-    if pj:
-        p.append(f'<path d="M-21,-108 Q0,-113 21,-108 L34,-42 Q0,-36 -34,-42 Z" fill="{c["pyjama"]}"/>')
-        for dx, dy in ((-14, -60), (12, -78), (18, -52), (-6, -92), (-20, -82), (4, -56)):
-            p.append(f'<path d="{star_path(dx, dy, 4)}" fill="#ffe680"/>')
-    else:
-        p.append(f'<path d="M-21,-108 Q0,-113 21,-108 L28,-96 L-28,-96 Z" fill="{c["blouse"]}"/>'
-                 f'<path d="M-18,-100 Q0,-104 18,-100 L44,-40 Q0,-30 -44,-40 Z" fill="{c["dress"]}"/>'
-                 f'<path d="M-42,-44 Q0,-34 42,-44" fill="none" stroke="{c["dress_dark"]}" stroke-width="3"/>'
-                 f'<path d="M-30,-70 Q0,-64 30,-70" fill="none" stroke="{c["dress_dark"]}" stroke-width="1.5" opacity="0.6"/>'
-                 # Peter Pan collar and a little bow
-                 f'<path d="M0,-108 C-6,-109 -19,-110 -21,-103 C-18,-94 -7,-95 0,-102 Z" fill="{c["blouse"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
-                 f'<path d="M0,-108 C6,-109 19,-110 21,-103 C18,-94 7,-95 0,-102 Z" fill="{c["blouse"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
-                 f'<path d="M0,-98 l-7,-4 v9 z M0,-98 l7,-4 v9 z" fill="{c["dress_dark"]}"/><circle cx="0" cy="-98" r="2.4" fill="{c["dress_dark"]}"/>'
-                 f'<circle cx="-12" cy="-84" r="2.2" fill="{c["button"]}"/><circle cx="12" cy="-84" r="2.2" fill="{c["button"]}"/>')
-    p.append(_arm(-21, -100, *left, sleeve))
-    p.append(_arm(21, -100, *right, sleeve))
+                     f'<path d="M-16,-11 L-6,-11 M6,-11 L16,-11" stroke="{c["shoes"]}" stroke-width="2.4"/>',
+                body=f'<path d="M-21,-108 Q0,-113 21,-108 L28,-96 L-28,-96 Z" fill="{c["blouse"]}"/>'
+                     f'<path d="M-18,-100 Q0,-104 18,-100 L44,-40 Q0,-30 -44,-40 Z" fill="{c["dress"]}"/>'
+                     f'<path d="M-42,-44 Q0,-34 42,-44" fill="none" stroke="{c["dress_dark"]}" stroke-width="3"/>'
+                     f'<path d="M-30,-70 Q0,-64 30,-70" fill="none" stroke="{c["dress_dark"]}" stroke-width="1.5" opacity="0.6"/>'
+                     f'<path d="M0,-108 C-6,-109 -19,-110 -21,-103 C-18,-94 -7,-95 0,-102 Z" fill="{c["blouse"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
+                     f'<path d="M0,-108 C6,-109 19,-110 21,-103 C18,-94 7,-95 0,-102 Z" fill="{c["blouse"]}" stroke="{c["blouse_line"]}" stroke-width="1.2"/>'
+                     f'<path d="M0,-98 l-7,-4 v9 z M0,-98 l7,-4 v9 z" fill="{c["dress_dark"]}"/><circle cx="0" cy="-98" r="2.4" fill="{c["dress_dark"]}"/>'
+                     f'<circle cx="-12" cy="-84" r="2.2" fill="{c["button"]}"/><circle cx="12" cy="-84" r="2.2" fill="{c["button"]}"/>',
+                sleeve=c["blouse"], edge=c["blouse_line"], long=False)
+
+
+OUTFITS = ("dress", "kurta", "kurta_green", "coat", "sweater", "romper", "gown", "teddy",
+           "pyjama", "raincoat", "explorer", "astronaut")
+
+
+def mehar(x, y, s=1, arms="down", eyes=None, mouth=None, outfit="dress",
+          brush=None, look=None, flip=False, hair="bob", legs=True, mood=None,
+          brows=None, hat=None, cape=None, blush=None, holding=None):
+    """Mehar standing, feet at (x, y). About 215*s pixels tall.
+
+    mood:   happy | joy | laugh | cheeky | surprised | amazed | curious | thinking |
+            worried | scared | sad | cross | determined | shy | proud | sleepy | asleep
+            (see MOODS; eyes=/mouth=/brows=/look= override parts of it)
+    arms:   down | wave | up | brush | hold (left hand out, to hold a friend's paw) |
+            hips (hands on hips) | cheeks (hands on cheeks: oh no! / wow!) | point
+    outfit: dress (red pinafore, white collar) | kurta (red festive) | kurta_green |
+            coat (navy puffer, snow boots) | sweater (grey lace jumper) | romper (pink) |
+            gown (white princess tulle) | teddy (black satin suit) | pyjama |
+            raincoat | explorer | astronaut
+    hair:   bob | bun | sprout | pigtails | headband
+    hat:    crown | tiara | bobble | sunhat | flower | space
+    cape:   a colour for a little cape behind her (brave or magical moments)
+    holding: extra svg drawn at her right hand (a lantern, a flower, a wand...)
+    legs=False hides the legs (for riding Moti, sitting behind things).
+    """
+    c = MEHAR
+    face = dict(MOODS.get(mood or "happy", MOODS["happy"]))
+    for k, v in (("eyes", eyes), ("mouth", mouth), ("brows", brows), ("look", look), ("blush", blush)):
+        if v is not None:
+            face[k] = v
+    if hat is not None:
+        face["hat"] = hat
+    o = _outfit(outfit)
+    p = []
+    if cape:
+        p.append(f'<path d="M-20,-106 C-44,-80 -56,-30 -52,-8 Q0,0 52,-8 C56,-30 44,-80 20,-106 Z" fill="{cape}"/>'
+                 f'<path d="M-52,-8 Q0,0 52,-8" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="3"/>')
+    if legs:
+        p.append(o["legs"])
+    left = {"down": (-34, -62), "wave": (-36, -64), "up": (-46, -148), "brush": (-34, -62), "hold": (-58, -74),
+            "hips": (-38, -74), "cheeks": (-24, -126), "point": (-34, -62)}[arms]
+    right = {"down": (34, -62), "wave": (46, -146), "up": (46, -148), "brush": (52, -110), "hold": (34, -62),
+             "hips": (38, -74), "cheeks": (24, -126), "point": (70, -118)}[arms]
+    p.append(o["body"])
+    if o.get("puff"):
+        p.append(f'<circle cx="-23" cy="-102" r="10" fill="{o["sleeve"]}" stroke="{o["edge"]}" stroke-width="1.4"/>'
+                 f'<circle cx="23" cy="-102" r="10" fill="{o["sleeve"]}" stroke="{o["edge"]}" stroke-width="1.4"/>')
+    arm_kw = dict(edge=o.get("edge"), long=o.get("long"), hand=o.get("hand"), cuff=o.get("cuff"))
+    if arms == "hips":   # elbows out, hands back on the waist
+        for sx in (-1, 1):
+            p.append(_arm(sx * 21, -100, sx * 44, -84, o["sleeve"], **{**arm_kw, "long": True, "cuff": None}))
+            p.append(f'<path d="M{sx*44},-84 L{sx*26},-72" stroke="{c["skin"]}" stroke-width="10" stroke-linecap="round"/>'
+                     f'<circle cx="{sx*26}" cy="-72" r="6.5" fill="{o.get("hand") or c["skin"]}"/>')
+    elif arms != "cheeks":
+        p.append(_arm(-21, -100, *left, o["sleeve"], **arm_kw))
+        p.append(_arm(21, -100, *right, o["sleeve"], **arm_kw))
     p.append(f'<rect x="-6" y="-116" width="12" height="10" rx="4" fill="{c["skin"]}"/>')
-    p.append(mehar_head(eyes, mouth, look, hair))
+    p.append(mehar_head(**face, hair=hair))
+    if arms == "cheeks":  # arms drawn last so the hands sit on her cheeks
+        for sx in (-1, 1):
+            p.append(f'<path d="M{sx*21},-100 Q{sx*40},-96 {sx*30},-124" fill="none" stroke="{c["skin"]}" stroke-width="10" stroke-linecap="round"/>')
+            if o["sleeve"]:
+                p.append(f'<path d="M{sx*21},-100 Q{sx*30},-99 {sx*34},-106" fill="none" stroke="{o["sleeve"]}" stroke-width="13" stroke-linecap="round"/>')
+            p.append(f'<ellipse cx="{sx*29}" cy="-127" rx="7" ry="8" fill="{o.get("hand") or c["skin"]}"/>')
+    if arms == "point":
+        p.append(f'<path d="M70,-118 l10,-5" stroke="{o.get("hand") or c["skin"]}" stroke-width="4.5" stroke-linecap="round"/>')
     if arms == "brush" or brush:
         hx, hy = right
         p.append(paintbrush(hx, hy + 6, angle=30, tip=brush or PAINT["blue"]))
+    if holding:
+        hx, hy = right
+        p.append(g(holding, hx, hy))
     inner = "".join(p)
     if flip:
         inner = f'<g transform="scale(-1 1)">{inner}</g>'
     return g(inner, x, y, s)
+
+
+def lantern(x=0, y=0, s=1, color="#ffd23f"):
+    """A little glowing lantern hanging from a hand at (x, y); good for mehar(holding=lantern())."""
+    return g(f'<circle cx="0" cy="26" r="26" fill="{color}" opacity="0.25"/>'
+             f'<path d="M0,0 L0,10" stroke="#6b4a2b" stroke-width="2"/>'
+             f'<rect x="-9" y="10" width="18" height="26" rx="5" fill="{color}" stroke="#b5832a" stroke-width="2"/>'
+             f'<rect x="-11" y="8" width="22" height="5" rx="2" fill="#b5832a"/>', x, y, s)
+
+
+def wand(x=0, y=0, s=1, color="#ffe680"):
+    """A star wand held at (x, y)."""
+    return g(f'<path d="M0,0 L14,-40" stroke="#c98a4b" stroke-width="4" stroke-linecap="round"/>'
+             f'<path d="{star_path(15, -46, 11)}" fill="{color}" stroke="#e6c84a" stroke-width="1.4"/>'
+             + sparkles([(30, -58), (2, -60), (28, -34)]), x, y, s)
 
 
 def mehar_in_bed(x, y, s=1, blanket="#7f8cff", eyes="closed", friend=None):
