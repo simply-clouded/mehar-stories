@@ -1,0 +1,174 @@
+{
+  "id": "2026-11-29-mehar-und-der-goldene-schluessel",
+  "book": "de",
+  "number": 5,
+  "date": "2026-11-29",
+  "title": {
+    "de": "Mehar und der goldene Schlüssel",
+    "en": "Mehar and the Golden Key",
+    "hi": "मेहर और सोने की चाबी",
+    "hi_roman": "Mehar aur sone ki chaabi"
+  },
+  "inspired_by": "Ein eigenes Abenteuer im Spielzeugladen um Mitternacht",
+  "themes": [
+    "friends",
+    "music"
+  ],
+  "learning": "Die Wahrheit sagen und sich entschuldigen, und erst schauen, dann beschuldigen",
+  "characters": [
+    {
+      "name": "Brummi",
+      "who": "ein weicher Teddybär mit einer blauen Bauchtasche"
+    },
+    {
+      "name": "Tanzi",
+      "who": "die kleine Ballerina auf der Spieluhr"
+    },
+    {
+      "name": "Hops",
+      "who": "ein Springteufel, der immer BOING! macht"
+    },
+    {
+      "name": "Uhu",
+      "who": "die kluge Eule, die oben auf dem Regal wohnt"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "BONG! BONG! Die Uhr schlug zwölf, und plötzlich stand Mehar in einem Spielzeugladen. Ein Teddybär blinzelte. Ein Ball hüpfte vom Regal. Um Mitternacht wurden alle Spielzeuge wach!",
+      "word": {
+        "de": "das Spielzeug",
+        "en": "toy",
+        "hi": "खिलौना",
+        "hi_roman": "khilauna"
+      },
+      "say": {
+        "lang": "de",
+        "text": "BONG! BONG!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "Jede Nacht tanzten die Spielzeuge zur Musik der Spieluhr. Aber heute war sie ganz still. „Mein goldener Schlüssel ist weg!“, weinte Tanzi, die kleine Ballerina. „Ohne ihn gibt es keine Musik.“",
+      "word": {
+        "de": "der Schlüssel",
+        "en": "key",
+        "hi": "चाबी",
+        "hi_roman": "chaabi"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "„Das war bestimmt Hops!“, rief Brummi, der Teddybär. „Der springt doch immer überall herum!“ Alle starrten den Springteufel an. BOING! Hops wurde knallrot. „Ich war es nicht! Ehrlich!“",
+      "word": {
+        "de": "springen",
+        "en": "to jump",
+        "hi": "कूदना",
+        "hi_roman": "koodna"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Mehar sah Hops genau an. Er sah traurig aus, nicht schuldig. „Wartet!“, sagte sie. „Erst suchen wir, und dann reden wir.“ Uhu nickte oben vom Regal. „Schuhu! Kluges Mädchen.“",
+      "word": {
+        "de": "suchen",
+        "en": "to look for",
+        "hi": "ढूँढना",
+        "hi_roman": "dhoondhna"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "Sie suchten überall: unter dem Puppenbett, im Bauklotzturm, sogar in der Murmeldose. Klick, klack, klirr! Kein Schlüssel. Doch Mehar bemerkte etwas: Brummi hielt seine Pfoten ganz fest auf seine Tasche.",
+      "word": {
+        "de": "die Tasche",
+        "en": "pocket",
+        "hi": "जेब",
+        "hi_roman": "jeb"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "Brummi schaute schnell weg. Seine Ohren wurden ganz heiß. Und aus seiner Tasche blitzte etwas Goldenes. Was glaubst du, was da drin war?",
+      "word": {
+        "de": "golden",
+        "en": "gold",
+        "hi": "सुनहरा",
+        "hi_roman": "sunehra"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Brummi ließ den Kopf hängen. Langsam zog er den goldenen Schlüssel heraus. „Ich wollte die Musik nur einmal ganz für mich allein hören“, flüsterte er. „Und dann hatte ich Angst, es zu sagen.“",
+      "word": {
+        "de": "flüstern",
+        "en": "to whisper",
+        "hi": "फुसफुसाना",
+        "hi_roman": "phusphusaana"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "Die Spielzeuge murmelten. Hops verschränkte die Arme. Mehar kniete sich neben Brummi. „Die Wahrheit sagen ist schwer, und du hast es geschafft“, sagte sie leise. „Aber fehlt nicht noch etwas?“",
+      "word": {
+        "de": "die Wahrheit",
+        "en": "truth",
+        "hi": "सच",
+        "hi_roman": "sach"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "Brummi tapste zu Hops. „Es tut mir leid, dass ich dich beschuldigt habe.“ Dann zu Tanzi: „Und es tut mir leid, dass ich den Schlüssel genommen habe.“ Hops grinste. BOING! „Schon gut, Brummi!“",
+      "word": {
+        "de": "Es tut mir leid",
+        "en": "sorry",
+        "hi": "माफ़ करना",
+        "hi_roman": "maaf karna"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Tanzi drehte den Schlüssel. Pling, plang, plong! Die Musik ging los. Brummi, Hops und Mehar tanzten im Kreis und sangen: „Dreh dich, dreh dich, kleiner Bär, die Wahrheit sagen ist nicht schwer!“",
+      "word": {
+        "de": "tanzen",
+        "en": "to dance",
+        "hi": "नाचना",
+        "hi_roman": "naachna"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Dreh dich, dreh dich, kleiner Bär, die Wahrheit sagen ist nicht schwer!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "BONG! Die Uhr schlug eins. Mehar gähnte, und schon lag sie wieder in ihrem Bett. Neben ihrem Kissen saß ein kleiner Teddy und zwinkerte ihr zu. „Gute Nacht, Brummi“, flüsterte sie.",
+      "word": {
+        "de": "gute Nacht",
+        "en": "goodnight",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      }
+    }
+  ],
+  "moral": {
+    "de": "Die Wahrheit zu sagen ist manchmal schwer, aber danach fühlt sich alles leichter an. Und bevor wir jemanden beschuldigen, schauen wir erst genau hin.",
+    "en": "Telling the truth can be hard, but afterwards everything feels lighter. And before we blame someone, we look carefully first.",
+    "hi": "सच बोलना कभी-कभी मुश्किल होता है, पर उसके बाद मन हल्का हो जाता है। और किसी पर इल्ज़ाम लगाने से पहले, ध्यान से देखो।",
+    "hi_roman": "Sach bolna kabhi-kabhi mushkil hota hai, par uske baad man halka ho jaata hai. Aur kisi par ilzaam lagaane se pehle, dhyaan se dekho."
+  },
+  "questions": [
+    {
+      "de": "Warum hat Brummi den Schlüssel genommen?"
+    },
+    {
+      "de": "Woran hat Mehar gemerkt, dass Hops es nicht war?"
+    },
+    {
+      "de": "Wann war es für dich schon mal schwer, die Wahrheit zu sagen?"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "2026-11-29-mehar-aur-kachhue-ki-daud",
+  "book": "hi",
+  "number": 5,
+  "date": "2026-11-29",
+  "title": {
+    "hi": "मेहर और कछुए की दौड़",
+    "hi_roman": "Mehar aur kachhue ki daud",
+    "en": "Mehar and the Tortoise's Race",
+    "de": "Mehar und das Wettrennen der Schildkröte"
+  },
+  "inspired_by": "ईसप की कहानी: खरगोश और कछुआ",
+  "themes": [
+    "animals",
+    "nature",
+    "friends"
+  ],
+  "learning": "धीरे-धीरे पर लगातार चलो, और किसी पर मत हँसो",
+  "characters": [
+    {
+      "name": "हासी",
+      "who": "एक तेज़ खरगोश, जिसे अपनी तेज़ी पर बहुत घमंड है"
+    },
+    {
+      "name": "धीमू",
+      "who": "एक धीमा पर हिम्मती कछुआ"
+    },
+    {
+      "name": "मोती",
+      "who": "लाल कपड़े वाला बड़ा हाथी, जो दौड़ शुरू करवाता है"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "मेहर ने अपनी कहानियों की किताब खोली। सर्र! वह धूप वाले एक हरे मैदान में पहुँच गई। वहाँ हासी खरगोश उछल-कूद कर रहा था। \"मैं पूरे जंगल में सबसे तेज़ हूँ!\" वह चिल्लाया।",
+      "roman": "Mehar ne apni kahaaniyon ki kitaab kholi. Sarr! Woh dhoop waale ek hare maidaan mein pahunch gayi. Wahaan Hasi khargosh uchhal-kood kar raha tha. \"Main poore jungle mein sabse tez hoon!\" woh chillaaya.",
+      "word": {
+        "hi": "मैदान",
+        "hi_roman": "maidaan",
+        "en": "meadow",
+        "de": "die Wiese"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "तभी धीमू कछुआ धीरे-धीरे वहाँ आया। हासी हँसा, \"अरे धीमू, तुम तो इतने धीमे हो कि घोंघा भी तुमसे आगे निकल जाए!\" और मेहर भी खिलखिलाकर हँस पड़ी।",
+      "roman": "Tabhi Dheemu kachhua dheere-dheere wahaan aaya. Hasi hansa, \"Arre Dheemu, tum to itne dheeme ho ki ghongha bhi tumse aage nikal jaaye!\" Aur Mehar bhi khilkhilaakar hans padi.",
+      "word": {
+        "hi": "धीमा",
+        "hi_roman": "dheema",
+        "en": "slow",
+        "de": "langsam"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "पर धीमू की आँखें भर आईं। मेहर का हँसना रुक गया। उसे बहुत बुरा लगा। \"माफ़ करना, धीमू,\" वह धीरे से बोली। \"मुझे तुम पर नहीं हँसना चाहिए था।\"",
+      "roman": "Par Dheemu ki aankhen bhar aayin. Mehar ka hansna ruk gaya. Use bahut bura laga. \"Maaf karna, Dheemu,\" woh dheere se boli. \"Mujhe tum par nahin hansna chaahiye tha.\"",
+      "word": {
+        "hi": "माफ़ करना",
+        "hi_roman": "maaf karna",
+        "en": "sorry",
+        "de": "Entschuldigung"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "धीमू ने सिर उठाया। \"हासी, चलो दौड़ लगाते हैं! उस पहाड़ी के बड़े आम के पेड़ तक।\" हासी इतना हँसा कि घास में लोट-पोट हो गया। \"तुम? मुझसे दौड़ोगे?\"",
+      "roman": "Dheemu ne sir uthaaya. \"Hasi, chalo daud lagaate hain! Us pahaadi ke bade aam ke ped tak.\" Hasi itna hansa ki ghaas mein lot-pot ho gaya. \"Tum? Mujhse daudoge?\"",
+      "word": {
+        "hi": "दौड़",
+        "hi_roman": "daud",
+        "en": "race",
+        "de": "das Wettrennen"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "मोती हाथी ने सूँड़ उठाई। \"मेहर, तुम जज बनो!\" मेहर ने लाल झंडा ऊपर उठाया। \"एक, दो, तीन... भागो!\" फुर्र! हासी तो पलक झपकते ही आँखों से ओझल हो गया।",
+      "roman": "Moti haathi ne soond uthaayi. \"Mehar, tum judge bano!\" Mehar ne laal jhanda oopar uthaaya. \"Ek, do, teen... bhaago!\" Phurr! Hasi to palak jhapakte hi aankhon se ojhal ho gaya.",
+      "word": {
+        "hi": "झंडा",
+        "hi_roman": "jhanda",
+        "en": "flag",
+        "de": "die Fahne"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "एक, दो, तीन... भागो!",
+        "roman": "Ek, do, teen... bhaago!"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "हासी ने पीछे मुड़कर देखा। धीमू बहुत पीछे था। \"थोड़ा सो लेता हूँ,\" उसने जम्हाई ली और आम के पेड़ की छाँव में लेट गया। \"रुको मत, हासी!\" मेहर चिल्लाई। पर हासी तो खर्राटे ले रहा था। खर्र... खर्र...",
+      "roman": "Hasi ne peechhe mudkar dekha. Dheemu bahut peechhe tha. \"Thoda so leta hoon,\" usne jamhaai li aur aam ke ped ki chhaanv mein let gaya. \"Ruko mat, Hasi!\" Mehar chillaayi. Par Hasi to kharraate le raha tha. Kharr... kharr...",
+      "word": {
+        "hi": "सोना",
+        "hi_roman": "sona",
+        "en": "to sleep",
+        "de": "schlafen"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "धीमू चलता रहा, कदम-कदम, बिना रुके। मेहर ने उसके लिए एक गाना बनाया: \"धीरे-धीरे चलते जाओ, कभी न रुको, आगे आओ!\" कौआ और सारे पंछी भी साथ गाने लगे।",
+      "roman": "Dheemu chalta raha, kadam-kadam, bina ruke. Mehar ne uske liye ek gaana banaaya: \"Dheere-dheere chalte jaao, kabhi na ruko, aage aao!\" Kauaa aur saare panchhi bhi saath gaane lage.",
+      "word": {
+        "hi": "गाना",
+        "hi_roman": "gaana",
+        "en": "song",
+        "de": "das Lied"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "धीरे-धीरे चलते जाओ, कभी न रुको, आगे आओ!",
+        "roman": "Dheere-dheere chalte jaao, kabhi na ruko, aage aao!"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "सूरज ढलने लगा। हासी की नींद खुली। \"अरे! मैं तो अब तक जीत ही गया होगा,\" उसने सोचा और पहाड़ी की तरफ़ सरपट भागा। बताओ, क्या हुआ होगा?",
+      "roman": "Sooraj dhalne laga. Hasi ki neend khuli. \"Arre! Main to ab tak jeet hi gaya hoonga,\" usne socha aur pahaadi ki taraf sarpat bhaaga. Bataao, kya hua hoga?",
+      "word": {
+        "hi": "सूर्यास्त",
+        "hi_roman": "sooryaast",
+        "en": "sunset",
+        "de": "der Sonnenuntergang"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "धीमू तो पहले से ही रिबन के पार बैठा था! मेहर ने गर्व से उसके गले में गेंदे के फूलों की माला डाली। हासी के कान झुक गए। \"मैं... हार गया? एक कछुए से?\"",
+      "roman": "Dheemu to pehle se hi ribbon ke paar baitha tha! Mehar ne garv se uske gale mein gende ke phoolon ki maala daali. Hasi ke kaan jhuk gaye. \"Main... haar gaya? Ek kachhue se?\"",
+      "word": {
+        "hi": "माला",
+        "hi_roman": "maala",
+        "en": "garland",
+        "de": "die Blumenkette"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "हासी की आँखों में आँसू आ गए। धीमू मुस्कुराया, \"हासी, तुम सच में बहुत तेज़ हो। बस बीच में रुकना नहीं था।\" हासी ने सिर झुकाया, \"माफ़ करना, धीमू। मैं घमंड कर रहा था।\"",
+      "roman": "Hasi ki aankhon mein aansoo aa gaye. Dheemu muskuraaya, \"Hasi, tum sach mein bahut tez ho. Bas beech mein rukna nahin tha.\" Hasi ne sir jhukaaya, \"Maaf karna, Dheemu. Main ghamand kar raha tha.\"",
+      "word": {
+        "hi": "घमंडी",
+        "hi_roman": "ghamandi",
+        "en": "proud (boastful)",
+        "de": "angeberisch"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "मेहर ने दोनों के हाथ पकड़ लिए। \"अगली बार हम तीनों साथ-साथ चलेंगे!\" फिर तीनों हँसते-हँसते पहाड़ी से नीचे लुढ़क गए। धप! हा हा हा!",
+      "roman": "Mehar ne donon ke haath pakad liye. \"Agli baar hum teenon saath-saath chalenge!\" Phir teenon hanste-hanste pahaadi se neeche ludhak gaye. Dhap! Ha ha ha!",
+      "word": {
+        "hi": "साथ-साथ",
+        "hi_roman": "saath-saath",
+        "en": "together",
+        "de": "zusammen"
+      }
+    },
+    {
+      "image": "12.svg",
+      "text": "किताब फिर से चमकी, और मेहर अपने बिस्तर में थी। खिड़की से चंदा मामा मुस्कुरा रहे थे। \"धीरे-धीरे चलते जाओ...\" गुनगुनाते हुए मेहर मीठी नींद सो गई।",
+      "roman": "Kitaab phir se chamki, aur Mehar apne bistar mein thi. Khidki se Chanda Mama muskura rahe the. \"Dheere-dheere chalte jaao...\" gungunaate hue Mehar meethi neend so gayi.",
+      "word": {
+        "hi": "चाँद",
+        "hi_roman": "chaand",
+        "en": "moon",
+        "de": "der Mond"
+      }
+    }
+  ],
+  "moral": {
+    "hi": "जो धीरे-धीरे पर बिना रुके चलता है, वही जीतता है। और किसी पर हँसने से अच्छा है, उसका साथ देना।",
+    "hi_roman": "Jo dheere-dheere par bina ruke chalta hai, wahi jeetta hai. Aur kisi par hansne se achchha hai, uska saath dena.",
+    "en": "Slow and steady, without stopping, wins the race. And it is better to cheer someone on than to laugh at them.",
+    "de": "Wer langsam, aber ohne Pause weitergeht, kommt ans Ziel. Und es ist schöner, jemanden anzufeuern, als ihn auszulachen."
+  },
+  "questions": [
+    {
+      "hi": "हासी दौड़ क्यों हार गया?",
+      "hi_roman": "Hasi daud kyon haar gaya?"
+    },
+    {
+      "hi": "जब मेहर धीमू पर हँसी, तो उसने बाद में क्या किया?",
+      "hi_roman": "Jab Mehar Dheemu par hansi, to usne baad mein kya kiya?"
+    },
+    {
+      "hi": "तुम कौन-सा काम धीरे-धीरे, बिना हार माने सीख रही हो?",
+      "hi_roman": "Tum kaun-sa kaam dheere-dheere, bina haar maane seekh rahi ho?"
+    }
+  ]
+}

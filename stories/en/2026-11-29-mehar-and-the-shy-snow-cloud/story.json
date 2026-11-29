@@ -1,0 +1,171 @@
+{
+  "id": "2026-11-29-mehar-and-the-shy-snow-cloud",
+  "book": "en",
+  "number": 5,
+  "date": "2026-11-29",
+  "title": {
+    "en": "Mehar and the Shy Snow Cloud",
+    "de": "Mehar und die schüchterne Schneewolke",
+    "hi": "मेहर और शर्मीला बर्फ़ का बादल",
+    "hi_roman": "Mehar aur sharmeela barf ka baadal"
+  },
+  "inspired_by": "An original adventure in a snow-globe village",
+  "themes": [
+    "weather",
+    "friends",
+    "nature"
+  ],
+  "learning": "Kind words help others shine, and different is special",
+  "characters": [
+    {
+      "name": "Flurry",
+      "who": "a small, shy snow cloud whose snowflakes come out in funny shapes"
+    },
+    {
+      "name": "Pom",
+      "who": "the snowman mayor of the snow-globe village, in a tall black hat"
+    },
+    {
+      "name": "The snow children",
+      "who": "little snowmen who once laughed at Flurry's flakes"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Mehar shook the snow globe on her windowsill. Whoosh! The glass grew big and she tumbled inside, into a tiny village with gingerbread roofs. But something was wrong. Not one snowflake was falling.",
+      "word": {
+        "en": "snow",
+        "de": "der Schnee",
+        "hi": "बर्फ़",
+        "hi_roman": "barf"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "Pom, the snowman mayor, was dripping at the edges. \"Without new snow, we'll all turn into puddles!\" he wailed. \"Our snow cloud has vanished. Please, Mehar, can you find her?\"",
+      "word": {
+        "en": "puddle",
+        "de": "die Pfütze",
+        "hi": "पोखर",
+        "hi_roman": "pokhar"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "Mehar took a lantern and followed a trail of tiny, lumpy flakes up Pine Hill. Crunch, crunch, crunch. At the top was a dark cave. And from inside came a great big rumble: BOO-HOO-HOO!",
+      "word": {
+        "en": "cave",
+        "de": "die Höhle",
+        "hi": "गुफ़ा",
+        "hi_roman": "gufa"
+      },
+      "say": {
+        "lang": "en",
+        "text": "BOO-HOO-HOO!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Mehar's knees wobbled. Was it a snow monster? She took a deep breath, held her lantern high and peeped in. Two little eyes blinked back at her. Can you guess who was hiding there?",
+      "word": {
+        "en": "brave",
+        "de": "mutig",
+        "hi": "बहादुर",
+        "hi_roman": "bahaadur"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "It was the snow cloud! She was small and soft, and she was crying. \"I'm Flurry,\" she sniffed. \"When I snow, the snow children laugh. They say my flakes are lumpy and wonky. So I stopped.\"",
+      "word": {
+        "en": "cloud",
+        "de": "die Wolke",
+        "hi": "बादल",
+        "hi_roman": "baadal"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "\"Just snow anyway!\" said Mehar. Flurry squeezed and squeezed. Out came one sad, lumpy flake. Plop. Then she burst into tears again. Oh dear. That plan did not work. Mehar sat down to think.",
+      "word": {
+        "en": "to think",
+        "de": "nachdenken",
+        "hi": "सोचना",
+        "hi_roman": "sochna"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Mehar caught the lumpy flake on her mitten and looked very closely. It wasn't wonky at all! It was a star, a heart and a tiny bunny, all at once. \"Flurry,\" she whispered, \"your snowflakes are special!\"",
+      "word": {
+        "en": "special",
+        "de": "besonders",
+        "hi": "ख़ास",
+        "hi_roman": "khaas"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "\"Come with me,\" said Mehar, and she held Flurry's soft hand all the way down the hill. In the village, everyone was melting. Drip, drip, drop! The snow children looked up, and their faces went pink.",
+      "word": {
+        "en": "to melt",
+        "de": "schmelzen",
+        "hi": "पिघलना",
+        "hi_roman": "pighalna"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "\"We're sorry we laughed, Flurry,\" said the snow children. \"We miss you!\" Mehar held up the bunny flake for everyone to see. \"Ooooh!\" they gasped. Flurry peeped out, and for the first time, she smiled.",
+      "word": {
+        "en": "sorry",
+        "de": "Entschuldigung",
+        "hi": "माफ़ करना",
+        "hi_roman": "maaf karna"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Flurry puffed up big and proud. Down came the snow, every flake different: stars, hearts, bunnies and moons! Everyone sang, \"Snow, snow, every way you grow!\" Mehar caught a moon-flake on her tongue. Hee hee!",
+      "word": {
+        "en": "different",
+        "de": "anders",
+        "hi": "अलग",
+        "hi_roman": "alag"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Snow, snow, every way you grow!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "The glass shimmered, and Mehar was back in her cosy bed. On the windowsill the snow globe glowed. Inside, tiny wonky snowflakes were falling, and every one was perfect. \"Goodnight, Flurry,\" she yawned.",
+      "word": {
+        "en": "goodnight",
+        "de": "gute Nacht",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      }
+    }
+  ],
+  "moral": {
+    "en": "Kind words help others shine. Everyone is a little different, and different is special.",
+    "de": "Freundliche Worte lassen andere leuchten. Jeder ist ein bisschen anders, und anders ist besonders.",
+    "hi": "प्यार भरे शब्द दूसरों को चमकने देते हैं। हर कोई थोड़ा अलग है, और अलग होना ख़ास है।",
+    "hi_roman": "Pyaar bhare shabd doosron ko chamakne dete hain. Har koi thoda alag hai, aur alag hona khaas hai."
+  },
+  "questions": [
+    {
+      "en": "Why did Flurry stop snowing?"
+    },
+    {
+      "en": "Mehar's first plan didn't work. What did she do next?"
+    },
+    {
+      "en": "What is something about you that is a little bit different and special?"
+    }
+  ]
+}
