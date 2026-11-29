@@ -7,7 +7,7 @@
     "hi": "हिंदी शीर्षक",
     "hi_roman": "Hindi title in Roman letters"
   },
-  "inspired_by": "Which Panchatantra (or other folk) tale this grows from, in the book's language",
+  "inspired_by": "Where the story comes from, in the book's language: a classic tale's name, or 'An original adventure in ...'",
   "themes": ["animals", "moon", "nature", "friends"],
   "learning": "The lesson in a few words, in the book's language",
   "characters": [

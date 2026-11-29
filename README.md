@@ -4,9 +4,11 @@
 
 Bedtime picture books for Mehar, read aloud at night. The shelf holds three books, one
 in English, one in German (Deutsch) and one in Hindi (हिंदी), and each gets its own new
-story every evening. Every story stars Mehar as an illustrated character inside a fable
-inspired by the Panchatantra: talking animals, twists and turns, and a clear moral at the
-end, written for a 6-year-old listener. The themes come from what she loves: animals,
+story every evening. Every story stars Mehar as an illustrated character who steps into
+an imaginary world: a cloud kingdom, a city under the sea, a toy shop at midnight, or a
+classic tale like the Panchatantra fables, with twists and turns and a clear moral at the
+end, written for a 6-year-old listener. She wears different clothes from story to story
+and her face shows what she feels on each page. The themes come from what she loves: animals,
 the moon, painting and nature.
 
 It is built like the Raahi diary: a single page (`index.html`) shows a bookshelf with
@@ -37,7 +39,8 @@ This is a public site about a young child, so it is careful by design:
 
 - **No photos of Mehar are stored here or published.** Her family's reference photos
   were used only to decide how the illustrated Mehar looks (her bob and fringe, the hair
-  clip, her red pinafore and white collar). Only the drawings are public.
+  clip, and the kinds of clothes she wears, like her red pinafore, festive kurtas and
+  winter coat). Only the drawings are public.
 - `.gitignore` blocks common photo formats and a `private/` folder, and
   `tools/check_stories.py` fails if a photo file appears in the repository.
 - Only her first name appears. No surname, birthday, school, city or other identifying
