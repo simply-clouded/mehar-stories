@@ -1,0 +1,171 @@
+{
+  "id": "2026-11-30-mehar-and-the-moonbeam-train",
+  "book": "en",
+  "number": 6,
+  "date": "2026-11-30",
+  "title": {
+    "en": "Mehar and the Moonbeam Train",
+    "de": "Mehar und der Mondstrahl-Zug",
+    "hi": "मेहर और चाँदनी वाली रेलगाड़ी",
+    "hi_roman": "Mehar aur chaandni waali relgaadi"
+  },
+  "inspired_by": "An original adventure on a train that carries dreams",
+  "themes": [
+    "moon",
+    "stars",
+    "friends"
+  ],
+  "learning": "Being brave means trying even when you feel scared, and it is easier together",
+  "characters": [
+    {
+      "name": "Pip",
+      "who": "a tiny star who drives the Moonbeam Train, and is scared of the dark"
+    },
+    {
+      "name": "Chanda Mama",
+      "who": "the kind Moon, who runs the station at the top of the sky"
+    },
+    {
+      "name": "The glow-worms",
+      "who": "little green lights who live in the Dark Tunnel and love songs"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Mehar could not fall asleep. Toot-toot! A little silver train came puffing along a moonbeam, right up to her window. A tiny star leaned out. \"All aboard the Moonbeam Train! Quick, put on your space suit!\"",
+      "word": {
+        "en": "train",
+        "de": "der Zug",
+        "hi": "रेलगाड़ी",
+        "hi_roman": "relgaadi"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Toot-toot!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "The star was Pip, the train driver. \"Every night we carry sweet dreams to sleeping children,\" said Pip. The carriages were full of shiny dream bubbles: a puppy dream, a pancake dream, a flying dream!",
+      "word": {
+        "en": "dream",
+        "de": "der Traum",
+        "hi": "सपना",
+        "hi_roman": "sapna"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "Whoosh! They zoomed past the clouds and the owls, all the way to Chanda Mama's station. \"Last stop before the Dark Tunnel,\" smiled the Moon. \"Dreams for the other side of the world go through there.\"",
+      "word": {
+        "en": "moon",
+        "de": "der Mond",
+        "hi": "चाँद",
+        "hi_roman": "chaand"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "But at the mouth of the Dark Tunnel, the train stopped. SCREECH! Pip was shaking from point to point. \"I can't go in,\" Pip whispered. \"It's too dark. What if something scary lives in there?\"",
+      "word": {
+        "en": "dark",
+        "de": "dunkel",
+        "hi": "अँधेरा",
+        "hi_roman": "andhera"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "Mehar's tummy felt wobbly too. Then the dream bubbles began to flicker. \"If we stop, the children far away will have no dreams tonight!\" Mehar took Pip's little hand. \"Let's be brave together.\"",
+      "word": {
+        "en": "together",
+        "de": "zusammen",
+        "hi": "साथ-साथ",
+        "hi_roman": "saath-saath"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "Mehar held up her lantern, and they chugged in slowly. Chug... chug... chug... Then WHOOSH! A cold wind blew the lantern out! Now it was so dark they could not see a thing. Oh no!",
+      "word": {
+        "en": "lantern",
+        "de": "die Laterne",
+        "hi": "लालटेन",
+        "hi_roman": "laaltain"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Pip began to cry. Mehar's heart went thump-thump. But she remembered: when she feels scared, she sings. So in a small, shaky voice she sang, \"Chug along, chug along, brave and bright! We carry the dreams through the night!\"",
+      "word": {
+        "en": "to sing",
+        "de": "singen",
+        "hi": "गाना",
+        "hi_roman": "gaana"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Chug along, chug along, brave and bright!"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "And then something very strange happened. Blink! One tiny green light. Blink, blink! Ten tiny lights. BLINK! A hundred! Can you guess who was hiding in the Dark Tunnel?",
+      "word": {
+        "en": "light",
+        "de": "das Licht",
+        "hi": "रोशनी",
+        "hi_roman": "roshni"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "Glow-worms! The tunnel was full of them. \"Your song woke us up!\" they giggled. \"Nobody ever sings in here. Everyone just hurries past.\" Now the whole tunnel shone like a sky full of stars.",
+      "word": {
+        "en": "glow-worm",
+        "de": "das Glühwürmchen",
+        "hi": "जुगनू",
+        "hi_roman": "jugnu"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Pip stopped crying and started laughing. Everybody sang the chug-along song, and the glow-worms lit the way. At the end of the tunnel, the dreams floated off to every sleeping child. Pop, pop, pop!",
+      "word": {
+        "en": "to laugh",
+        "de": "lachen",
+        "hi": "हँसना",
+        "hi_roman": "hansna"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "Pip drove Mehar home along the moonbeam. \"You were scared too,\" said Pip, \"but you went anyway.\" \"That's what brave means,\" yawned Mehar. She snuggled into bed, and a pancake dream floated in, just for her.",
+      "word": {
+        "en": "brave",
+        "de": "mutig",
+        "hi": "बहादुर",
+        "hi_roman": "bahaadur"
+      }
+    }
+  ],
+  "moral": {
+    "en": "Being brave doesn't mean you are never scared. It means you try anyway, and it is easier with a friend. Sometimes the dark is full of friendly surprises.",
+    "de": "Mutig sein heißt nicht, dass man nie Angst hat. Es heißt, dass man es trotzdem versucht, und mit einem Freund geht es leichter. Manchmal steckt die Dunkelheit voller freundlicher Überraschungen.",
+    "hi": "बहादुर होने का मतलब यह नहीं कि हमें कभी डर न लगे। इसका मतलब है, डर के बावजूद कोशिश करना, और दोस्त के साथ यह आसान हो जाता है। कभी-कभी अँधेरे में भी प्यारे सरप्राइज़ छिपे होते हैं।",
+    "hi_roman": "Bahaadur hone ka matlab yeh nahin ki hamein kabhi dar na lage. Iska matlab hai, dar ke baavajood koshish karna, aur dost ke saath yeh aasaan ho jaata hai. Kabhi-kabhi andhere mein bhi pyaare surprise chhipe hote hain."
+  },
+  "questions": [
+    {
+      "en": "Why did Pip stop the train at the Dark Tunnel?"
+    },
+    {
+      "en": "What did Mehar do when the lantern went out?"
+    },
+    {
+      "en": "What helps you feel brave when it is dark?"
+    }
+  ]
+}

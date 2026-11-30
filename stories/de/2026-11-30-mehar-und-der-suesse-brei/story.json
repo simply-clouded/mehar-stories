@@ -1,0 +1,188 @@
+{
+  "id": "2026-11-30-mehar-und-der-suesse-brei",
+  "book": "de",
+  "number": 6,
+  "date": "2026-11-30",
+  "title": {
+    "de": "Mehar und der süße Brei",
+    "en": "Mehar and the Sweet Porridge",
+    "hi": "मेहर और मीठा दलिया",
+    "hi_roman": "Mehar aur meetha daliya"
+  },
+  "inspired_by": "Der süße Brei, ein Märchen der Brüder Grimm",
+  "themes": [
+    "food",
+    "friends"
+  ],
+  "learning": "Gut zuhören, nachfragen, wenn man etwas nicht weiß, und Fehler wieder gutmachen",
+  "characters": [
+    {
+      "name": "Uhu",
+      "who": "die kluge Eule, die Mehar den Zaubertopf schenkt"
+    },
+    {
+      "name": "Hasi",
+      "who": "ein hungriger Hase, der nicht ganz genau zugehört hat"
+    },
+    {
+      "name": "Die Mäuse von Breidorf",
+      "who": "kleine Dorfmäuse mit großen Löffeln"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Mehar zog ihre gelbe Regenjacke an und sprang in eine große Pfütze. PLATSCH! Plötzlich stand sie in Breidorf, einem kleinen Dorf mit krummen Häusern. Aber die Tiere dort hatten Hunger. Alle Schränke waren leer.",
+      "word": {
+        "de": "die Pfütze",
+        "en": "puddle",
+        "hi": "पोखर",
+        "hi_roman": "pokhar"
+      },
+      "say": {
+        "lang": "de",
+        "text": "PLATSCH!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "Auf einem Ast saß Uhu, die kluge Eule. „Mehar, ich habe etwas für dich“, sagte Uhu und gab ihr einen kleinen, runden Topf. „Das ist ein Zaubertopf. Aber hör jetzt ganz genau zu!“",
+      "word": {
+        "de": "der Topf",
+        "en": "pot",
+        "hi": "बर्तन",
+        "hi_roman": "bartan"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "„Sagst du ‚Töpfchen, koche!‘, dann kocht er süßen Brei. Sagst du ‚Töpfchen, steh!‘, dann hört er auf. Vergiss nie das zweite Zauberwort!“ Mehar nickte ganz ernst. Sie hatte gut zugehört.",
+      "word": {
+        "de": "zuhören",
+        "en": "to listen",
+        "hi": "सुनना",
+        "hi_roman": "sunna"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Töpfchen, koche!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Mehar probierte es aus. „Töpfchen, koche!“ Blubb, blubb! Schon war der Topf voll mit warmem, süßem Brei. „Töpfchen, steh!“ Und er hörte auf. Alle Tiere aßen sich satt. Hurra!",
+      "word": {
+        "de": "der Brei",
+        "en": "porridge",
+        "hi": "दलिया",
+        "hi_roman": "daliya"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "Am Abend wurde Mehar müde und machte ein kleines Nickerchen. Da kam Hasi, der Hase, vorbei. Er hatte schon wieder Hunger. „Ich weiß doch, wie das geht“, dachte er. Aber hatte Hasi gut zugehört?",
+      "word": {
+        "de": "müde",
+        "en": "tired",
+        "hi": "थका हुआ",
+        "hi_roman": "thaka hua"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "„Töpfchen, koche!“, rief Hasi. Blubb, blubb! Hasi aß, bis sein Bauch kugelrund war. „Genug! Halt! Stopp! Aus!“ Aber der Topf kochte einfach weiter. Blubb, blubb, blubb!",
+      "word": {
+        "de": "genug",
+        "en": "enough",
+        "hi": "बस",
+        "hi_roman": "bas"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Halt! Stopp! Aus!"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Der Brei lief über den Tisch, aus der Tür und die Straße hinunter. Bald steckten alle Häuser im Brei! Hasi hüpfte auf ein Dach. „Hilfe! Ich habe das Zauberwort vergessen!“",
+      "word": {
+        "de": "die Hilfe",
+        "en": "help",
+        "hi": "मदद",
+        "hi_roman": "madad"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "Mehar wachte auf, weil warmer Brei unter der Tür hereinkroch. Zum Glück hatte sie ihre roten Gummistiefel an! Sie stapfte durch den klebrigen Brei, matsch, matsch, matsch, bis zum Topf.",
+      "word": {
+        "de": "die Gummistiefel",
+        "en": "wellies",
+        "hi": "गमबूट",
+        "hi_roman": "gamboot"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "Weißt du noch, welches Wort Mehar jetzt rufen musste? Sie holte tief Luft: „Töpfchen, steh!“ Und der Topf hörte sofort auf. Ganz still. Nur noch ein allerletztes, kleines Blubb.",
+      "word": {
+        "de": "das Wort",
+        "en": "word",
+        "hi": "शब्द",
+        "hi_roman": "shabd"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Töpfchen, steh!"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Hasi ließ die Ohren hängen. „Es tut mir leid, Mehar. Ich hätte dich fragen sollen.“ Mehar war nicht böse. Sie umarmte ihn. „Jeder macht mal Fehler. Komm, wir machen es wieder gut!“",
+      "word": {
+        "de": "der Fehler",
+        "en": "mistake",
+        "hi": "ग़लती",
+        "hi_roman": "galti"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "Aber wie räumt man so viel Brei auf? Mehar hatte eine Idee. Alle Tiere holten ihre Löffel und aßen sich einen Weg zurück nach Hause. Mampf, mampf, mampf! Am Ende war Breidorf blitzsauber.",
+      "word": {
+        "de": "der Löffel",
+        "en": "spoon",
+        "hi": "चम्मच",
+        "hi_roman": "chammach"
+      }
+    },
+    {
+      "image": "12.svg",
+      "text": "Mehar gab Uhu den Zaubertopf zurück und sprang wieder in die Pfütze. PLATSCH! Schon lag sie in ihrem warmen Bett. „Töpfchen, steh“, murmelte sie, kicherte leise und schlief ein.",
+      "word": {
+        "de": "gute Nacht",
+        "en": "goodnight",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      }
+    }
+  ],
+  "moral": {
+    "de": "Hör gut zu, und wenn du etwas nicht genau weißt, frag lieber nach. Und wenn doch etwas schiefgeht: Fehler kann man zusammen wieder gutmachen.",
+    "en": "Listen carefully, and if you are not sure about something, ask. And if something still goes wrong: mistakes can be put right together.",
+    "hi": "ध्यान से सुनो, और अगर कोई बात ठीक से न पता हो, तो पूछ लो। और अगर फिर भी कुछ गड़बड़ हो जाए, तो मिलकर ग़लती ठीक की जा सकती है।",
+    "hi_roman": "Dhyaan se suno, aur agar koi baat theek se na pata ho, to poochh lo. Aur agar phir bhi kuch gadbad ho jaaye, to milkar galti theek ki ja sakti hai."
+  },
+  "questions": [
+    {
+      "de": "Welche zwei Zauberwörter hat Uhu Mehar verraten?"
+    },
+    {
+      "de": "Was hätte Hasi besser machen können?"
+    },
+    {
+      "de": "Was machst du, wenn du etwas nicht genau weißt?"
+    }
+  ]
+}

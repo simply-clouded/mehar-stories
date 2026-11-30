@@ -1,0 +1,203 @@
+{
+  "id": "2026-11-30-mehar-aur-jaadui-aam-ka-ped",
+  "book": "hi",
+  "number": 6,
+  "date": "2026-11-30",
+  "title": {
+    "hi": "मेहर और जादुई आम का पेड़",
+    "hi_roman": "Mehar aur jaadui aam ka ped",
+    "en": "Mehar and the Magic Mango Tree",
+    "de": "Mehar und der Zaubermangobaum"
+  },
+  "inspired_by": "एक नई कहानी: आमनगर का जादुई पेड़",
+  "themes": [
+    "food",
+    "friends",
+    "nature"
+  ],
+  "learning": "बाँटने से ख़ुशी बढ़ती है, और प्यार से बात बदल सकती है",
+  "characters": [
+    {
+      "name": "भोलू",
+      "who": "एक शरारती बंदर, जो सारे आम अपने पास रखना चाहता है"
+    },
+    {
+      "name": "मोती",
+      "who": "लाल कपड़े वाला बड़ा हाथी, जो पेड़ का राज़ जानता है"
+    },
+    {
+      "name": "हासी और धीमू",
+      "who": "भूखा खरगोश और धीमा कछुआ, मेहर के दोस्त"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "मेहर ने खिड़की से झाँका, तो एक सुनहरी तितली दिखी। मेहर उसके पीछे-पीछे चली और पहुँच गई आमनगर! वहाँ एक जादुई आम का पेड़ था, जिस पर सोने जैसे आम चमक रहे थे।",
+      "roman": "Mehar ne khidki se jhaanka, to ek sunehri titli dikhi. Mehar uske peeche-peeche chali aur pahunch gayi Aamnagar! Wahaan ek jaadui aam ka ped tha, jis par sone jaise aam chamak rahe the.",
+      "word": {
+        "hi": "आम",
+        "hi_roman": "aam",
+        "en": "mango",
+        "de": "die Mango"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "मोती हाथी ने सूँड़ उठाकर कहा, \"नमस्ते मेहर! यह पेड़ सबको मीठे आम देता है। पर एक बात याद रखना: यह पेड़ उतना ही फलता है, जितना हम बाँटते हैं।\"",
+      "roman": "Moti haathi ne soond uthaakar kaha, \"Namaste Mehar! Yeh ped sabko meethe aam deta hai. Par ek baat yaad rakhna: yeh ped utna hi phalta hai, jitna hum baant-te hain.\"",
+      "word": {
+        "hi": "पेड़",
+        "hi_roman": "ped",
+        "en": "tree",
+        "de": "der Baum"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "नमस्ते मेहर!",
+        "roman": "Namaste Mehar!"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "तभी भोलू बंदर कूदता हुआ आया। उसने पेड़ के चारों ओर एक ऊँची बाड़ बना दी। \"आज से सारे आम मेरे हैं!\" वह चिल्लाया। \"किसी को एक भी नहीं मिलेगा!\"",
+      "roman": "Tabhi Bholu bandar koodta hua aaya. Usne ped ke chaaron or ek oonchi baad bana di. \"Aaj se saare aam mere hain!\" woh chillaaya. \"Kisi ko ek bhi nahin milega!\"",
+      "word": {
+        "hi": "मेरा",
+        "hi_roman": "mera",
+        "en": "mine",
+        "de": "meins"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "हासी खरगोश और धीमू कछुआ उदास हो गए। उन्हें बहुत भूख लगी थी। मेहर को ग़ुस्सा आया। \"भोलू, यह ठीक नहीं है!\" वह बोली। पर भोलू ने बस जीभ निकालकर चिढ़ाया।",
+      "roman": "Hasi khargosh aur Dheemu kachhua udaas ho gaye. Unhein bahut bhookh lagi thi. Mehar ko gussa aaya. \"Bholu, yeh theek nahin hai!\" woh boli. Par Bholu ne bas jeebh nikaalkar chidhaaya.",
+      "word": {
+        "hi": "भूख",
+        "hi_roman": "bhookh",
+        "en": "hunger",
+        "de": "der Hunger"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "फिर कुछ अजीब हुआ। भोलू ने जितने आम तोड़े, सब छोटे और खट्टे निकले! छी! और पेड़ की पत्तियाँ धीरे-धीरे मुरझाने लगीं। क्या तुम बता सकते हो, ऐसा क्यों हुआ?",
+      "roman": "Phir kuch ajeeb hua. Bholu ne jitne aam tode, sab chhote aur khatte nikle! Chhee! Aur ped ki pattiyaan dheere-dheere murjhaane lagin. Kya tum bata sakte ho, aisa kyon hua?",
+      "word": {
+        "hi": "खट्टा",
+        "hi_roman": "khatta",
+        "en": "sour",
+        "de": "sauer"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "मेहर ने सोचा और सोचा। फिर उसे मोती की बात याद आई: \"पेड़ उतना ही फलता है, जितना हम बाँटते हैं।\" भोलू कुछ भी नहीं बाँट रहा था, इसलिए पेड़ उदास था!",
+      "roman": "Mehar ne socha aur socha. Phir use Moti ki baat yaad aayi: \"Ped utna hi phalta hai, jitna hum baant-te hain.\" Bholu kuch bhi nahin baant raha tha, isliye ped udaas tha!",
+      "word": {
+        "hi": "सोचना",
+        "hi_roman": "sochna",
+        "en": "to think",
+        "de": "nachdenken"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "अब मोती को भी ग़ुस्सा आ गया। \"चलो, बाड़ तोड़ देते हैं और भोलू को भगा देते हैं!\" वह ज़ोर से चिंघाड़ा। ढूँ-ढूँ! बेचारा भोलू डरकर पेड़ के पीछे छिप गया।",
+      "roman": "Ab Moti ko bhi gussa aa gaya. \"Chalo, baad tod dete hain aur Bholu ko bhaga dete hain!\" woh zor se chinghaada. Dhoon-dhoon! Bechaara Bholu darkar ped ke peeche chhip gaya.",
+      "word": {
+        "hi": "ग़ुस्सा",
+        "hi_roman": "gussa",
+        "en": "anger",
+        "de": "die Wut"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "ढूँ-ढूँ!",
+        "roman": "Dhoon-dhoon!"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "\"रुको!\" मेहर बोली। \"लड़ाई से तो पेड़ और उदास हो जाएगा।\" मेहर के पास एक आख़िरी मीठा आम बचा था। वह धीरे से बाड़ के पास गई और आम भोलू की ओर बढ़ाया। \"यह तुम्हारे लिए है।\"",
+      "roman": "\"Ruko!\" Mehar boli. \"Ladaai se to ped aur udaas ho jaayega.\" Mehar ke paas ek aakhiri meetha aam bacha tha. Woh dheere se baad ke paas gayi aur aam Bholu ki or badhaaya. \"Yeh tumhaare liye hai.\"",
+      "word": {
+        "hi": "बाँटना",
+        "hi_roman": "baantna",
+        "en": "to share",
+        "de": "teilen"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "भोलू हैरान रह गया। \"मेरे लिए? पर मैंने तो तुम्हें कुछ नहीं दिया!\" उसने आम चखा। वह इतना मीठा था कि भोलू की आँखें भर आईं। \"मुझे माफ़ कर दो,\" वह धीरे से बोला।",
+      "roman": "Bholu hairaan reh gaya. \"Mere liye? Par maine to tumhein kuch nahin diya!\" Usne aam chakha. Woh itna meetha tha ki Bholu ki aankhen bhar aayin. \"Mujhe maaf kar do,\" woh dheere se bola.",
+      "word": {
+        "hi": "मीठा",
+        "hi_roman": "meetha",
+        "en": "sweet",
+        "de": "süß"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "भोलू ने बाड़ हटा दी और सबको आम बाँटने लगा: \"एक हासी के लिए, एक धीमू के लिए, एक मोती के लिए!\" और देखो! पेड़ फिर से हरा हो गया, और पहले से भी ज़्यादा सुनहरे आम आ गए!",
+      "roman": "Bholu ne baad hata di aur sabko aam baantne laga: \"Ek Hasi ke liye, ek Dheemu ke liye, ek Moti ke liye!\" Aur dekho! Ped phir se hara ho gaya, aur pehle se bhi zyaada sunhare aam aa gaye!",
+      "word": {
+        "hi": "दोस्त",
+        "hi_roman": "dost",
+        "en": "friend",
+        "de": "der Freund"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "सबने मिलकर पेड़ के नीचे दावत की और गाना गाया: \"बाँटो तो बढ़े, छीनो तो घटे!\" भोलू सबसे ज़ोर से गा रहा था। मेहर इतना हँसी कि उसके गाल लाल हो गए।",
+      "roman": "Sabne milkar ped ke neeche daawat ki aur gaana gaaya: \"Baanto to badhe, chheeno to ghate!\" Bholu sabse zor se ga raha tha. Mehar itna hansi ki uske gaal laal ho gaye.",
+      "word": {
+        "hi": "दावत",
+        "hi_roman": "daawat",
+        "en": "feast",
+        "de": "das Festessen"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "बाँटो तो बढ़े, छीनो तो घटे!",
+        "roman": "Baanto to badhe, chheeno to ghate!"
+      }
+    },
+    {
+      "image": "12.svg",
+      "text": "सुनहरी तितली मेहर को घर ले आई। तकिए के पास एक छोटा-सा सुनहरा आम रखा था। \"कल मैं इसे सबके साथ बाँटूँगी,\" मेहर ने सोचा, और मीठी नींद सो गई।",
+      "roman": "Sunehri titli Mehar ko ghar le aayi. Takiye ke paas ek chhota-sa sunehra aam rakha tha. \"Kal main ise sabke saath baantoongi,\" Mehar ne socha, aur meethi neend so gayi.",
+      "word": {
+        "hi": "नींद",
+        "hi_roman": "neend",
+        "en": "sleep",
+        "de": "der Schlaf"
+      }
+    }
+  ],
+  "moral": {
+    "hi": "बाँटने से ख़ुशी बढ़ती है, और छीनने से घटती है। जो हमसे अच्छा व्यवहार न करे, उससे भी प्यार से पेश आएँ, तो वह बदल सकता है।",
+    "hi_roman": "Baantne se khushi badhti hai, aur chheenne se ghat-ti hai. Jo humse achchha vyavhaar na kare, usse bhi pyaar se pesh aayen, to woh badal sakta hai.",
+    "en": "Sharing makes happiness grow, and grabbing makes it shrink. If we are kind even to someone who was unkind, they can change.",
+    "de": "Teilen lässt die Freude wachsen, und Wegnehmen lässt sie schrumpfen. Wenn wir sogar zu jemandem freundlich sind, der unfreundlich war, kann er sich ändern."
+  },
+  "questions": [
+    {
+      "hi": "पेड़ के आम खट्टे क्यों हो गए?",
+      "hi_roman": "Ped ke aam khatte kyon ho gaye?"
+    },
+    {
+      "hi": "जब सब ग़ुस्से में थे, तब मेहर ने क्या किया?",
+      "hi_roman": "Jab sab gusse mein the, tab Mehar ne kya kiya?"
+    },
+    {
+      "hi": "आज तुमने किसके साथ कुछ बाँटा?",
+      "hi_roman": "Aaj tumne kiske saath kuch baanta?"
+    }
+  ]
+}

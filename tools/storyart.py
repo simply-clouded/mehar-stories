@@ -966,7 +966,7 @@ def jamun(x, y, s=1, fruit="#5b2a86"):
 
 def monkey(x, y, s=1, mood="happy", arms="down", eyes="open", flip=False):
     """Chiku the monkey, standing, feet at (x, y). About 170*s tall.
-    mood: happy | scared | laugh;  arms: down | up | hold (right hand out, holding a jamun)."""
+    mood: happy | scared | laugh | cross | sad | cheeky;  arms: down | up | hold (right hand out, holding a jamun)."""
     fur, dark, face = "#8a5a36", "#6e4426", "#f3d3a8"
     ink = "#2a1b14"
     p = [f'<path d="M22,-34 C80,-30 80,-100 44,-100 C24,-100 26,-76 42,-78" fill="none" stroke="{fur}" stroke-width="9" stroke-linecap="round"/>',
@@ -997,9 +997,21 @@ def monkey(x, y, s=1, mood="happy", arms="down", eyes="open", flip=False):
             p.append(f'<ellipse cx="{ex}" cy="-125" rx="4.5" ry="5.5" fill="{ink}"/><circle cx="{ex + 1.6}" cy="-127" r="1.6" fill="#fff"/>')
     if mood == "scared":
         p.append(f'<path d="M-20,-140 L-6,-136 M20,-140 L6,-136" stroke="{dark}" stroke-width="3" stroke-linecap="round"/>')
+    elif mood == "cross":
+        p.append(f'<path d="M-21,-141 L-5,-134 M21,-141 L5,-134" stroke="{ink}" stroke-width="3.4" stroke-linecap="round"/>')
+    elif mood == "sad":
+        p.append(f'<path d="M-20,-134 L-6,-140 M20,-134 L6,-140" stroke="{dark}" stroke-width="3" stroke-linecap="round"/>'
+                 f'<path d="M-12,-118 q-4,8 0,11 q4,-3 0,-11 Z" fill="#9cc7ff"/>')
     p.append(f'<circle cx="-3" cy="-110" r="1.8" fill="{ink}"/><circle cx="3" cy="-110" r="1.8" fill="{ink}"/>')
     if mood == "scared":
         p.append(f'<ellipse cx="0" cy="-99" rx="5" ry="6" fill="#6a2a1a"/>')
+    elif mood == "cross":
+        p.append(f'<path d="M-10,-98 Q0,-106 10,-98" fill="none" stroke="{ink}" stroke-width="2.8" stroke-linecap="round"/>')
+    elif mood == "sad":
+        p.append(f'<path d="M-9,-97 Q0,-104 9,-97" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>')
+    elif mood == "cheeky":
+        p.append(f'<path d="M-10,-102 Q0,-94 10,-102" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
+                 f'<path d="M-5,-100 Q-5,-88 0,-88 Q5,-88 5,-100 Z" fill="#ff7f8f"/>')
     elif mood == "laugh":
         p.append(f'<path d="M-11,-103 Q0,-86 11,-103 Z" fill="#6a2a1a"/><ellipse cx="0" cy="-95" rx="5" ry="3" fill="#ff8d8d"/>')
     else:
@@ -1909,3 +1921,245 @@ def race_path(y=500, color="#d9b98a"):
     """A sandy race path winding up to a hill."""
     return (f'<path d="M-20,{y+100} C120,{y+40} 260,{y+20} 330,{y-40} C380,{y-80} 460,{y-90} 620,{y-120} L620,{y-90} C480,{y-60} 420,{y-40} 380,{y} '
             f'C320,{y+60} 200,{y+90} 60,{y+130} Z" fill="{color}"/>')
+
+
+# ---------------------------------------------------------------- the moonbeam train (2026-11-30)
+
+def dream_bubble(x, y, r=22, kind="pancake"):
+    """A shiny dream bubble with a little picture inside, centred at (x, y).
+    kind: pancake | puppy | wings | heart | star"""
+    k = r / 22
+    glyph = {
+        "pancake": '<ellipse cx="0" cy="8" rx="12" ry="4" fill="#d99a4e"/><ellipse cx="0" cy="3" rx="12" ry="4" fill="#e8b06a"/>'
+                   '<ellipse cx="0" cy="-2" rx="12" ry="4" fill="#f2c27e"/><rect x="-3" y="-8" width="6" height="5" rx="1" fill="#ffe680"/>',
+        "puppy": '<path d="M-11,-8 Q-16,4 -9,6 Z M11,-8 Q16,4 9,6 Z" fill="#8a5a36"/><circle cx="0" cy="0" r="9" fill="#d9a066"/>'
+                 '<circle cx="-3.5" cy="-2" r="1.6" fill="#2a1b14"/><circle cx="3.5" cy="-2" r="1.6" fill="#2a1b14"/><ellipse cx="0" cy="3" rx="2.6" ry="2" fill="#2a1b14"/>',
+        "wings": '<path d="M0,2 C-6,-10 -18,-10 -16,-2 C-18,4 -8,6 0,2 Z M0,2 C6,-10 18,-10 16,-2 C18,4 8,6 0,2 Z" fill="#ffffff"/>',
+        "heart": '<path d="M0,9 C-14,0 -12,-11 -5,-11 C-2,-11 0,-8 0,-6 C0,-8 2,-11 5,-11 C12,-11 14,0 0,9 Z" fill="#ff7fb6"/>',
+        "star": f'<path d="{star_path(0, 0, 11)}" fill="#ffe680"/>',
+    }[kind]
+    return g('<circle r="22" fill="#e9e2ff" opacity="0.35" stroke="#ffffff" stroke-width="2"/>' + glyph
+             + '<path d="M-14,-8 Q-12,-16 -4,-18" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>', x, y, k)
+
+
+def star_friend(x, y, s=1, mood="happy", cap=True):
+    """Pip, a little star with a train-driver's cap, centred at (x, y). About 110*s wide.
+    mood: happy | laugh | scared | sad | proud | sleepy"""
+    ink = "#4a3a10"
+    p = [f'<circle r="70" fill="#ffe680" opacity="0.15"/>',
+         f'<path d="{star_path(0, 0, 55, inner=0.5)}" fill="#ffd23f" stroke="#ffd23f" stroke-width="12" stroke-linejoin="round"/>',
+         f'<path d="{star_path(0, 2, 40, inner=0.5)}" fill="#ffe680"/>']
+    if mood in ("happy", "proud"):
+        p.append(f'<ellipse cx="-11" cy="-4" rx="4" ry="5" fill="{ink}"/><ellipse cx="11" cy="-4" rx="4" ry="5" fill="{ink}"/>'
+                 '<circle cx="-9.5" cy="-6" r="1.5" fill="#fff"/><circle cx="12.5" cy="-6" r="1.5" fill="#fff"/>'
+                 f'<path d="M-9,8 Q0,{18 if mood == "proud" else 15} 9,8" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>')
+    elif mood == "laugh":
+        p.append(f'<path d="M-15,-4 q4,-6 8,0 M7,-4 q4,-6 8,0" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 f'<path d="M-10,6 Q0,22 10,6 Z" fill="#8a3a2a"/><ellipse cx="0" cy="13" rx="4" ry="2.4" fill="#ff8d8d"/>')
+    elif mood == "scared":
+        p.append(f'<circle cx="-11" cy="-4" r="6.5" fill="#fff"/><circle cx="11" cy="-4" r="6.5" fill="#fff"/>'
+                 f'<circle cx="-11" cy="-3" r="3" fill="{ink}"/><circle cx="11" cy="-3" r="3" fill="{ink}"/>'
+                 f'<path d="M-8,13 q2,-4 4,0 q2,4 4,0 q2,-4 4,0" fill="none" stroke="{ink}" stroke-width="2.6" stroke-linecap="round"/>'
+                 '<path d="M-72,-10 q-8,10 0,20 M-84,-16 q-10,16 0,32 M72,-10 q8,10 0,20 M84,-16 q10,16 0,32" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>'
+                 '<path d="M26,-14 q-4,8 0,10 q4,-2 0,-10 Z" fill="#9cc7ff"/>')
+    elif mood == "sad":
+        p.append(f'<path d="M-15,-2 q4,4 8,0 M7,-2 q4,4 8,0" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 f'<path d="M-8,14 Q0,7 8,14" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 '<path d="M-12,4 q-5,9 0,12 q5,-3 0,-12 Z M12,4 q-5,9 0,12 q5,-3 0,-12 Z" fill="#9cc7ff"/>')
+    else:  # sleepy
+        p.append(f'<path d="M-15,-3 q4,4 8,0 M7,-3 q4,4 8,0" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 f'<ellipse cx="0" cy="11" rx="3.5" ry="4" fill="#8a3a2a"/>')
+    p.append('<ellipse cx="-20" cy="8" rx="6" ry="3.5" fill="#ff9a8a" opacity="0.6"/><ellipse cx="20" cy="8" rx="6" ry="3.5" fill="#ff9a8a" opacity="0.6"/>')
+    if cap:
+        p.append('<path d="M-17,-40 Q-16,-62 2,-62 Q18,-60 17,-40 Z" fill="#2f3f8f"/>'
+                 '<rect x="-17" y="-44" width="34" height="6" fill="#ffd23f"/>'
+                 '<path d="M-17,-38 Q-30,-38 -32,-33 L-12,-36 Z" fill="#1f2a66"/>'
+                 f'<path d="{star_path(0, -52, 5)}" fill="#ffd23f"/>')
+    return g("".join(p), x, y, s)
+
+
+def glow_worm(x, y, s=1, mood="happy", flip=False):
+    """A little glowing worm, facing right, resting on (x, y). About 70*s long.
+    mood: happy | laugh | asleep"""
+    ink = "#1f3a1a"
+    p = ['<ellipse cx="0" cy="-12" rx="52" ry="30" fill="#c8ff6a" opacity="0.22"/>']
+    for i, (bx, r) in enumerate(((-26, 9), (-14, 11), (0, 12))):
+        p.append(f'<circle cx="{bx}" cy="-{r}" r="{r}" fill="{"#e8ff7a" if i == 0 else "#a6e05a"}"/>')
+    p.append('<circle cx="18" cy="-18" r="15" fill="#a6e05a"/><path d="M14,-32 q-2,-10 -8,-12 M22,-32 q2,-10 8,-12" fill="none" stroke="#6aa83a" stroke-width="2.4" stroke-linecap="round"/>'
+             '<circle cx="6" cy="-44" r="3" fill="#e8ff7a"/><circle cx="30" cy="-44" r="3" fill="#e8ff7a"/>')
+    if mood == "asleep":
+        p.append(f'<path d="M12,-19 q3,3 6,0 M21,-19 q3,3 6,0" fill="none" stroke="{ink}" stroke-width="2" stroke-linecap="round"/>')
+    else:
+        p.append(f'<circle cx="14" cy="-20" r="2.6" fill="{ink}"/><circle cx="24" cy="-20" r="2.6" fill="{ink}"/>')
+        p.append(f'<path d="M13,-12 Q19,{-4 if mood == "laugh" else -8} 25,-12{" Z" if mood == "laugh" else ""}" fill="{"#2a5a1a" if mood == "laugh" else "none"}" stroke="{ink}" stroke-width="2" stroke-linecap="round"/>')
+    p.append('<ellipse cx="10" cy="-13" rx="3.5" ry="2" fill="#ff9a8a" opacity="0.6"/><ellipse cx="29" cy="-13" rx="3.5" ry="2" fill="#ff9a8a" opacity="0.6"/>')
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def moon_train(x, y, s=1, driver=None, bubbles=("puppy", "pancake", "wings", "heart"), lit=True):
+    """The Moonbeam Train: a silver engine (facing right) pulling two carriages.
+    (x, y) is the middle of the track under it. About 470*s long.
+    driver: svg drawn in the cab window, in train space, around (70, -95).
+    bubbles: up to four dream_bubble kinds shown in the carriage windows ("" or None = empty)."""
+    silver, shade, trim, gold = "#e3e9f7", "#aab6d6", "#7f8cff", "#ffd23f"
+    win = "#fff3c4" if lit else "#3b4470"
+    p = []
+    # carriages
+    for cx in (-200, -60):
+        p.append(f'<rect x="{cx-60}" y="-96" width="120" height="74" rx="14" fill="{silver}"/>'
+                 f'<rect x="{cx-66}" y="-104" width="132" height="14" rx="7" fill="{trim}"/>'
+                 f'<rect x="{cx-60}" y="-36" width="120" height="10" fill="{shade}"/>'
+                 f'<rect x="{cx-48}" y="-84" width="40" height="36" rx="8" fill="{win}"/><rect x="{cx+8}" y="-84" width="40" height="36" rx="8" fill="{win}"/>')
+    p.append(f'<path d="M-140,-34 L-120,-34 M0,-34 L22,-34" stroke="{shade}" stroke-width="6"/>')
+    # engine
+    p.append(f'<rect x="20" y="-80" width="190" height="58" rx="26" fill="{silver}"/>'
+             f'<rect x="20" y="-150" width="90" height="128" rx="14" fill="{silver}"/>'
+             f'<rect x="12" y="-160" width="106" height="16" rx="8" fill="{trim}"/>'
+             f'<rect x="38" y="-130" width="56" height="44" rx="10" fill="{win}"/>'
+             f'<rect x="150" y="-124" width="26" height="46" rx="6" fill="{shade}"/><rect x="144" y="-132" width="38" height="12" rx="6" fill="{trim}"/>'
+             f'<circle cx="208" cy="-52" r="14" fill="{gold}"/><circle cx="208" cy="-52" r="24" fill="{gold}" opacity="0.25"/>'
+             f'<path d="M136,-60 a16,16 0 1 0 0,-1 Z" fill="none"/>'
+             f'<path d="M128,-66 a14,14 0 1 0 14,-14 a10,10 0 1 1 -14,14 Z" fill="{gold}"/>'
+             f'<rect x="20" y="-36" width="190" height="10" fill="{shade}"/>'
+             f'<path d="M210,-24 L236,-4 L200,-4 Z" fill="{trim}"/>')
+    if driver:
+        p.append(driver)
+    p.append(f'<rect x="20" y="-90" width="90" height="10" fill="{silver}"/>')  # sill in front of the driver
+    # wheels
+    for wx in (-236, -164, -96, -24, 50, 110, 170):
+        p.append(f'<circle cx="{wx}" cy="-14" r="15" fill="#5a5f8f"/><circle cx="{wx}" cy="-14" r="6" fill="{gold}"/>')
+    if bubbles:
+        spots = ((-224, -66), (-176, -66), (-84, -66), (-36, -66))
+        for (bx, by), kind in zip(spots, bubbles):
+            if kind:
+                p.append(dream_bubble(bx, by, 15, kind))
+    return g("".join(p), x, y, s)
+
+
+def moon_track(y=520, x1=-20, x2=620, color="#fff3c4"):
+    """A glowing moonbeam railway along y."""
+    ties = "".join(f'<rect x="{x}" y="{y-2}" width="8" height="16" rx="2" fill="{color}" opacity="0.6"/>' for x in range(x1 + 10, x2, 34))
+    return (f'<rect x="{x1}" y="{y-10}" width="{x2-x1}" height="26" fill="{color}" opacity="0.18"/>' + ties
+            + f'<rect x="{x1}" y="{y}" width="{x2-x1}" height="5" rx="2" fill="{color}"/>')
+
+
+def tunnel(x, y, s=1, color="#5a5d9e", dark="#0e1030", rim="#8a8ccc"):
+    """A big rocky tunnel mouth in a cloud cliff, base centre at (x, y). About 380*s wide."""
+    return g(f'<path d="M-190,0 C-200,-200 -100,-300 0,-300 C110,-300 200,-200 190,0 Z" fill="{color}"/>'
+             f'<path d="M-110,0 C-110,-180 110,-180 110,0 Z" fill="{rim}"/>'
+             f'<path d="M-92,0 C-92,-158 92,-158 92,0 Z" fill="{dark}"/>'
+             + "".join(f'<rect x="{bx}" y="{by}" width="34" height="18" rx="6" fill="{rim}" opacity="0.45"/>'
+                       for bx, by in ((-160, -150), (-150, -90), (120, -140), (130, -70), (-60, -250), (30, -240))), x, y, s)
+
+
+# ---------------------------------------------------------------- sweet porridge (2026-11-30)
+
+def magic_pot(x, y, s=1, cooking=False, overflow=False, mood=None):
+    """A little blue enamel magic pot full of porridge, base centre at (x, y). About 160*s wide.
+    cooking: bubbles and steam; overflow: porridge spilling down; mood: None | happy | sleepy (a face)."""
+    pot, dark, por, por2 = "#3f7be8", "#2f5fc0", "#f6e2b3", "#e8c98a"
+    p = [f'<path d="M-50,-4 L-58,8 M50,-4 L58,8 M0,0 L0,10" stroke="{dark}" stroke-width="8" stroke-linecap="round"/>',
+         f'<path d="M-92,-80 q-24,4 -20,24 M92,-80 q24,4 20,24" fill="none" stroke="{dark}" stroke-width="9" stroke-linecap="round"/>',
+         f'<path d="M-90,-96 C-100,-30 -60,0 0,0 C60,0 100,-30 90,-96 Z" fill="{pot}"/>',
+         f'<ellipse cx="0" cy="-96" rx="94" ry="20" fill="{dark}"/>',
+         f'<ellipse cx="0" cy="-98" rx="84" ry="15" fill="{por}"/>',
+         ''.join(f'<circle cx="{dx}" cy="{dy}" r="5" fill="#ffffff" opacity="0.9"/>' for dx, dy in ((-60, -60), (-30, -30), (20, -50), (55, -26), (64, -70), (-8, -74)))]
+    if overflow:
+        p.append(f'<path d="M-90,-104 C-110,-120 -60,-150 0,-140 C60,-150 110,-120 90,-104 C96,-70 84,-50 80,-40 C74,-30 70,-60 66,-80 '
+                 f'C50,-70 40,-90 30,-90 C24,-60 16,-50 12,-60 C8,-80 -20,-84 -40,-86 C-46,-60 -56,-50 -60,-66 C-66,-84 -80,-90 -84,-80 C-90,-60 -98,-70 -90,-104 Z" fill="{por}"/>'
+                 f'<path d="M-60,-130 Q0,-146 60,-130" fill="none" stroke="{por2}" stroke-width="5" stroke-linecap="round"/>')
+    if cooking or overflow:
+        p.append(''.join(f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{por}" stroke="{por2}" stroke-width="2.5"/>'
+                         for bx, by, br in ((-30, -112, 9), (20, -118, 12), (52, -106, 7), (-6, -130, 6)))
+                 + '<path d="M-30,-140 q-12,-20 0,-40 q12,-20 0,-40 M20,-150 q-12,-20 0,-40 q12,-20 0,-40" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.55"/>')
+    if mood:
+        ink = "#1b2a5a"
+        if mood == "sleepy":
+            p.append(f'<path d="M-30,-50 q8,6 16,0 M14,-50 q8,6 16,0" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>')
+        else:
+            p.append(f'<ellipse cx="-22" cy="-52" rx="6" ry="7" fill="{ink}"/><ellipse cx="22" cy="-52" rx="6" ry="7" fill="{ink}"/>'
+                     '<circle cx="-20" cy="-55" r="2" fill="#fff"/><circle cx="24" cy="-55" r="2" fill="#fff"/>')
+        p.append(f'<path d="M-12,-34 Q0,-24 12,-34" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
+                 '<ellipse cx="-42" cy="-36" rx="9" ry="5" fill="#ff9ec4" opacity="0.8"/><ellipse cx="42" cy="-36" rx="9" ry="5" fill="#ff9ec4" opacity="0.8"/>')
+    return g("".join(p), x, y, s)
+
+
+def porridge_flood(y=440, color="#f6e2b3", shade="#e8c98a"):
+    """Sweet porridge filling the picture from y down, with lumpy waves and bubbles."""
+    top = f"M0,{y} " + " ".join(f"Q{x + 25},{y - 22 if (x // 50) % 2 else y + 8} {x + 50},{y}" for x in range(0, 600, 50))
+    bubbles = "".join(f'<circle cx="{bx}" cy="{y + dy}" r="{r}" fill="{color}" stroke="{shade}" stroke-width="2.5"/>'
+                      for bx, dy, r in ((70, 40, 9), (190, 80, 6), (330, 50, 11), (470, 90, 7), (540, 30, 8), (260, 130, 7)))
+    return (f'<path d="{top} V600 H0 Z" fill="{color}"/>'
+            f'<path d="{top}" fill="none" stroke="{shade}" stroke-width="6" stroke-linecap="round"/>' + bubbles)
+
+
+def spoon(x, y, s=1, angle=-30, color="#c89058"):
+    """A wooden spoon, handle end at (x, y), bowl up. About 120*s long."""
+    return g(f'<g transform="rotate({angle})"><rect x="-5" y="-90" width="10" height="90" rx="5" fill="{color}"/>'
+             f'<ellipse cx="0" cy="-108" rx="18" ry="24" fill="{color}"/><ellipse cx="0" cy="-110" rx="12" ry="17" fill="#a8774a"/></g>', x, y, s)
+
+
+# ---------------------------------------------------------------- the magic mango tree (2026-11-30)
+
+def butterfly(x, y, s=1, color="#ffd23f", flip=False):
+    """A little golden butterfly, centred at (x, y). About 70*s wide."""
+    inner = (f'<circle r="36" fill="{color}" opacity="0.15"/>'
+             f'<path d="M0,0 C-10,-34 -40,-34 -34,-6 C-32,4 -12,4 0,0 Z M0,0 C10,-34 40,-34 34,-6 C32,4 12,4 0,0 Z" fill="{color}"/>'
+             f'<path d="M0,2 C-8,22 -26,24 -24,10 C-22,4 -10,2 0,2 Z M0,2 C8,22 26,24 24,10 C22,4 10,2 0,2 Z" fill="#ff9a3d"/>'
+             '<circle cx="-20" cy="-14" r="4" fill="#ffffff" opacity="0.8"/><circle cx="20" cy="-14" r="4" fill="#ffffff" opacity="0.8"/>'
+             '<rect x="-3" y="-14" width="6" height="28" rx="3" fill="#5a3a1a"/>'
+             '<path d="M-1,-14 q-6,-12 -12,-14 M1,-14 q6,-12 12,-14" fill="none" stroke="#5a3a1a" stroke-width="2" stroke-linecap="round"/>')
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def mango(x, y, s=1, color="#ffc02e", blush="#ff7a3d", leaf=True):
+    """A mango, centred at (x, y). About 34*s tall. color="#9bc94a" for a small sour green one."""
+    return g((f'<path d="M2,-16 q14,-10 22,-4 q-10,8 -22,4 Z" fill="#3f9a55"/>' if leaf else "")
+             + f'<path d="M0,-16 C16,-16 18,8 6,16 C-6,22 -16,10 -14,-2 C-12,-12 -8,-16 0,-16 Z" fill="{color}"/>'
+             + f'<ellipse cx="6" cy="4" rx="7" ry="9" fill="{blush}" opacity="0.35"/><ellipse cx="-6" cy="-6" rx="3" ry="5" fill="#ffffff" opacity="0.45"/>', x, y, s)
+
+
+def mango_tree(x, y, s=1, mood="happy", fruit="gold"):
+    """The magic mango tree with a kind face on its trunk, trunk base at (x, y). About 380*s tall.
+    mood: happy | sad (droopy, pale leaves);  fruit: gold | sour (few small green ones) | none"""
+    sad = mood == "sad"
+    leaf, leaf2 = ("#a8b85a", "#8fa04a") if sad else ("#3f9a55", "#2f8445")
+    trunk, ink = "#8a5a36", "#3a2414"
+    p = [f'<path d="M-30,0 C-26,-80 -22,-140 -16,-190 L16,-190 C22,-140 26,-80 30,0 Z" fill="{trunk}"/>',
+         f'<path d="M-30,0 q-20,4 -34,10 M30,0 q20,4 34,10" stroke="{trunk}" stroke-width="12" stroke-linecap="round"/>']
+    blobs = ((0, -290, 96), (-100, -240, 74), (100, -240, 76), (-60, -330, 60), (60, -330, 62), (-130, -180, 50), (130, -180, 52), (0, -210, 70))
+    if sad:
+        blobs = tuple((bx, by + 26, r * 0.94) for bx, by, r in blobs)
+    p.append("".join(f'<circle cx="{bx}" cy="{by}" r="{r:.0f}" fill="{leaf}"/>' for bx, by, r in blobs))
+    p.append("".join(f'<ellipse cx="{bx}" cy="{by}" rx="16" ry="7" fill="{leaf2}" transform="rotate({rot} {bx} {by})"/>'
+                     for bx, by, rot in ((-80, -280, -20), (40, -300, 30), (110, -220, -40), (-120, -200, 40), (-20, -230, 10), (70, -260, -10))))
+    if sad:
+        p.append("".join(f'<path d="M{bx},{by} q-4,14 2,24" fill="none" stroke="{leaf2}" stroke-width="6" stroke-linecap="round"/>'
+                         for bx, by in ((-150, -150), (-90, -170), (150, -150), (90, -165), (0, -150))))
+    spots = ((-70, -250), (-20, -300), (40, -270), (90, -215), (-110, -200), (10, -220), (70, -320), (-60, -330), (130, -260), (-140, -250), (40, -190))
+    if fruit == "gold":
+        p.append("".join(mango(fx, fy, 1.0) for fx, fy in spots))
+    elif fruit == "sour":
+        p.append("".join(mango(fx, fy, 0.6, "#9bc94a", "#6a9a2a", leaf=False) for fx, fy in spots[::3]))
+    # face on the trunk
+    if sad:
+        p.append(f'<path d="M-14,-120 q5,4 10,0 M4,-120 q5,4 10,0" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 f'<path d="M-8,-98 Q0,-104 8,-98" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>')
+    else:
+        p.append(f'<path d="M-14,-118 q5,-5 10,0 M4,-118 q5,-5 10,0" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 f'<path d="M-9,-104 Q0,-94 9,-104" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 '<ellipse cx="-16" cy="-106" rx="5" ry="3" fill="#ff9a8a" opacity="0.55"/><ellipse cx="16" cy="-106" rx="5" ry="3" fill="#ff9a8a" opacity="0.55"/>')
+    return g("".join(p), x, y, s)
+
+
+def fence(x1, x2, y, h=120, color="#b07a48", dark="#8a5a36"):
+    """A tall wooden picket fence from x1 to x2 standing on y."""
+    pickets = "".join(f'<path d="M{x},{y} V{y-h+12} L{x+11},{y-h} L{x+22},{y-h+12} V{y} Z" fill="{color}" stroke="{dark}" stroke-width="2"/>'
+                      for x in range(int(x1), int(x2) - 18, 30))
+    rails = f'<rect x="{x1}" y="{y-h*0.75:.0f}" width="{x2-x1}" height="12" rx="4" fill="{dark}"/><rect x="{x1}" y="{y-h*0.3:.0f}" width="{x2-x1}" height="12" rx="4" fill="{dark}"/>'
+    return rails + pickets
