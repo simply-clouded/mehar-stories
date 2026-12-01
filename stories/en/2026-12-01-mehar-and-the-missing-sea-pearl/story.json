@@ -1,0 +1,193 @@
+{
+  "id": "2026-12-01-mehar-and-the-missing-sea-pearl",
+  "book": "en",
+  "number": 7,
+  "date": "2026-12-01",
+  "title": {
+    "en": "Mehar and the Missing Sea Pearl",
+    "de": "Mehar und die verschwundene Meeresperle",
+    "hi": "मेहर और खोया हुआ समुद्री मोती",
+    "hi_roman": "Mehar aur khoya hua samudri moti"
+  },
+  "inspired_by": "An original adventure in a town under the sea",
+  "themes": [
+    "sea",
+    "animals",
+    "friends"
+  ],
+  "learning": "Telling the truth is brave, and we should never blame someone without a clue",
+  "characters": [
+    {
+      "name": "Ollie",
+      "who": "a little purple octopus who is scared of the dark"
+    },
+    {
+      "name": "Mr Pinch",
+      "who": "a snappy crab with a kind heart"
+    },
+    {
+      "name": "Granny Shell",
+      "who": "the old sea turtle who looks after Coral Town"
+    },
+    {
+      "name": "Clammy",
+      "who": "a big, sleepy, very ticklish clam"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Splish, splash! At bathtime, Mehar blew the biggest bubble ever. It wrapped around her, and SPLOOSH! Down, down she sank, into a town under the sea, full of shell houses and twinkly fish.",
+      "word": {
+        "en": "bubble",
+        "de": "die Seifenblase",
+        "hi": "बुलबुला",
+        "hi_roman": "bulbula"
+      },
+      "say": {
+        "lang": "en",
+        "text": "SPLOOSH!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "But Coral Town was getting dark. \"Our Moon Pearl is gone!\" cried Granny Shell, the old sea turtle. \"Every night it lights up our town. Without it, the little fish are scared to sleep.\"",
+      "word": {
+        "en": "pearl",
+        "de": "die Perle",
+        "hi": "मोती",
+        "hi_roman": "moti"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "A little purple octopus zoomed up. \"I'm Ollie! I'll help!\" Ollie looked under rocks. Ollie looked behind seaweed. Ollie looked very, very busy. \"I bet Mr Pinch took it!\" he said quickly.",
+      "word": {
+        "en": "octopus",
+        "de": "der Krake",
+        "hi": "ऑक्टोपस",
+        "hi_roman": "octopus"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Mr Pinch the crab clicked his claws. \"Not me!\" he snapped. All the fish frowned. \"Snappy crabs always take things,\" they whispered. Mr Pinch looked down at his feet, very sad.",
+      "word": {
+        "en": "crab",
+        "de": "die Krabbe",
+        "hi": "केकड़ा",
+        "hi_roman": "kekda"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "Mehar nearly said, \"Yes, it was him!\" But she stopped and thought. \"Wait. We have no clues yet. It isn't fair to blame someone without a clue.\" She looked around very carefully.",
+      "word": {
+        "en": "fair",
+        "de": "fair",
+        "hi": "सही",
+        "hi_roman": "sahi"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "On the sand was a trail of tiny purple ink spots. Drip, drip, drip. They did not lead to Mr Pinch. They led straight to Ollie's cave! Can you guess who took the Moon Pearl?",
+      "word": {
+        "en": "clue",
+        "de": "der Hinweis",
+        "hi": "सुराग",
+        "hi_roman": "suraag"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Ollie's eyes filled with tears. \"It was me,\" he whispered. \"My cave is so dark at night. I only borrowed the pearl as a night-light. Then I lost it, and I was too scared to tell.\"",
+      "word": {
+        "en": "truth",
+        "de": "die Wahrheit",
+        "hi": "सच",
+        "hi_roman": "sach"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "Mehar hugged him. \"Telling the truth is brave,\" she said. Ollie swam to Mr Pinch. \"I'm sorry I blamed you.\" Mr Pinch gave a crabby little smile. \"Thank you for telling me.\"",
+      "word": {
+        "en": "sorry",
+        "de": "Entschuldigung",
+        "hi": "माफ़ करना",
+        "hi_roman": "maaf karna"
+      },
+      "say": {
+        "lang": "en",
+        "text": "I'm sorry."
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "But where was the pearl? \"It rolled into Clammy the Clam,\" sniffed Ollie, \"and he snapped shut and fell asleep!\" Knock, knock! Pull, push! Clammy just snored. Their first plan didn't work.",
+      "word": {
+        "en": "clam",
+        "de": "die Muschel",
+        "hi": "सीप",
+        "hi_roman": "seep"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Knock, knock!"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Mehar had a better idea. \"Everybody, tickle!\" Mr Pinch tickled with his claws. Ollie tickled with all eight arms. Clammy wriggled and giggled, HA-HA-HA! His shell popped open, and out rolled the Moon Pearl!",
+      "word": {
+        "en": "to tickle",
+        "de": "kitzeln",
+        "hi": "गुदगुदी करना",
+        "hi_roman": "gudgudi karna"
+      },
+      "say": {
+        "lang": "en",
+        "text": "HA-HA-HA!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "Coral Town glowed again. Granny Shell gave Ollie his very own glowing shell, so his cave would never be dark. Ollie and Mr Pinch waved together. \"Come back soon, Mehar!\"",
+      "word": {
+        "en": "light",
+        "de": "das Licht",
+        "hi": "रोशनी",
+        "hi_roman": "roshni"
+      }
+    },
+    {
+      "image": "12.svg",
+      "text": "POP! went the bubble, and Mehar was back in her warm, fluffy towel. Tucked up in bed, she thought of Ollie's little night-light. \"Goodnight, Coral Town,\" she yawned, and closed her eyes.",
+      "word": {
+        "en": "goodnight",
+        "de": "gute Nacht",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      }
+    }
+  ],
+  "moral": {
+    "en": "Telling the truth is brave, even when it is hard, and saying sorry makes things right again. And never blame someone until you have a clue.",
+    "de": "Die Wahrheit zu sagen ist mutig, auch wenn es schwer ist, und eine Entschuldigung macht vieles wieder gut. Und beschuldige niemanden, ohne einen Hinweis zu haben.",
+    "hi": "सच बोलना बहादुरी है, चाहे वह कितना भी मुश्किल हो, और माफ़ी माँगने से सब ठीक हो जाता है। और बिना सुराग के कभी किसी पर इल्ज़ाम मत लगाओ।",
+    "hi_roman": "Sach bolna bahaaduri hai, chaahe woh kitna bhi mushkil ho, aur maafi maangne se sab theek ho jaata hai. Aur bina suraag ke kabhi kisi par ilzaam mat lagaao."
+  },
+  "questions": [
+    {
+      "en": "Why did everyone think Mr Pinch took the pearl?"
+    },
+    {
+      "en": "What clue helped Mehar find out the truth?"
+    },
+    {
+      "en": "Can you remember a time you told the truth even though it was hard?"
+    }
+  ]
+}

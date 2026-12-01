@@ -1,0 +1,212 @@
+{
+  "id": "2026-12-01-mehar-aur-tenali-raman-ki-chaal",
+  "book": "hi",
+  "number": 7,
+  "date": "2026-12-01",
+  "title": {
+    "hi": "मेहर और तेनाली राम की चाल",
+    "hi_roman": "Mehar aur Tenali Raam ki chaal",
+    "en": "Mehar and Tenali Raman's Clever Trick",
+    "de": "Mehar und Tenali Ramans schlauer Trick"
+  },
+  "inspired_by": "तेनाली राम की कहानी: चोर और कुआँ",
+  "themes": [
+    "nature",
+    "friends"
+  ],
+  "learning": "अक्ल से मुश्किल हल होती है, और मेहनत की कमाई सबसे मीठी होती है",
+  "characters": [
+    {
+      "name": "तेनाली राम",
+      "who": "विजयनगर के चतुर और हँसमुख कवि"
+    },
+    {
+      "name": "कल्लू और मल्लू",
+      "who": "दो चोर, जो आख़िर में अच्छे माली बन गए"
+    },
+    {
+      "name": "उल्लू",
+      "who": "पेड़ पर बैठा उल्लू, जिसने ठीक समय पर 'हू-हू' किया"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "मेहर ने एक पुरानी किताब खोली, तो पन्नों से हवा का झोंका आया। वूश! अब वह विजयनगर में थी, तेनाली राम के आँगन में। तेनाली राम बहुत चतुर थे, और बहुत हँसमुख भी।",
+      "roman": "Mehar ne ek puraani kitaab kholi, to pannon se hawa ka jhonka aaya. Woosh! Ab woh Vijayanagar mein thi, Tenali Raam ke aangan mein. Tenali Raam bahut chatur the, aur bahut hansmukh bhi.",
+      "word": {
+        "hi": "चतुर",
+        "hi_roman": "chatur",
+        "en": "clever",
+        "de": "klug"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "वूश!",
+        "roman": "Woosh!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "पर उनका बग़ीचा सूखा पड़ा था। फूल मुरझाए थे, पत्ते पीले थे। \"कुआँ बहुत गहरा है,\" तेनाली राम बोले। \"इतना पानी खींचते-खींचते मेरी कमर दुख जाती है।\"",
+      "roman": "Par unka bageecha sookha pada tha. Phool murjhaaye the, patte peele the. \"Kuaan bahut gehra hai,\" Tenali Raam bole. \"Itna paani kheenchte-kheenchte meri kamar dukh jaati hai.\"",
+      "word": {
+        "hi": "कुआँ",
+        "hi_roman": "kuaan",
+        "en": "well",
+        "de": "der Brunnen"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "रात हुई। मेहर ने खिड़की से झाँका, तो झाड़ियों के पीछे दो परछाइयाँ दिखीं! \"चोर!\" मेहर डर के मारे फुसफुसाई। \"वे आपका ख़ज़ाना चुराने आए हैं!\"",
+      "roman": "Raat hui. Mehar ne khidki se jhaanka, to jhaadiyon ke peeche do parchhaaiyaan dikheen! \"Chor!\" Mehar dar ke maare phusphusaayi. \"Ve aapka khazaana churaane aaye hain!\"",
+      "word": {
+        "hi": "चोर",
+        "hi_roman": "chor",
+        "en": "thief",
+        "de": "der Dieb"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "तेनाली राम ने आँख मारी। \"डरो मत, मेहर।\" फिर उन्होंने ज़ोर से कहा, \"मेहर बिटिया, आजकल चोर बहुत हैं! चलो, सोने का संदूक कुएँ में छिपा देते हैं!\"",
+      "roman": "Tenali Raam ne aankh maari. \"Daro mat, Mehar.\" Phir unhone zor se kaha, \"Mehar bitiya, aajkal chor bahut hain! Chalo, sone ka sandook kuen mein chhipa dete hain!\"",
+      "word": {
+        "hi": "संदूक",
+        "hi_roman": "sandook",
+        "en": "chest",
+        "de": "die Truhe"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "दोनों ने भारी संदूक उठाया और... छपाक! वह कुएँ में गिर गया। झाड़ियों के पीछे चोरों की आँखें चमक उठीं। बताओ, क्या हुआ होगा? संदूक में सचमुच क्या था?",
+      "roman": "Donon ne bhaari sandook uthaaya aur... chhapaak! Woh kuen mein gir gaya. Jhaadiyon ke peeche choron ki aankhen chamak utheen. Batao, kya hua hoga? Sandook mein sachmuch kya tha?",
+      "word": {
+        "hi": "भारी",
+        "hi_roman": "bhaari",
+        "en": "heavy",
+        "de": "schwer"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "छपाक!",
+        "roman": "Chhapaak!"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "उसमें थे बस पत्थर! पर चोर, कल्लू और मल्लू, यह नहीं जानते थे। \"कुएँ का सारा पानी निकाल दो, फिर संदूक हमारा!\" वे बोले, और बाल्टी पर बाल्टी खींचने लगे।",
+      "roman": "Usmein the bas patthar! Par chor, Kallu aur Mallu, yeh nahin jaante the. \"Kuen ka saara paani nikaal do, phir sandook hamaara!\" Ve bole, aur baalti par baalti kheenchne lage.",
+      "word": {
+        "hi": "बाल्टी",
+        "hi_roman": "baalti",
+        "en": "bucket",
+        "de": "der Eimer"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "तब मेहर को एक तरकीब सूझी। वह चुपके से बाहर गई और मिट्टी में छोटी-छोटी नालियाँ बना दीं। अब चोर जो पानी फेंकते, वह बहकर सीधे प्यासे पौधों तक जाता! कल-कल, कल-कल!",
+      "roman": "Tab Mehar ko ek tarkeeb soojhi. Woh chupke se baahar gayi aur mitti mein chhoti-chhoti naaliyaan bana deen. Ab chor jo paani phenkte, woh behkar seedhe pyaase paudhon tak jaata! Kal-kal, kal-kal!",
+      "word": {
+        "hi": "पानी",
+        "hi_roman": "paani",
+        "en": "water",
+        "de": "das Wasser"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "कल-कल, कल-कल!",
+        "roman": "Kal-kal, kal-kal!"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "यह देखकर मेहर की हँसी छूट गई: \"ही-ही-ही!\" चोर रुक गए। \"कौन है वहाँ?\" मेहर ने झट से मुँह पर हाथ रख लिया। तभी पेड़ से उल्लू बोला, \"हू-हू!\" \"अरे, उल्लू है,\" चोर बोले। फ़्यू!",
+      "roman": "Yeh dekhkar Mehar ki hansi chhoot gayi: \"Hee-hee-hee!\" Chor ruk gaye. \"Kaun hai wahaan?\" Mehar ne jhat se munh par haath rakh liya. Tabhi ped se ullu bola, \"Hoo-hoo!\" \"Arre, ullu hai,\" chor bole. Phew!",
+      "word": {
+        "hi": "उल्लू",
+        "hi_roman": "ullu",
+        "en": "owl",
+        "de": "die Eule"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "हू-हू!",
+        "roman": "Hoo-hoo!"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "सारी रात चोर पानी खींचते रहे। सुबह तक उनके हाथ थक गए, और आख़िर संदूक बाहर आया। उन्होंने उसे खोला... पत्थर! और एक चिट्ठी: \"धन्यवाद, माली जी!\"",
+      "roman": "Saari raat chor paani kheenchte rahe. Subah tak unke haath thak gaye, aur aakhir sandook baahar aaya. Unhone use khola... patthar! Aur ek chitthi: \"Dhanyavaad, maali ji!\"",
+      "word": {
+        "hi": "पत्थर",
+        "hi_roman": "patthar",
+        "en": "stone",
+        "de": "der Stein"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "धन्यवाद, माली जी!",
+        "roman": "Dhanyavaad, maali ji!"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "चोरों ने पीछे मुड़कर देखा। पूरा बग़ीचा हरा-भरा था, और फूल मुस्कुरा रहे थे! तेनाली राम और मेहर हँसते हुए बाहर आए। कल्लू और मल्लू शर्म से लाल हो गए।",
+      "roman": "Choron ne peeche mudkar dekha. Poora bageecha haraa-bharaa tha, aur phool muskura rahe the! Tenali Raam aur Mehar hanste hue baahar aaye. Kallu aur Mallu sharm se laal ho gaye.",
+      "word": {
+        "hi": "बग़ीचा",
+        "hi_roman": "bageecha",
+        "en": "garden",
+        "de": "der Garten"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "मेहर बोली, \"आप दोनों तो बहुत अच्छे माली हैं! फिर चोरी क्यों?\" तेनाली राम मुस्कुराए। \"मेरे बग़ीचे में काम करो। मेहनत की रोटी सबसे मीठी होती है।\" दोनों ने ख़ुशी से हाँ कहा।",
+      "roman": "Mehar boli, \"Aap donon to bahut achchhe maali hain! Phir chori kyon?\" Tenali Raam muskuraaye. \"Mere bageeche mein kaam karo. Mehnat ki roti sabse meethi hoti hai.\" Donon ne khushi se haan kaha.",
+      "word": {
+        "hi": "मेहनत",
+        "hi_roman": "mehnat",
+        "en": "hard work",
+        "de": "die Arbeit"
+      }
+    },
+    {
+      "image": "12.svg",
+      "text": "तेनाली राम ने मेहर को एक लाल गुलाब दिया। फिर हवा का झोंका आया, वूश! और मेहर अपने बिस्तर में थी। गुलाब की ख़ुशबू के साथ उसकी आँखें धीरे-धीरे बंद हो गईं।",
+      "roman": "Tenali Raam ne Mehar ko ek laal gulaab diya. Phir hawa ka jhonka aaya, woosh! Aur Mehar apne bistar mein thi. Gulaab ki khushboo ke saath uski aankhen dheere-dheere band ho gayin.",
+      "word": {
+        "hi": "गुलाब",
+        "hi_roman": "gulaab",
+        "en": "rose",
+        "de": "die Rose"
+      }
+    }
+  ],
+  "moral": {
+    "hi": "डरने के बजाय अक्ल लगाओ, तो बड़ी से बड़ी मुश्किल हल हो जाती है। और चोरी से नहीं, मेहनत से कमाई चीज़ ही सच्ची ख़ुशी देती है।",
+    "hi_roman": "Darne ke bajaay akl lagaao, to badi se badi mushkil hal ho jaati hai. Aur chori se nahin, mehnat se kamaai cheez hi sachchi khushi deti hai.",
+    "en": "Instead of being scared, use your head, and even a big problem can be solved. And things earned by hard work, not by stealing, bring real happiness.",
+    "de": "Statt Angst zu haben, denk nach, dann lässt sich auch ein großes Problem lösen. Und nur was man sich mit Arbeit verdient, nicht durch Stehlen, macht wirklich glücklich."
+  },
+  "questions": [
+    {
+      "hi": "तेनाली राम ने संदूक में क्या रखा था?",
+      "hi_roman": "Tenali Raam ne sandook mein kya rakha tha?"
+    },
+    {
+      "hi": "मेहर ने प्यासे पौधों तक पानी कैसे पहुँचाया?",
+      "hi_roman": "Mehar ne pyaase paudhon tak paani kaise pahunchaaya?"
+    },
+    {
+      "hi": "क्या तुमने कभी अक्ल से कोई मुश्किल हल की है?",
+      "hi_roman": "Kya tumne kabhi akl se koi mushkil hal ki hai?"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "2026-12-01-mehar-in-der-sternenbaeckerei",
+  "book": "de",
+  "number": 7,
+  "date": "2026-12-01",
+  "title": {
+    "de": "Mehar in der Sternenbäckerei",
+    "en": "Mehar in the Star Bakery",
+    "hi": "मेहर और तारों की बेकरी",
+    "hi_roman": "Mehar aur taaron ki bakery"
+  },
+  "inspired_by": "Ein eigenes Abenteuer in der Sternenbäckerei auf dem Mond",
+  "themes": [
+    "moon",
+    "stars",
+    "food"
+  ],
+  "learning": "Gute Dinge brauchen Zeit, und nach einem Fehler versucht man es noch einmal",
+  "characters": [
+    {
+      "name": "Herr Mond",
+      "who": "der freundliche Mond, der jede Nacht die Sterne backt"
+    },
+    {
+      "name": "Funki",
+      "who": "ein kleiner grüner Drache, der der Ofen der Bäckerei ist"
+    },
+    {
+      "name": "Uhu",
+      "who": "die kluge Eule, die die Sterne an den Himmel hängt"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Mehar schaute aus dem Fenster. Der Himmel war ganz leer, kein einziger Stern! Da glitt eine Leiter aus Mondlicht herunter. Mehar zog ihren warmen Pulli an und kletterte hinauf. Hoch, höher, am höchsten!",
+      "word": {
+        "de": "die Leiter",
+        "en": "ladder",
+        "hi": "सीढ़ी",
+        "hi_roman": "seedhi"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Hoch, höher, am höchsten!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "Oben roch es nach Zimt und Vanille. Das war die Sternenbäckerei! Herr Mond trug eine weiße Bäckermütze. „Jede Nacht backen wir die Sterne für den Himmel“, sagte er. „Aber heute sind wir spät dran!“",
+      "word": {
+        "de": "backen",
+        "en": "to bake",
+        "hi": "पकाना",
+        "hi_roman": "pakaana"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "„Und wo ist der Ofen?“, fragte Mehar. Was glaubst du? Hinter dem Tisch schnarchte ein kleiner grüner Drache! Er gähnte und pustete warmes Feuer: Fffff! „Ich bin Funki“, sagte er. „Ich bin der Ofen!“",
+      "word": {
+        "de": "der Drache",
+        "en": "dragon",
+        "hi": "ड्रैगन",
+        "hi_roman": "dragon"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Fffff!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Mehar durfte die Sterne ausstechen. Pieks, pieks, pieks! Große Sterne, kleine Sterne. „Wichtig ist“, sagte Funki, „die Sterne bleiben im Feuer, bis die Sanduhr ganz leer ist.“",
+      "word": {
+        "de": "die Sanduhr",
+        "en": "sand timer",
+        "hi": "रेत घड़ी",
+        "hi_roman": "ret ghadi"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Pieks, pieks, pieks!"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "„Schnell, schnell!“, rief Uhu, die Eule, von draußen. „Die Kinder warten auf ihre Sterne!“ Mehar schaute auf die Sanduhr. Der Sand rieselte sooo langsam. „Ach, die sind bestimmt schon fertig“, dachte sie.",
+      "word": {
+        "de": "schnell",
+        "en": "quick",
+        "hi": "जल्दी",
+        "hi_roman": "jaldi"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "Und bevor Funki etwas sagen konnte, zog Mehar das Blech heraus. Oh nein! Die Sterne waren blass und weich wie Pudding. Uhu hängte einen an den Himmel. Plumps! Er fiel herunter. Plumps, plumps!",
+      "word": {
+        "de": "weich",
+        "en": "soft",
+        "hi": "नरम",
+        "hi_roman": "naram"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Plumps!"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Mehar wurde ganz still. „Ich hab alles kaputt gemacht“, flüsterte sie. Herr Mond nahm ihre Hand. „Fehler passieren. Aber gute Sterne brauchen Zeit. Wollen wir es noch einmal versuchen?“ Mehar nickte.",
+      "word": {
+        "de": "die Zeit",
+        "en": "time",
+        "hi": "समय",
+        "hi_roman": "samay"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "Diesmal warteten sie. Und damit das Warten nicht so lang war, sangen sie zusammen: „Eins, zwei, drei, Geduld ist mit dabei! Vier, fünf, sechs, gleich glänzt jeder Klecks!“",
+      "word": {
+        "de": "die Geduld",
+        "en": "patience",
+        "hi": "धीरज",
+        "hi_roman": "dheeraj"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Eins, zwei, drei, Geduld ist mit dabei!"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "Pling! Die Sanduhr war leer. Die Sterne glänzten golden. Uhu hängte sie an den Himmel, und sie blieben hängen und funkelten! Aber was sollte nun aus den weichen Pudding-Sternen werden?",
+      "word": {
+        "de": "glänzen",
+        "en": "to shine",
+        "hi": "चमकना",
+        "hi_roman": "chamakna"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Pling!"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Mehar hatte eine Idee. Sie warf einen Pudding-Stern ganz fest in die Luft. Wuuusch! Er flog mit einem langen, glitzernden Schweif über den Himmel. Eine Sternschnuppe! Aus ihrem Fehler war etwas Schönes geworden.",
+      "word": {
+        "de": "die Sternschnuppe",
+        "en": "shooting star",
+        "hi": "टूटता तारा",
+        "hi_roman": "toot-ta taara"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Wuuusch!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "Herr Mond schenkte Mehar einen kleinen Stern für die Hosentasche. Dann rutschte sie die Mondleiter hinunter, direkt in ihr Bett. Draußen funkelte der ganze Himmel. „Gute Nacht, Sterne“, gähnte sie.",
+      "word": {
+        "de": "gute Nacht",
+        "en": "goodnight",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Gute Nacht, Sterne"
+      }
+    }
+  ],
+  "moral": {
+    "de": "Gute Dinge brauchen Zeit. Wer geduldig wartet, bekommt das Beste. Und wenn doch ein Fehler passiert, versuch es noch einmal: Manchmal wird aus einem Fehler sogar etwas Schönes.",
+    "en": "Good things take time, and waiting patiently brings the best. If you make a mistake, try again: sometimes a mistake even turns into something lovely.",
+    "hi": "अच्छी चीज़ों में समय लगता है, और धीरज से इंतज़ार करने वाले को सबसे अच्छा मिलता है। ग़लती हो जाए तो फिर से कोशिश करो: कभी-कभी ग़लती से भी कुछ सुंदर बन जाता है।",
+    "hi_roman": "Achchhi cheezon mein samay lagta hai, aur dheeraj se intezaar karne waale ko sabse achchha milta hai. Galti ho jaaye to phir se koshish karo: kabhi-kabhi galti se bhi kuch sundar ban jaata hai."
+  },
+  "questions": [
+    {
+      "de": "Warum sind die ersten Sterne vom Himmel gefallen?"
+    },
+    {
+      "de": "Was haben Mehar und Herr Mond gemacht, damit das Warten nicht so lang war?"
+    },
+    {
+      "de": "Worauf musst du manchmal lange warten, und was hilft dir dabei?"
+    }
+  ]
+}
