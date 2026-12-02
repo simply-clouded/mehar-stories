@@ -1,0 +1,184 @@
+{
+  "id": "2026-12-02-mehar-und-der-froschkoenig",
+  "book": "de",
+  "number": 8,
+  "date": "2026-12-02",
+  "title": {
+    "de": "Mehar und der Froschkönig",
+    "en": "Mehar and the Frog King",
+    "hi": "मेहर और मेंढक राजा",
+    "hi_roman": "Mehar aur mendhak raaja"
+  },
+  "inspired_by": "Der Froschkönig, ein Märchen der Brüder Grimm",
+  "themes": [
+    "animals",
+    "friends"
+  ],
+  "learning": "Versprochen ist versprochen, auch wenn es schwerfällt",
+  "characters": [
+    {
+      "name": "Der Frosch",
+      "who": "ein kleiner grüner Frosch im Brunnen, der in Wahrheit der Froschkönig ist"
+    },
+    {
+      "name": "Die Teichfrösche",
+      "who": "seine Familie, die ihn lange vermisst hat"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Unter ihrem Bett fand Mehar eine goldene Kugel. Sie rollte und rollte, und plötzlich stand Mehar in einem Märchenschloss! Sie trug ein weißes Prinzessinnenkleid und ein kleines Krönchen.",
+      "word": {
+        "en": "ball",
+        "de": "die Kugel",
+        "hi": "गेंद",
+        "hi_roman": "gend"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "Im Schlossgarten stand ein alter Brunnen. Mehar warf die Kugel hoch, höher, am höchsten! Doch PLATSCH! Sie fiel in den Brunnen, tief, tief hinunter. Mehar fing an zu weinen.",
+      "word": {
+        "en": "well",
+        "de": "der Brunnen",
+        "hi": "कुआँ",
+        "hi_roman": "kuaan"
+      },
+      "say": {
+        "lang": "de",
+        "text": "PLATSCH!"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "„Warum weinst du denn?“, quakte es. Auf dem Brunnenrand saß ein kleiner grüner Frosch. „Ich hole dir deine Kugel. Aber dann musst du meine Freundin sein!“",
+      "word": {
+        "en": "frog",
+        "de": "der Frosch",
+        "hi": "मेंढक",
+        "hi_roman": "mendhak"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Quak!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "„Ich will mit dir spielen, von deinem Tellerchen essen und ein Lied hören“, sagte der Frosch. „Ja, ja, versprochen!“, rief Mehar ganz schnell. Blubb! Der Frosch tauchte hinab.",
+      "word": {
+        "en": "promise",
+        "de": "das Versprechen",
+        "hi": "वादा",
+        "hi_roman": "vaada"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "Schon war er wieder da, mit der goldenen Kugel! Mehar freute sich so sehr, dass sie zum Schloss rannte. Und den kleinen Frosch? Den vergaß sie ganz.",
+      "word": {
+        "en": "castle",
+        "de": "das Schloss",
+        "hi": "महल",
+        "hi_roman": "mahal"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "Am Abend saß Mehar beim Festessen. Da klopfte es: Plitsch, platsch, klopf, klopf! „Mehar, mach mir auf! Weißt du nicht mehr, was du versprochen hast?“",
+      "word": {
+        "en": "door",
+        "de": "die Tür",
+        "hi": "दरवाज़ा",
+        "hi_roman": "darvaaza"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Plitsch, platsch, klopf, klopf!"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Mehar öffnete die Tür einen Spalt. Ein nasser, glitschiger Frosch! „Iiih!“, rief sie und schlug die Tür zu. RUMMS! Draußen hörte sie ein leises, trauriges Quaken.",
+      "word": {
+        "en": "sad",
+        "de": "traurig",
+        "hi": "उदास",
+        "hi_roman": "udaas"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "Mehar wurde ganz still. Wie würde sie sich fühlen, wenn jemand ihr etwas verspricht und es dann vergisst? „Versprochen ist versprochen“, sagte sie leise.",
+      "word": {
+        "en": "think",
+        "de": "nachdenken",
+        "hi": "सोचना",
+        "hi_roman": "sochna"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "Sie machte die Tür weit auf. „Entschuldigung, kleiner Frosch. Komm herein!“ Sie aßen von ihrem goldenen Tellerchen, und Mehar sang ihm ein Lied. „Quak-quak, hurra!“",
+      "word": {
+        "en": "sorry",
+        "de": "Entschuldigung",
+        "hi": "माफ़ करना",
+        "hi_roman": "maaf karna"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Um Mitternacht begann der Frosch zu leuchten, heller und heller. Was glaubst du, was jetzt passiert? Funkel, funkel! Auf seinem Kopf saß eine kleine goldene Krone!",
+      "word": {
+        "en": "crown",
+        "de": "die Krone",
+        "hi": "मुकुट",
+        "hi_roman": "mukut"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "„Ich bin der Froschkönig!“, quakte er. „Ein Zauber hielt mich allein im Brunnen fest, bis jemand sein Versprechen hält. Du hast mich befreit!“ Alle Frösche im Teich sangen vor Freude.",
+      "word": {
+        "en": "king",
+        "de": "der König",
+        "hi": "राजा",
+        "hi_roman": "raaja"
+      }
+    },
+    {
+      "image": "12.svg",
+      "text": "Der Froschkönig schenkte Mehar ein Seerosenblatt. Sie kuschelte sich darauf, und schwupps, lag sie wieder in ihrem Bett. „Gute Nacht, Froschkönig“, flüsterte sie und schlief ein.",
+      "word": {
+        "en": "good night",
+        "de": "gute Nacht",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Gute Nacht, Froschkönig."
+      }
+    }
+  ],
+  "moral": {
+    "de": "Versprochen ist versprochen: Was man verspricht, das muss man halten, auch wenn es schwerfällt. Und wie jemand aussieht, ist nicht so wichtig. Manchmal ist der glitschigste Frosch der beste Freund.",
+    "en": "A promise is a promise: keep it, even when it is hard. And how someone looks doesn't matter much. Sometimes the slipperiest frog turns out to be the best friend.",
+    "hi": "वादा तो वादा है: जो वादा करो, उसे निभाओ, चाहे मुश्किल लगे। और कोई कैसा दिखता है, यह ज़्यादा ज़रूरी नहीं। कभी-कभी सबसे गीला, चिपचिपा मेंढक ही सबसे अच्छा दोस्त निकलता है।",
+    "hi_roman": "Vaada to vaada hai: jo vaada karo, use nibhaao, chaahe mushkil lage. Aur koi kaisa dikhta hai, yeh zyaada zaroori nahin. Kabhi-kabhi sabse geela, chipchipa mendhak hi sabse achchha dost nikalta hai."
+  },
+  "questions": [
+    {
+      "de": "Was hat Mehar dem Frosch versprochen?"
+    },
+    {
+      "de": "Warum hat Mehar die Tür am Ende doch wieder aufgemacht?"
+    },
+    {
+      "de": "Hast du schon einmal ein Versprechen gehalten, obwohl es schwer war?"
+    }
+  ]
+}

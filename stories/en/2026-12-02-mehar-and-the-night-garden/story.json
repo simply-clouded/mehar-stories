@@ -1,0 +1,184 @@
+{
+  "id": "2026-12-02-mehar-and-the-night-garden",
+  "book": "en",
+  "number": 8,
+  "date": "2026-12-02",
+  "title": {
+    "en": "Mehar and the Night Garden",
+    "de": "Mehar und der Nachtgarten",
+    "hi": "मेहर और रात का बग़ीचा",
+    "hi_roman": "Mehar aur raat ka bageecha"
+  },
+  "inspired_by": "An original adventure in a garden that only opens in the dark",
+  "themes": [
+    "animals",
+    "moon",
+    "nature",
+    "friends"
+  ],
+  "learning": "The dark is nothing to fear, and being brave is easier together",
+  "characters": [
+    {
+      "name": "Glim",
+      "who": "a little firefly with a twinkly bottom"
+    },
+    {
+      "name": "Mama Owl and the owlets",
+      "who": "a night-time owl family who play when the lights go out"
+    },
+    {
+      "name": "Prickles",
+      "who": "a small hedgehog who is scared of the dark too"
+    },
+    {
+      "name": "Chanda Mama",
+      "who": "the smiling moon"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Click! Mehar's night light went out. The room was so dark. \"I don't like the dark,\" she whispered, and pulled up her blanket. Then, tap, tap, tap, something tiny knocked on the window.",
+      "word": {
+        "en": "dark",
+        "de": "dunkel",
+        "hi": "अँधेरा",
+        "hi_roman": "andhera"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Tap, tap, tap!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "It was a firefly with a twinkly bottom. \"I'm Glim! Come and see the Night Garden. It only opens when the lights go out.\" Mehar took a big breath, and followed her.",
+      "word": {
+        "en": "firefly",
+        "de": "das Glühwürmchen",
+        "hi": "जुगनू",
+        "hi_roman": "jugnu"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "Outside, everything had changed. Moonflowers opened like little white umbrellas. Crickets played their tiny violins: cri-cri-cri! \"Oh!\" said Mehar. \"The dark is... sparkly!\"",
+      "word": {
+        "en": "flower",
+        "de": "die Blume",
+        "hi": "फूल",
+        "hi_roman": "phool"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Cri-cri-cri!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Then, in the bushes, two big yellow eyes blinked. Then two more. And two more! Mehar froze. \"M-m-monsters?\" Can you guess who was looking at her?",
+      "word": {
+        "en": "eyes",
+        "de": "die Augen",
+        "hi": "आँखें",
+        "hi_roman": "aankhen"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "\"Hoo-hoo! Only us!\" It was Mama Owl and her two fluffy owlets. \"We sleep all day and play all night,\" they giggled. \"The dark is our daytime!\" Mehar laughed too.",
+      "word": {
+        "en": "owl",
+        "de": "die Eule",
+        "hi": "उल्लू",
+        "hi_roman": "ullu"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Hoo-hoo!"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "\"Now for the biggest secret!\" said Glim, and zoomed away. \"Wait for me!\" called Mehar. She ran too fast and, oops, tripped over a root. When she looked up, Glim was gone.",
+      "word": {
+        "en": "secret",
+        "de": "das Geheimnis",
+        "hi": "राज़",
+        "hi_roman": "raaz"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Mehar was all alone. Snuffle, snuffle, something rustled. Her tummy went wobbly and she wanted to cry. But she remembered: \"Big breath. Look carefully.\" So she looked...",
+      "word": {
+        "en": "brave",
+        "de": "mutig",
+        "hi": "बहादुर",
+        "hi_roman": "bahaadur"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "A little hedgehog peeped out, shaking all over. \"Please don't eat me!\" he squeaked. \"I'm Prickles, and I'm scared of the dark too!\" \"Eat you?\" giggled Mehar. \"I'm only Mehar!\"",
+      "word": {
+        "en": "hedgehog",
+        "de": "der Igel",
+        "hi": "साही",
+        "hi_roman": "saahi"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "\"Let's be brave together,\" said Mehar, and held his paw. They looked up. Chanda Mama, the moon, smiled and laid down a shiny silver path. \"Follow me!\"",
+      "word": {
+        "en": "moon",
+        "de": "der Mond",
+        "hi": "चाँद",
+        "hi_roman": "chaand"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "At the end of the path was the secret: a pond with a hundred fireflies, glowing like stars that had come down to play. Glim waved. \"You found it all by yourself!\"",
+      "word": {
+        "en": "star",
+        "de": "der Stern",
+        "hi": "तारा",
+        "hi_roman": "taara"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "Back home, Glim twinkled on the windowsill. Mehar wasn't scared any more: the dark was full of friends. \"Goodnight, Night Garden,\" she yawned, and fell fast asleep.",
+      "word": {
+        "en": "goodnight",
+        "de": "gute Nacht",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      },
+      "say": {
+        "lang": "en",
+        "text": "Goodnight, Night Garden."
+      }
+    }
+  ],
+  "moral": {
+    "en": "The dark is just the same world with the lights turned off, and it is full of night-time friends. When you feel scared, take a big breath and look carefully. And being brave is much easier with a friend.",
+    "de": "Die Dunkelheit ist dieselbe Welt, nur mit ausgeknipstem Licht, und sie ist voller Nachtfreunde. Wenn du Angst hast, atme tief und schau genau hin. Und zusammen ist Mutigsein viel leichter.",
+    "hi": "अँधेरा वही दुनिया है, बस बत्ती बुझी होती है, और उसमें रात के बहुत से दोस्त रहते हैं। डर लगे तो गहरी साँस लो और ध्यान से देखो। और दोस्त के साथ बहादुर बनना और भी आसान है।",
+    "hi_roman": "Andhera wahi duniya hai, bas batti bujhi hoti hai, aur usmein raat ke bahut se dost rehte hain. Dar lage to gehri saans lo aur dhyaan se dekho. Aur dost ke saath bahaadur banna aur bhi aasaan hai."
+  },
+  "questions": [
+    {
+      "en": "Whose yellow eyes were blinking in the bushes?"
+    },
+    {
+      "en": "What did Mehar do when she was all alone in the dark?"
+    },
+    {
+      "en": "What helps you feel brave at night?"
+    }
+  ]
+}

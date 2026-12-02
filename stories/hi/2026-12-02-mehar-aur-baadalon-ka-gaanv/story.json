@@ -1,0 +1,197 @@
+{
+  "id": "2026-12-02-mehar-aur-baadalon-ka-gaanv",
+  "book": "hi",
+  "number": 8,
+  "date": "2026-12-02",
+  "title": {
+    "hi": "मेहर और बादलों का गाँव",
+    "hi_roman": "Mehar aur baadalon ka gaanv",
+    "en": "Mehar and the Cloud Village",
+    "de": "Mehar und das Wolkendorf"
+  },
+  "inspired_by": "एक नई कहानी: बादलों का गाँव, जहाँ बारिश खो गई",
+  "themes": [
+    "weather",
+    "nature",
+    "friends"
+  ],
+  "learning": "बाँटने से ख़ुशी लौटकर आती है, और डाँटने से पहले बात सुनो",
+  "characters": [
+    {
+      "name": "भोला",
+      "who": "एक छोटा, डरा हुआ बादल, जिसने सारी बूँदें मर्तबान में छिपा ली थीं"
+    },
+    {
+      "name": "बादल-दादी",
+      "who": "बादलों के गाँव की प्यारी दादी"
+    },
+    {
+      "name": "मोर",
+      "who": "नीचे धरती पर बारिश का इंतज़ार करते मोर"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "बहुत गर्मी थी। धरती सूखी थी, और मोर उदास बैठे थे। मेहर ने अपनी पीली पतंग उड़ाई। तभी हवा का झोंका आया, फ़र्र्र! और पतंग मेहर को लेकर बादलों तक उड़ गई!",
+      "roman": "Bahut garmi thi. Dharti sookhi thi, aur mor udaas baithe the. Mehar ne apni peeli patang udaai. Tabhi hawa ka jhonka aaya, frrr! Aur patang Mehar ko lekar baadalon tak ud gayi!",
+      "word": {
+        "en": "kite",
+        "de": "der Drachen",
+        "hi": "पतंग",
+        "hi_roman": "patang"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "फ़र्र्र!",
+        "roman": "Frrr!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "ऊपर बादलों का एक नरम-नरम गाँव था। बादल-दादी बोलीं, \"आओ बिटिया! पर हमारी बारिश खो गई है। नीचे सब प्यासे हैं, और हमारे पास एक भी बूँद नहीं!\"",
+      "roman": "Upar baadalon ka ek naram-naram gaanv tha. Baadal-daadi boleen, \"Aao bitiya! Par hamaari baarish kho gayi hai. Neeche sab pyaase hain, aur hamaare paas ek bhi boond nahin!\"",
+      "word": {
+        "en": "cloud",
+        "de": "die Wolke",
+        "hi": "बादल",
+        "hi_roman": "baadal"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "\"बूँदें कहाँ गईं?\" मेहर ने सोचा। उसने बादलों के पीछे देखा, नीचे भी झाँका। फिर उसे रास्ते पर चमकती बूँदों का निशान दिखा। टप, टप, टप!",
+      "roman": "\"Boonden kahaan gayeen?\" Mehar ne socha. Usne baadalon ke peechhe dekha, neeche bhi jhaanka. Phir use raaste par chamakti boondon ka nishaan dikha. Tap, tap, tap!",
+      "word": {
+        "en": "drop",
+        "de": "der Tropfen",
+        "hi": "बूँद",
+        "hi_roman": "boond"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "टप, टप, टप!",
+        "roman": "Tap, tap, tap!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "निशान एक छोटे बादल के घर तक गया। अंदर भोला बैठा था, एक बड़े मर्तबान को कसकर पकड़े। मर्तबान में हज़ारों चमकती बूँदें थीं! बताओ, भोला ने ऐसा क्यों किया होगा?",
+      "roman": "Nishaan ek chhote baadal ke ghar tak gaya. Andar Bhola baitha tha, ek bade martabaan ko kaskar pakde. Martabaan mein hazaaron chamakti boonden theen! Batao, Bhola ne aisa kyon kiya hoga?",
+      "word": {
+        "en": "jar",
+        "de": "das Glas",
+        "hi": "मर्तबान",
+        "hi_roman": "martabaan"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "मेहर को ग़ुस्सा आ गया। \"चोर! सबकी बारिश वापस दो!\" भोला रोने लगा। \"मैं चोर नहीं हूँ! बूँदें नीचे गिर गईं तो हमेशा के लिए खो जाएँगी। फिर मेरे पास कुछ नहीं बचेगा।\"",
+      "roman": "Mehar ko gussa aa gaya. \"Chor! Sabki baarish vaapas do!\" Bhola rone laga. \"Main chor nahin hoon! Boonden neeche gir gayeen to hamesha ke liye kho jaayengi. Phir mere paas kuch nahin bachega.\"",
+      "word": {
+        "en": "angry",
+        "de": "wütend",
+        "hi": "ग़ुस्सा",
+        "hi_roman": "gussa"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "मेहर को अपनी ग़लती समझ आई। \"सॉरी भोला, मैंने बिना पूछे तुम्हें डाँट दिया।\" फिर वह मुस्कुराई। \"पर एक राज़ सुनो: बूँदें कभी नहीं खोतीं!\"",
+      "roman": "Mehar ko apni galti samajh aayi. \"Sorry Bhola, maine bina poochhe tumhen daant diya.\" Phir woh muskuraai. \"Par ek raaz suno: boonden kabhi nahin khoteen!\"",
+      "word": {
+        "en": "sorry",
+        "de": "Entschuldigung",
+        "hi": "सॉरी",
+        "hi_roman": "sorry"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "\"बारिश नदी में जाती है, नदी समुद्र में। फिर सूरज उसे गरम करता है, और वह भाप बनकर फिर से ऊपर आती है। सीधे तुम्हारे पास!\" भोला ने आँखें फाड़कर पूछा, \"सच?\"",
+      "roman": "\"Baarish nadi mein jaati hai, nadi samudra mein. Phir sooraj use garam karta hai, aur woh bhaap bankar phir se upar aati hai. Seedhe tumhaare paas!\" Bhola ne aankhen phaadkar poochha, \"Sach?\"",
+      "word": {
+        "en": "river",
+        "de": "der Fluss",
+        "hi": "नदी",
+        "hi_roman": "nadi"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "भोला ने मर्तबान उठाया, पर वह बहुत भारी था। फिसला... लुढ़का... \"अरे, रुको!\" मर्तबान गाँव के किनारे से नीचे गिरने लगा! अगर वह टूट गया, तो सारी बारिश एक ही जगह गिर जाएगी!",
+      "roman": "Bhola ne martabaan uthaaya, par woh bahut bhaari tha. Phisla... ludhka... \"Arre, ruko!\" Martabaan gaanv ke kinaare se neeche girne laga! Agar woh toot gaya, to saari baarish ek hi jagah gir jaayegi!",
+      "word": {
+        "en": "heavy",
+        "de": "schwer",
+        "hi": "भारी",
+        "hi_roman": "bhaari"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "मेहर ने झट से अपनी पतंग की डोर फेंकी, और मर्तबान को लपेटकर पकड़ लिया। \"धीरे-धीरे, सबके लिए थोड़ा-थोड़ा!\" फिर भोला ने ढक्कन खोला...",
+      "roman": "Mehar ne jhat se apni patang ki dor phenki, aur martabaan ko lapetkar pakad liya. \"Dheere-dheere, sabke liye thoda-thoda!\" Phir Bhola ne dhakkan khola...",
+      "word": {
+        "en": "slowly",
+        "de": "langsam",
+        "hi": "धीरे-धीरे",
+        "hi_roman": "dheere-dheere"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "छम-छम-छम! बारिश हुई! नीचे खेत हरे हो गए, मोर नाचने लगे, बच्चे पानी में छपाक-छपाक कूदे। भोला ख़ुशी से गुलाबी हो गया। \"देने में तो और भी मज़ा है!\"",
+      "roman": "Chham-chham-chham! Baarish hui! Neeche khet hare ho gaye, mor naachne lage, bachche paani mein chhapaak-chhapaak koode. Bhola khushi se gulaabi ho gaya. \"Dene mein to aur bhi maza hai!\"",
+      "word": {
+        "en": "rain",
+        "de": "der Regen",
+        "hi": "बारिश",
+        "hi_roman": "baarish"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "छम-छम-छम!",
+        "roman": "Chham-chham-chham!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "फिर आसमान में इंद्रधनुष निकला। मेहर उस पर फिसलती हुई सीधे अपने बिस्तर में आ गई। बाहर बारिश टप-टप गा रही थी। \"शुभ रात्रि, भोला,\" मेहर ने कहा, और सो गई।",
+      "roman": "Phir aasmaan mein indradhanush nikla. Mehar us par phisalti hui seedhe apne bistar mein aa gayi. Baahar baarish tap-tap ga rahi thi. \"Shubh raatri, Bhola,\" Mehar ne kaha, aur so gayi.",
+      "word": {
+        "en": "rainbow",
+        "de": "der Regenbogen",
+        "hi": "इंद्रधनुष",
+        "hi_roman": "indradhanush"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "शुभ रात्रि, भोला।",
+        "roman": "Shubh raatri, Bhola."
+      }
+    }
+  ],
+  "moral": {
+    "hi": "जो बाँटते हैं, उनके पास ख़ुशी लौटकर आती है, बिल्कुल बारिश की बूँदों की तरह। और किसी को डाँटने से पहले उसकी बात ज़रूर सुनो।",
+    "hi_roman": "Jo baantte hain, unke paas khushi lautkar aati hai, bilkul baarish ki boondon ki tarah. Aur kisi ko daantne se pehle uski baat zaroor suno.",
+    "en": "When we share, happiness comes back to us, just like raindrops. And before scolding someone, always listen to them first.",
+    "de": "Wer teilt, bekommt Freude zurück, genau wie die Regentropfen. Und bevor du mit jemandem schimpfst, hör ihm erst einmal zu."
+  },
+  "questions": [
+    {
+      "hi": "भोला ने बूँदें मर्तबान में क्यों छिपाई थीं?",
+      "hi_roman": "Bhola ne boonden martabaan mein kyon chhipaai theen?"
+    },
+    {
+      "hi": "बारिश की बूँदें फिर से बादल तक कैसे पहुँचती हैं?",
+      "hi_roman": "Baarish ki boonden phir se baadal tak kaise pahunchti hain?"
+    },
+    {
+      "hi": "तुम अपनी कौन-सी प्यारी चीज़ किसी के साथ बाँट सकती हो?",
+      "hi_roman": "Tum apni kaun-si pyaari cheez kisi ke saath baant sakti ho?"
+    }
+  ]
+}
