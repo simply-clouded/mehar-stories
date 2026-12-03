@@ -1,0 +1,187 @@
+{
+  "id": "2026-12-03-mehar-der-nordwind-und-die-sonne",
+  "book": "de",
+  "number": 9,
+  "date": "2026-12-03",
+  "title": {
+    "de": "Mehar, der Nordwind und die Sonne",
+    "en": "Mehar, the North Wind and the Sun",
+    "hi": "मेहर, उत्तरी हवा और सूरज",
+    "hi_roman": "Mehar, uttari hawa aur sooraj"
+  },
+  "inspired_by": "Der Nordwind und die Sonne, eine Fabel von Äsop",
+  "themes": [
+    "weather",
+    "nature",
+    "friends"
+  ],
+  "learning": "Mit Freundlichkeit schafft man mehr als mit Kraft",
+  "characters": [
+    {
+      "name": "Der Nordwind",
+      "who": "ein wilder, pustender Wind mit dicken Backen, der gern der Stärkste wäre"
+    },
+    {
+      "name": "Die Sonne",
+      "who": "die warme, freundliche Sonne, die gern lächelt"
+    },
+    {
+      "name": "Hasi",
+      "who": "Mehars Freund, das weiße Häschen"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "Es war ein kalter Herbstmorgen. Mehar zog ihren dicken blauen Mantel an und setzte die Bommelmütze auf. Sie wollte mit Hasi auf dem Hügel ihren Drachen steigen lassen.",
+      "word": {
+        "en": "coat",
+        "de": "der Mantel",
+        "hi": "कोट",
+        "hi_roman": "kot"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "Oben am Himmel stritten zwei. \"Ich bin der Stärkste!\", brauste der Nordwind und blies die Backen auf. \"Bist du sicher?\", lächelte die Sonne.",
+      "word": {
+        "en": "wind",
+        "de": "der Wind",
+        "hi": "हवा",
+        "hi_roman": "hawa"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Ich bin der Stärkste!"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "\"Siehst du das Mädchen?\", fragte die Sonne. \"Wer ihr den Mantel auszieht, hat gewonnen.\" \"Pah! Das schaffe ich in einer Minute!\", rief der Wind. Was glaubst du, wer gewinnt?",
+      "word": {
+        "en": "sun",
+        "de": "die Sonne",
+        "hi": "सूरज",
+        "hi_roman": "sooraj"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "Der Wind holte tief Luft und pustete. HUUUUSCH! Die Blätter wirbelten, die Bäume wackelten, und Mehars Mütze flog beinahe davon!",
+      "word": {
+        "en": "leaf",
+        "de": "das Blatt",
+        "hi": "पत्ता",
+        "hi_roman": "patta"
+      },
+      "say": {
+        "lang": "de",
+        "text": "HUUUUSCH!"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "\"Brrr!\", rief Mehar. Aber zog sie den Mantel aus? Nein! Sie machte jeden Knopf zu und hielt ihn ganz, ganz fest.",
+      "word": {
+        "en": "button",
+        "de": "der Knopf",
+        "hi": "बटन",
+        "hi_roman": "batan"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Brrr!"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "Der Wind pustete noch wilder. HUUUUUUUSCH! Jetzt wackelte sogar Mehar. Da stemmte sie die Hände in die Hüften: \"He, Wind! Du bist ja ganz wütend. Was ist denn los mit dir?\"",
+      "word": {
+        "en": "angry",
+        "de": "wütend",
+        "hi": "गुस्सा",
+        "hi_roman": "gussa"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "Der Wind hörte verdutzt auf. \"Mich hat noch nie jemand gefragt, was los ist\", flüsterte er. \"Alle rennen immer vor mir weg.\" Er war gar nicht böse. Er war nur ein bisschen einsam.",
+      "word": {
+        "en": "lonely",
+        "de": "einsam",
+        "hi": "अकेला",
+        "hi_roman": "akela"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "Jetzt war die Sonne dran. Sie strahlte ganz sanft und warm. Mehar wurde es warm, dann noch wärmer. \"Puh, ist das schön!\" Sie knöpfte den Mantel auf und hängte ihn an einen Ast.",
+      "word": {
+        "en": "warm",
+        "de": "warm",
+        "hi": "गरम",
+        "hi_roman": "garam"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Puh!"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "\"Gewonnen!\", strahlte die Sonne. Der Wind ließ traurig die Wolken hängen. Mehar dachte nach. \"Weißt du was, Wind? Du kannst etwas, was die Sonne nicht kann!\"",
+      "word": {
+        "en": "think",
+        "de": "nachdenken",
+        "hi": "सोचना",
+        "hi_roman": "sochna"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "Mehar holte ihren Drachen hervor. \"Hilf uns, aber ganz sanft!\" Der Wind pustete vorsichtig: fffff. Hui! Der Drachen tanzte hoch in den Himmel. Hasi hüpfte, und der Wind lachte zum ersten Mal.",
+      "word": {
+        "en": "kite",
+        "de": "der Drachen",
+        "hi": "पतंग",
+        "hi_roman": "patang"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Hui!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "Am Abend lag Mehar müde im Bett. Draußen summte der Wind ein leises Schlaflied, und die Sonne ging schlafen. \"Gute Nacht, ihr zwei\", flüsterte Mehar.",
+      "word": {
+        "en": "goodnight",
+        "de": "gute Nacht",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      },
+      "say": {
+        "lang": "de",
+        "text": "Gute Nacht, ihr zwei."
+      }
+    }
+  ],
+  "moral": {
+    "de": "Mit Freundlichkeit und Wärme schafft man mehr als mit Kraft und Pusten. Und wer laut und wild ist, braucht vielleicht nur jemanden, der fragt: \"Was ist los mit dir?\"",
+    "en": "Kindness and warmth get more done than force and huffing. And someone who is loud and wild may just need a friend to ask, \"What's wrong?\"",
+    "hi": "ज़ोर लगाने से ज़्यादा प्यार और गर्मजोशी से काम बनता है। और जो ज़ोर-ज़ोर से गुस्सा करे, शायद उसे बस एक दोस्त चाहिए जो पूछे, \"क्या हुआ?\"",
+    "hi_roman": "Zor lagaane se zyaada pyaar aur garmjoshi se kaam banta hai. Aur jo zor-zor se gussa kare, shaayad use bas ek dost chaahiye jo poochhe, \"Kya hua?\""
+  },
+  "questions": [
+    {
+      "de": "Warum hat Mehar ihren Mantel festgehalten, als der Wind gepustet hat?"
+    },
+    {
+      "de": "Warum war der Wind so wild? Was hat ihm gefehlt?"
+    },
+    {
+      "de": "Wann warst du schon einmal freundlich, und es hat besser geklappt als mit Streiten?"
+    }
+  ]
+}

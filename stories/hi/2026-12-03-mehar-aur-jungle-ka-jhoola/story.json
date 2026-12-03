@@ -1,0 +1,216 @@
+{
+  "id": "2026-12-03-mehar-aur-jungle-ka-jhoola",
+  "book": "hi",
+  "number": 9,
+  "date": "2026-12-03",
+  "title": {
+    "hi": "मेहर और जंगल का झूला",
+    "hi_roman": "Mehar aur jungle ka jhoola",
+    "en": "Mehar and the Jungle Swing",
+    "de": "Mehar und die Dschungelschaukel"
+  },
+  "inspired_by": "एक नई कहानी: जंगल के मेले का जादुई झूला",
+  "themes": [
+    "animals",
+    "friends",
+    "numbers"
+  ],
+  "learning": "अपनी बारी का इंतज़ार करो, धक्का मत दो",
+  "characters": [
+    {
+      "name": "मोती",
+      "who": "मेहर का दोस्त, प्यारा हाथी"
+    },
+    {
+      "name": "जादुई झूला",
+      "who": "बरगद पर टँगा झूला, जो बादलों तक झुलाता है, पर धक्का-मुक्की से रूठ जाता है"
+    },
+    {
+      "name": "चिंकी",
+      "who": "मेले की सबसे छोटी चुहिया"
+    },
+    {
+      "name": "चिकू और मोर",
+      "who": "जल्दी-जल्दी वाले बंदर और मोर"
+    }
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {
+      "image": "01.svg",
+      "text": "मोती हाथी सूँड़ हिलाता आया। \"मेहर, चलो! आज जंगल में मेला है!\" मेहर उसकी पीठ पर चढ़ गई, और धम-धम-धम, दोनों चल पड़े।",
+      "roman": "Moti haathi soond hilaata aaya. \"Mehar, chalo! Aaj jungle mein mela hai!\" Mehar uski peeth par chadh gayi, aur dham-dham-dham, dono chal pade.",
+      "word": {
+        "en": "fair",
+        "de": "der Jahrmarkt",
+        "hi": "मेला",
+        "hi_roman": "mela"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "धम-धम-धम!",
+        "roman": "Dham-dham-dham!"
+      }
+    },
+    {
+      "image": "02.svg",
+      "text": "मेले में रंग-बिरंगी झंडियाँ थीं, गुब्बारे थे, और बीच में बरगद पर एक जादुई झूला! \"यह झूला बादलों तक ले जाता है,\" मोर ने बताया।",
+      "roman": "Mele mein rang-birangi jhandiyaan theen, gubbaare the, aur beech mein bargad par ek jaadui jhoola! \"Yeh jhoola baadalon tak le jaata hai,\" mor ne bataaya.",
+      "word": {
+        "en": "swing",
+        "de": "die Schaukel",
+        "hi": "झूला",
+        "hi_roman": "jhoola"
+      }
+    },
+    {
+      "image": "03.svg",
+      "text": "सब एक साथ दौड़े। \"पहले मैं!\" चिकू बंदर चिल्लाया। \"नहीं, मैं!\" मोर बोला। मेहर भी दौड़ी, \"पहले मैं!\" धक्का-मुक्की में छोटी चिंकी चुहिया गिर गई।",
+      "roman": "Sab ek saath daude. \"Pehle main!\" Chiku bandar chillaaya. \"Nahin, main!\" mor bola. Mehar bhi daudi, \"Pehle main!\" Dhakka-mukki mein chhoti Chinki chuhiya gir gayi.",
+      "word": {
+        "en": "first",
+        "de": "zuerst",
+        "hi": "पहले",
+        "hi_roman": "pehle"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "पहले मैं!",
+        "roman": "Pehle main!"
+      }
+    },
+    {
+      "image": "04.svg",
+      "text": "तभी झूला चर्र-चूँ करके रुक गया। उसने मुँह फुला लिया! \"धक्का दोगे, तो मैं नहीं झूलूँगा!\" अब क्या होगा? बताओ!",
+      "roman": "Tabhi jhoola charr-choon karke ruk gaya. Usne munh phula liya! \"Dhakka doge, to main nahin jhooloonga!\" Ab kya hoga? Batao!",
+      "word": {
+        "en": "push",
+        "de": "schubsen",
+        "hi": "धक्का",
+        "hi_roman": "dhakka"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "चर्र-चूँ!",
+        "roman": "Charr-choon!"
+      }
+    },
+    {
+      "image": "05.svg",
+      "text": "मेहर ने सोचा। \"मुझे पता है! सबसे बड़ा पहले, फिर उससे छोटा।\" मोती झूले पर बैठा और... चर्र्र्र! रस्सी काँपने लगी। \"अरे बाप रे!\"",
+      "roman": "Mehar ne socha. \"Mujhe pata hai! Sabse bada pehle, phir usse chhota.\" Moti jhoole par baitha aur... charrrr! Rassi kaanpne lagi. \"Are baap re!\"",
+      "word": {
+        "en": "rope",
+        "de": "das Seil",
+        "hi": "रस्सी",
+        "hi_roman": "rassi"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "अरे बाप रे!",
+        "roman": "Are baap re!"
+      }
+    },
+    {
+      "image": "06.svg",
+      "text": "मोती झट से उतर गया। सब हँस पड़े, पर झूला अब भी रूठा हुआ था। मेहर उदास हो गई। \"मेरी तरकीब काम नहीं आई।\"",
+      "roman": "Moti jhat se utar gaya. Sab hans pade, par jhoola ab bhi rootha hua tha. Mehar udaas ho gayi. \"Meri tarkeeb kaam nahin aayi.\"",
+      "word": {
+        "en": "sad",
+        "de": "traurig",
+        "hi": "उदास",
+        "hi_roman": "udaas"
+      }
+    },
+    {
+      "image": "07.svg",
+      "text": "तभी मेहर ने देखा, चिंकी एक कोने में चुपचाप बैठी थी, आँखों में आँसू। \"मैं सबसे छोटी हूँ। मेरी बारी तो कभी नहीं आएगी।\"",
+      "roman": "Tabhi Mehar ne dekha, Chinki ek kone mein chupchaap baithi thi, aankhon mein aansoo. \"Main sabse chhoti hoon. Meri baari to kabhi nahin aayegi.\"",
+      "word": {
+        "en": "mouse",
+        "de": "die Maus",
+        "hi": "चुहिया",
+        "hi_roman": "chuhiya"
+      }
+    },
+    {
+      "image": "08.svg",
+      "text": "मेहर को नई तरकीब सूझी। \"सब एक लाइन में खड़े हो जाओ! और सबसे पहले चिंकी, क्योंकि धक्के में वह गिर गई थी। बाक़ी सब मिलकर दस तक गिनेंगे!\"",
+      "roman": "Mehar ko nayi tarkeeb soojhi. \"Sab ek line mein khade ho jaao! Aur sabse pehle Chinki, kyonki dhakke mein woh gir gayi thi. Baaqi sab milkar das tak ginenge!\"",
+      "word": {
+        "en": "turn",
+        "de": "an der Reihe sein",
+        "hi": "बारी",
+        "hi_roman": "baari"
+      }
+    },
+    {
+      "image": "09.svg",
+      "text": "चिंकी झूले पर बैठी। सबने गिना: \"एक, दो, तीन... दस!\" और झूला मुस्कुराया! वूऊऊश! वह चिंकी को बादलों तक झुला लाया।",
+      "roman": "Chinki jhoole par baithi. Sabne gina: \"Ek, do, teen... das!\" Aur jhoola muskuraaya! Wooosh! Woh Chinki ko baadalon tak jhula laaya.",
+      "word": {
+        "en": "ten",
+        "de": "zehn",
+        "hi": "दस",
+        "hi_roman": "das"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "एक, दो, तीन... दस!",
+        "roman": "Ek, do, teen... das!"
+      }
+    },
+    {
+      "image": "10.svg",
+      "text": "फिर चिकू, फिर मोर, फिर मेहर। किसी ने धक्का नहीं दिया। तब झूला बोला, \"तुमने इतना अच्छा इंतज़ार किया! अब सब एक साथ!\" और वह बड़ा हो गया, मोती जितना बड़ा!",
+      "roman": "Phir Chiku, phir mor, phir Mehar. Kisi ne dhakka nahin diya. Tab jhoola bola, \"Tumne itna achchha intezaar kiya! Ab sab ek saath!\" Aur woh bada ho gaya, Moti jitna bada!",
+      "word": {
+        "en": "together",
+        "de": "zusammen",
+        "hi": "साथ",
+        "hi_roman": "saath"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "अब सब एक साथ!",
+        "roman": "Ab sab ek saath!"
+      }
+    },
+    {
+      "image": "11.svg",
+      "text": "रात को मेहर बिस्तर में लेटी। उसे अब भी लग रहा था जैसे वह झूल रही हो, ऊपर-नीचे, ऊपर-नीचे... और मेहर मीठी नींद सो गई।",
+      "roman": "Raat ko Mehar bistar mein leti. Use ab bhi lag raha tha jaise woh jhool rahi ho, upar-neeche, upar-neeche... aur Mehar meethi neend so gayi.",
+      "word": {
+        "en": "goodnight",
+        "de": "gute Nacht",
+        "hi": "शुभ रात्रि",
+        "hi_roman": "shubh raatri"
+      },
+      "say": {
+        "lang": "hi",
+        "text": "ऊपर-नीचे, ऊपर-नीचे...",
+        "roman": "Upar-neeche, upar-neeche..."
+      }
+    }
+  ],
+  "moral": {
+    "hi": "अपनी बारी का इंतज़ार करो। धक्का देने से कोई जल्दी नहीं पहुँचता, बस कोई गिर जाता है। जब सब मिल-जुलकर बारी लेते हैं, तो सबको मज़ा आता है।",
+    "hi_roman": "Apni baari ka intezaar karo. Dhakka dene se koi jaldi nahin pahunchta, bas koi gir jaata hai. Jab sab mil-julkar baari lete hain, to sabko maza aata hai.",
+    "en": "Wait for your turn. Pushing doesn't get anyone there faster, it only makes someone fall. When everyone takes turns, everyone has fun.",
+    "de": "Warte, bis du dran bist. Mit Schubsen ist keiner schneller, es fällt nur jemand hin. Wenn alle sich abwechseln, haben alle Spaß."
+  },
+  "questions": [
+    {
+      "hi": "झूला क्यों रूठ गया था?",
+      "hi_roman": "Jhoola kyon rooth gaya tha?"
+    },
+    {
+      "hi": "मेहर ने सबसे पहले चिंकी को क्यों बिठाया?",
+      "hi_roman": "Mehar ne sabse pehle Chinki ko kyon bithaaya?"
+    },
+    {
+      "hi": "तुम्हें कब अपनी बारी का इंतज़ार करना पड़ता है? तब तुम क्या करते हो?",
+      "hi_roman": "Tumhein kab apni baari ka intezaar karna padta hai? Tab tum kya karte ho?"
+    }
+  ]
+}

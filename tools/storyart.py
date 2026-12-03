@@ -2722,3 +2722,257 @@ def cloud_house(x, y, s=1, roof="#9fd6ff", lit=True):
              f'<path d="M-50,-104 Q0,-150 50,-104 Q0,-118 -50,-104 Z" fill="{roof}"/>'
              '<path d="M-16,0 V-34 A16,16 0 0 1 16,-34 V0 Z" fill="#c9b6f0"/>'
              f'<circle cx="-40" cy="-56" r="11" fill="{win}"/><circle cx="40" cy="-56" r="11" fill="{win}"/>', x, y, s)
+
+
+# --- added 2026-12-03: the whispering library, the north wind and the sun, the jungle fair swing ---
+
+def _tiny_face(cx, cy, mood="happy", ink="#2c2250", r=1.0):
+    """Two dot eyes and a mouth for small talking things (books, a swing seat)."""
+    ex = 7 * r
+    if mood in ("asleep", "sleepy"):
+        eyes = "".join(f'<path d="M{cx + sx*ex - 4*r:.1f},{cy:.1f} q{4*r:.1f},{4*r:.1f} {8*r:.1f},0" fill="none" stroke="{ink}" stroke-width="{2*r:.1f}" stroke-linecap="round"/>' for sx in (-1, 1))
+    elif mood == "cross":
+        eyes = "".join(f'<circle cx="{cx + sx*ex:.1f}" cy="{cy:.1f}" r="{2.6*r:.1f}" fill="{ink}"/>'
+                       f'<path d="M{cx + sx*(ex + 5*r):.1f},{cy - 7*r:.1f} L{cx + sx*(ex - 4*r):.1f},{cy - 4*r:.1f}" stroke="{ink}" stroke-width="{2*r:.1f}" stroke-linecap="round"/>' for sx in (-1, 1))
+    else:
+        big = 3.4 if mood == "surprised" else 2.6
+        eyes = "".join(f'<circle cx="{cx + sx*ex:.1f}" cy="{cy:.1f}" r="{big*r:.1f}" fill="{ink}"/>' for sx in (-1, 1))
+    my = cy + 8 * r
+    if mood == "surprised":
+        mouth = f'<ellipse cx="{cx}" cy="{my + r:.1f}" rx="{3*r:.1f}" ry="{4*r:.1f}" fill="{ink}"/>'
+    elif mood in ("cross", "sad"):
+        mouth = f'<path d="M{cx - 6*r:.1f},{my + 3*r:.1f} Q{cx},{my - 3*r:.1f} {cx + 6*r:.1f},{my + 3*r:.1f}" fill="none" stroke="{ink}" stroke-width="{2*r:.1f}" stroke-linecap="round"/>'
+    elif mood == "laugh":
+        mouth = f'<path d="M{cx - 7*r:.1f},{my - r:.1f} Q{cx},{my + 10*r:.1f} {cx + 7*r:.1f},{my - r:.1f} Z" fill="{ink}"/>'
+    elif mood in ("asleep", "sleepy"):
+        mouth = f'<circle cx="{cx}" cy="{my + r:.1f}" r="{2*r:.1f}" fill="{ink}"/>'
+    else:
+        mouth = f'<path d="M{cx - 6*r:.1f},{my - r:.1f} Q{cx},{my + 6*r:.1f} {cx + 6*r:.1f},{my - r:.1f}" fill="none" stroke="{ink}" stroke-width="{2*r:.1f}" stroke-linecap="round"/>'
+    cheeks = "" if mood in ("cross", "sad") else "".join(
+        f'<circle cx="{cx + sx*(ex + 6*r):.1f}" cy="{cy + 6*r:.1f}" r="{3*r:.1f}" fill="#ff8fb1" opacity="0.6"/>' for sx in (-1, 1))
+    return eyes + mouth + cheeks
+
+
+def book(x, y, s=1, color="#e2445c", mood="happy", open_=False, flap=False):
+    """A talking library book. Closed: standing upright, bottom centre at (x, y), about 50*s
+    wide and 90*s tall, with a little face on its spine. open_=True: a book flying with its
+    pages spread like wings, centred at (x, y), about 120*s wide (flap=True lifts the pages).
+    mood: happy | laugh | surprised | sad | cross | asleep | None (no face)."""
+    if open_:
+        lift = -26 if flap else -10
+        p = (f'<path d="M0,0 C-20,{lift - 6} -44,{lift - 4} -60,{lift + 4} L-56,22 C-40,14 -20,14 0,24 Z" fill="{color}"/>'
+             f'<path d="M0,0 C20,{lift - 6} 44,{lift - 4} 60,{lift + 4} L56,22 C40,14 20,14 0,24 Z" fill="{color}"/>'
+             f'<path d="M0,-4 C-18,{lift - 8} -40,{lift - 6} -54,{lift} L-52,16 C-36,10 -18,10 0,18 Z" fill="#fffaf0"/>'
+             f'<path d="M0,-4 C18,{lift - 8} 40,{lift - 6} 54,{lift} L52,16 C36,10 18,10 0,18 Z" fill="#fffaf0"/>'
+             + "".join(f'<path d="M{sx*10},{lift + 12 + i*8} q{sx*16},-4 {sx*34},0" fill="none" stroke="#c9bfae" stroke-width="2"/>' for sx in (-1, 1) for i in range(3))
+             + '<path d="M0,-4 V18" stroke="#c9bfae" stroke-width="2"/>')
+        return g(p, x, y, s)
+    p = (f'<rect x="-25" y="-90" width="50" height="90" rx="5" fill="{color}"/>'
+         '<rect x="-25" y="-90" width="50" height="90" rx="5" fill="#000000" opacity="0.08"/>'
+         f'<rect x="-21" y="-86" width="42" height="82" rx="3" fill="{color}"/>'
+         '<rect x="-21" y="-78" width="42" height="5" fill="#ffd23f"/><rect x="-21" y="-16" width="42" height="5" fill="#ffd23f"/>')
+    if mood:
+        p += _tiny_face(0, -52, mood, r=1.0)
+    return g(p, x, y, s)
+
+
+def bookshelf(x, y, s=1, wood="#8a5a36", dark="#5e3a22", colors=None, faces=None):
+    """A tall wooden library shelf, base centre at (x, y), about 220*s wide and 400*s tall,
+    three rows of books. faces: a list of moods (one per book, cycled) to make them talk."""
+    colors = colors or ["#e2445c", "#3f7be8", "#ffd23f", "#4cbf6b", "#9b6ef3", "#ff9a3d", "#2bb3b1"]
+    p = [f'<rect x="-110" y="-400" width="220" height="400" rx="8" fill="{dark}"/>',
+         f'<rect x="-100" y="-390" width="200" height="380" fill="{wood}" opacity="0.55"/>']
+    k = 0
+    for row in range(3):
+        base = -270 + row * 125
+        bx = -96
+        for i in range(6):
+            w = 26 + (i * 7 + row * 5) % 10
+            h = 78 + (i * 13 + row * 7) % 22
+            c = colors[k % len(colors)]
+            p.append(f'<rect x="{bx}" y="{base - h}" width="{w}" height="{h}" rx="3" fill="{c}"/>'
+                     f'<rect x="{bx}" y="{base - h + 10}" width="{w}" height="4" fill="#ffffff" opacity="0.35"/>')
+            if faces:
+                p.append(_tiny_face(bx + w / 2, base - h / 2, faces[k % len(faces)], r=0.6))
+            bx += w + 3
+            k += 1
+        p.append(f'<rect x="-110" y="{base}" width="220" height="14" fill="{dark}"/>')
+    return g("".join(p), x, y, s)
+
+
+def story_book(x, y, s=1, hole=False, glow=False, cover="#3f7be8", pip=None):
+    """A big open picture book lying flat, centred at (x, y), about 300*s wide.
+    hole=True tears a jagged dark hole in the right page; glow=True adds a soft golden glow;
+    pip: an svg (e.g. a small dragon) drawn on the left page, in book space around (-70, 10)."""
+    p = []
+    if glow:
+        p.append('<ellipse cx="0" cy="0" rx="210" ry="120" fill="#fff3a8" opacity="0.25"/>'
+                 '<ellipse cx="0" cy="0" rx="180" ry="95" fill="#fff3a8" opacity="0.25"/>')
+    p.append(f'<path d="M-160,-60 L0,-40 L160,-60 L164,70 L0,86 L-164,70 Z" fill="{cover}"/>'
+             '<path d="M-150,-66 Q-70,-84 0,-50 L0,76 Q-70,56 -152,62 Z" fill="#fffaf0"/>'
+             '<path d="M150,-66 Q70,-84 0,-50 L0,76 Q70,56 152,62 Z" fill="#fff6e6"/>'
+             '<path d="M0,-50 V76" stroke="#d8ccb6" stroke-width="3"/>')
+    for i in range(5):
+        p.append(f'<path d="M24,{-40 + i*22} q50,-8 106,-2" fill="none" stroke="#c9bfae" stroke-width="3"/>')
+    if hole:
+        p.append('<path d="M40,-30 L66,-44 L80,-24 L108,-36 L118,-6 L100,14 L120,36 L90,48 L72,30 L50,46 L36,20 L52,0 Z" fill="#1b1640"/>'
+                 '<path d="M50,-14 L70,-22 M86,26 L104,30" stroke="#3b3470" stroke-width="3"/>')
+    if pip:
+        p.append(pip)
+    return g("".join(p), x, y, s)
+
+
+def loose_page(x, y, s=1, angle=0, glow=False):
+    """One torn-out book page, centred at (x, y), about 90*s wide, tilted by angle."""
+    halo = '<ellipse cx="0" cy="0" rx="70" ry="80" fill="#fff3a8" opacity="0.3"/>' if glow else ""
+    return g(f'<g transform="rotate({angle})">{halo}'
+             '<path d="M-44,-58 L44,-58 L44,40 L34,48 L40,58 L24,52 L16,60 L4,52 L-8,60 L-18,52 L-30,58 L-44,50 Z" fill="#fff6e6" stroke="#d8ccb6" stroke-width="2"/>'
+             + "".join(f'<path d="M-32,{-42 + i*16} h{64 - (i % 2)*14}" stroke="#c9bfae" stroke-width="3"/>' for i in range(5))
+             + '</g>', x, y, s)
+
+
+def sun(cx, cy, r=60, mood="happy", glow=True):
+    """The Sun with a warm face and rays. mood: happy | proud | laugh | surprised | sleepy."""
+    ink = "#8a4a10"
+    out = []
+    if glow:
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{r*2.0:.0f}" fill="#fff3a8" opacity="0.18"/>'
+                   f'<circle cx="{cx}" cy="{cy}" r="{r*1.55:.0f}" fill="#fff3a8" opacity="0.25"/>')
+    rays = []
+    for i in range(12):
+        a = i * math.pi / 6
+        r1, r2 = r * 1.12, r * (1.45 if i % 2 else 1.3)
+        w = r * 0.14
+        ax, ay = cx + r1 * math.cos(a), cy + r1 * math.sin(a)
+        bx, by = cx + r2 * math.cos(a), cy + r2 * math.sin(a)
+        px, py = -math.sin(a) * w, math.cos(a) * w
+        rays.append(f'M{ax + px:.1f},{ay + py:.1f} L{bx:.1f},{by:.1f} L{ax - px:.1f},{ay - py:.1f} Z')
+    out.append(f'<path d="{" ".join(rays)}" fill="#ffb627"/>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffd23f"/>'
+               f'<circle cx="{cx - r*0.25:.1f}" cy="{cy - r*0.3:.1f}" r="{r*0.45:.1f}" fill="#ffe680" opacity="0.6"/>')
+    ex, ey = r * 0.32, cy - r * 0.12
+    for sx in (-1, 1):
+        if mood in ("sleepy", "proud", "laugh"):
+            out.append(f'<path d="M{cx + sx*ex - r*0.12:.1f},{ey:.1f} Q{cx + sx*ex:.1f},{ey + (r*0.1 if mood == "sleepy" else -r*0.12):.1f} {cx + sx*ex + r*0.12:.1f},{ey:.1f}" '
+                       f'fill="none" stroke="{ink}" stroke-width="{r*0.06:.1f}" stroke-linecap="round"/>')
+        else:
+            big = 0.13 if mood == "surprised" else 0.09
+            out.append(f'<ellipse cx="{cx + sx*ex:.1f}" cy="{ey:.1f}" rx="{r*big*0.8:.1f}" ry="{r*big:.1f}" fill="{ink}"/>')
+    my = cy + r * 0.3
+    if mood == "surprised":
+        out.append(f'<ellipse cx="{cx}" cy="{my:.1f}" rx="{r*0.1:.1f}" ry="{r*0.13:.1f}" fill="{ink}"/>')
+    elif mood == "laugh":
+        out.append(f'<path d="M{cx - r*0.26:.1f},{my - r*0.06:.1f} Q{cx},{my + r*0.36:.1f} {cx + r*0.26:.1f},{my - r*0.06:.1f} Z" fill="{ink}"/>')
+    else:
+        out.append(f'<path d="M{cx - r*0.26:.1f},{my - r*0.05:.1f} Q{cx},{my + r*0.28:.1f} {cx + r*0.26:.1f},{my - r*0.05:.1f}" '
+                   f'fill="none" stroke="{ink}" stroke-width="{r*0.06:.1f}" stroke-linecap="round"/>')
+    out.append(f'<circle cx="{cx - r*0.55:.1f}" cy="{my - r*0.06:.1f}" r="{r*0.12:.1f}" fill="#ff8a5c" opacity="0.6"/>'
+               f'<circle cx="{cx + r*0.55:.1f}" cy="{my - r*0.06:.1f}" r="{r*0.12:.1f}" fill="#ff8a5c" opacity="0.6"/>')
+    return "".join(out)
+
+
+def gust(x, y, s=1, color="#ffffff", flip=False):
+    """Three curly wind lines blowing to the right from (x, y), about 160*s long."""
+    inner = (f'<g fill="none" stroke="{color}" stroke-width="7" stroke-linecap="round" opacity="0.9">'
+             '<path d="M0,0 H110 a22,22 0 1 0 -20,-26"/>'
+             '<path d="M20,30 H150 a18,18 0 1 1 -14,24"/>'
+             '<path d="M-10,60 H90"/></g>')
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def leaf(x, y, s=1, color="#e8873a", angle=0):
+    """One autumn leaf, centred at (x, y), about 34*s long."""
+    return g(f'<g transform="rotate({angle})"><path d="M-17,0 Q0,-14 17,0 Q0,14 -17,0 Z" fill="{color}"/>'
+             '<path d="M-17,0 H17" stroke="#8a4a1a" stroke-width="1.6" opacity="0.6"/></g>', x, y, s)
+
+
+def north_wind(x, y, s=1, mood="puff", flip=False, gusts=True):
+    """The North Wind: a big blue-grey cloud face, centred at (x, y), about 240*s wide,
+    blowing to the right (flip=True blows left).
+    mood: puff (cheeks full, blowing hard) | gentle (soft little breath) | sad | surprised | laugh"""
+    body, shade, ink = "#b9cbe6", "#93a9cc", "#2c3a5a"
+    blobs = [(-80, 0, 52), (-30, -40, 62), (40, -30, 58), (80, 10, 46), (0, 22, 62), (-56, 36, 44), (50, 36, 44)]
+    shape = "".join(f'<circle cx="{bx}" cy="{by}" r="{rr}"/>' for bx, by, rr in blobs)
+    p = [f'<g fill="{shade}" transform="translate(6 8)">{shape}</g><g fill="{body}">{shape}</g>',
+         '<path d="M-60,-60 q-20,-30 6,-46 M-10,-92 q4,-30 30,-28 M50,-74 q20,-26 44,-12" fill="none" stroke="#93a9cc" stroke-width="10" stroke-linecap="round"/>']
+    if mood == "puff":
+        p.append(f'<circle cx="-34" cy="18" r="26" fill="#d6e2f5"/><circle cx="40" cy="18" r="26" fill="#d6e2f5"/>'
+                 f'<path d="M-40,-20 l20,8 M42,-20 l-20,8" stroke="{ink}" stroke-width="5" stroke-linecap="round"/>'
+                 f'<circle cx="-24" cy="-6" r="6" fill="{ink}"/><circle cx="24" cy="-6" r="6" fill="{ink}"/>'
+                 f'<ellipse cx="62" cy="30" rx="11" ry="12" fill="{ink}"/><ellipse cx="62" cy="30" rx="5" ry="6" fill="#5a6a8a"/>')
+        if gusts:
+            p.append(gust(88, 14, 0.9))
+    elif mood == "gentle":
+        p.append(f'<path d="M-32,-6 q8,-8 16,0 M16,-6 q8,-8 16,0" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
+                 f'<ellipse cx="64" cy="24" rx="8" ry="6" fill="{ink}"/>'
+                 '<ellipse cx="-40" cy="16" rx="11" ry="7" fill="#ff8fb1" opacity="0.6"/><ellipse cx="40" cy="16" rx="11" ry="7" fill="#ff8fb1" opacity="0.6"/>')
+        if gusts:
+            p.append('<path d="M80,20 q30,-12 60,0 q30,12 60,0" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>')
+    elif mood == "sad":
+        p.append(f'<circle cx="-24" cy="-2" r="6" fill="{ink}"/><circle cx="24" cy="-2" r="6" fill="{ink}"/>'
+                 f'<path d="M-36,-18 L-14,-24 M36,-18 L14,-24" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
+                 f'<path d="M-14,30 Q0,18 14,30" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
+                 '<path d="M-26,10 q-5,10 0,14 q5,-4 0,-14 Z" fill="#9cdcff"/>')
+    elif mood == "surprised":
+        p.append(f'<circle cx="-24" cy="-4" r="9" fill="#ffffff"/><circle cx="24" cy="-4" r="9" fill="#ffffff"/>'
+                 f'<circle cx="-24" cy="-4" r="5" fill="{ink}"/><circle cx="24" cy="-4" r="5" fill="{ink}"/>'
+                 f'<ellipse cx="0" cy="28" rx="9" ry="12" fill="{ink}"/>')
+    else:  # laugh
+        p.append(f'<path d="M-32,-4 q8,-10 16,0 M16,-4 q8,-10 16,0" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
+                 f'<path d="M-20,16 Q0,46 20,16 Z" fill="{ink}"/><ellipse cx="0" cy="30" rx="7" ry="4" fill="#ff8d8d"/>'
+                 '<ellipse cx="-44" cy="14" rx="11" ry="7" fill="#ff8fb1" opacity="0.6"/><ellipse cx="44" cy="14" rx="11" ry="7" fill="#ff8fb1" opacity="0.6"/>')
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def banyan(x, y, s=1, color="#3f8a4a", light="#5cae5e", trunk="#7a5236"):
+    """A wide banyan tree with hanging roots, trunk base at (x, y), about 520*s wide.
+    Its long branch runs left to right at y - 300*s, from x - 200*s to x + 200*s (hang a swing there)."""
+    p = [f'<path d="M-40,0 C-30,-120 -36,-220 -20,-300 L20,-300 C36,-220 30,-120 40,0 Z" fill="{trunk}"/>',
+         f'<path d="M-210,-296 Q0,-322 210,-296 L210,-286 Q0,-306 -210,-286 Z" fill="{trunk}"/>',
+         ''.join(f'<path d="M{rx},-290 q{4 if i % 2 else -4},60 0,{80 + (i % 3)*30}" fill="none" stroke="#9a7048" stroke-width="4"/>' for i, rx in enumerate((-180, -120, 120, 170))),
+         f'<g fill="{color}"><circle cx="-180" cy="-340" r="70"/><circle cx="-90" cy="-390" r="90"/><circle cx="10" cy="-410" r="100"/>'
+         f'<circle cx="110" cy="-385" r="88"/><circle cx="195" cy="-336" r="68"/></g>',
+         f'<g fill="{light}" opacity="0.7"><circle cx="-110" cy="-410" r="40"/><circle cx="20" cy="-440" r="46"/><circle cx="130" cy="-404" r="36"/></g>']
+    return g("".join(p), x, y, s)
+
+
+def swing(x, y, s=1, rope=200, mood="happy", rider=None, width=150, color="#e2445c"):
+    """The magic jhoola: two ropes hanging from (x - width/2, y) and (x + width/2, y) to a
+    painted wooden seat rope*s below, with a face on its front.
+    mood: happy | laugh | cross | surprised | asleep | None.
+    rider: svg drawn sitting on the seat (place it at about (0, rope) in swing space)."""
+    hw = width / 2
+    p = [f'<path d="M{-hw},0 V{rope} M{hw},0 V{rope}" stroke="#c8a46a" stroke-width="6"/>',
+         ''.join(f'<path d="M{sx*hw - 4},{k} l8,10" stroke="#a8844a" stroke-width="2"/>' for sx in (-1, 1) for k in range(10, rope, 26))]
+    if rider:
+        p.append(rider)
+    p.append(f'<rect x="{-hw - 16}" y="{rope}" width="{width + 32}" height="30" rx="10" fill="{color}"/>'
+             f'<rect x="{-hw - 16}" y="{rope + 18}" width="{width + 32}" height="12" rx="6" fill="#000000" opacity="0.12"/>'
+             + ''.join(f'<circle cx="{-hw + i*(width/4):.0f}" cy="{rope + 8}" r="3" fill="#ffd23f"/>' for i in range(5)))
+    if mood:
+        p.append(_tiny_face(0, rope + 12, mood, ink="#3a1020", r=0.9))
+    return g("".join(p), x, y, s)
+
+
+def bunting(x1, x2, y, sag=30, colors=("#ef5350", "#ffd23f", "#3f7be8", "#4cbf6b", "#ff9a3d", "#9b6ef3")):
+    """A string of little triangle flags (jhandiyaan) from (x1, y) to (x2, y), sagging in the middle."""
+    n = max(4, int((x2 - x1) / 40))
+    p = [f'<path d="M{x1},{y} Q{(x1 + x2)/2},{y + 2*sag} {x2},{y}" fill="none" stroke="#8a6a4a" stroke-width="3"/>']
+    for i in range(n):
+        t = (i + 0.5) / n
+        px = x1 + (x2 - x1) * t
+        py = y + 4 * sag * t * (1 - t)
+        p.append(f'<path d="M{px - 13:.1f},{py:.1f} L{px + 13:.1f},{py:.1f} L{px:.1f},{py + 26:.1f} Z" fill="{colors[i % len(colors)]}"/>')
+    return "".join(p)
+
+
+def balloon(x, y, s=1, color="#ef5350"):
+    """A party balloon on a string, balloon centre at (x, y), string hanging about 90*s."""
+    return g(f'<path d="M0,34 q-10,30 6,56" fill="none" stroke="#6a5a4a" stroke-width="2"/>'
+             f'<ellipse cx="0" cy="0" rx="26" ry="32" fill="{color}"/><path d="M-5,32 h10 l-5,8 Z" fill="{color}"/>'
+             '<ellipse cx="-9" cy="-12" rx="6" ry="10" fill="#ffffff" opacity="0.4"/>', x, y, s)
