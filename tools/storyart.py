@@ -2327,7 +2327,7 @@ def bathtub(x, y, s=1, color="#ffffff", foam=True):
 
 def dragon(x, y, s=1, mood="happy", fire=False, flip=False, color="#5cc46a"):
     """Funki, a small chubby dragon sitting and facing right, feet at (x, y). About 200*s wide.
-    mood: happy | laugh | sad | sleepy | proud. fire=True: a puff of warm fire from his snout."""
+    mood: happy | laugh | sad | sleepy | proud | cross | surprised. fire=True: a puff of warm fire from his snout."""
     dark, belly, ink = "#3f9a55", "#f3e6a0", "#1d3a1a"
     p = [f'<path d="M-50,-30 C-110,-10 -130,-60 -100,-80 C-90,-60 -80,-40 -50,-46 Z" fill="{color}"/>',  # tail
          '<path d="M-100,-80 l-10,-18 l18,6 Z" fill="#ffb74d"/>',
@@ -2353,6 +2353,15 @@ def dragon(x, y, s=1, mood="happy", fire=False, flip=False, color="#5cc46a"):
                  f'<path d="M{ex-12},{ey-16} L{ex+10},{ey-10}" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
                  f'<path d="M74,-110 Q88,-118 102,-110" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
                  f'<path d="M{ex-2},{ey+12} q-6,12 0,16 q6,-4 0,-16 Z" fill="#9cdcff"/>')
+    elif mood == "cross":
+        p.append(f'<circle cx="{ex}" cy="{ey}" r="9" fill="#fff"/><circle cx="{ex+2}" cy="{ey+2}" r="5.5" fill="{ink}"/>'
+                 f'<path d="M{ex-12},{ey-10} L{ex+12},{ey-16}" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
+                 f'<path d="M74,-112 Q88,-120 104,-112" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 '<circle cx="114" cy="-150" r="7" fill="#c9c9d6" opacity="0.8"/><circle cx="126" cy="-162" r="5" fill="#c9c9d6" opacity="0.6"/>')
+    elif mood == "surprised":
+        p.append(f'<circle cx="{ex}" cy="{ey}" r="11" fill="#fff"/><circle cx="{ex+2}" cy="{ey}" r="5" fill="{ink}"/><circle cx="{ex+4}" cy="{ey-2}" r="1.8" fill="#fff"/>'
+                 f'<path d="M{ex-10},{ey-18} q10,-8 20,0" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 '<ellipse cx="90" cy="-112" rx="7" ry="9" fill="#7a2a2a"/>')
     else:  # sleepy
         p.append(f'<path d="M{ex-9},{ey} q9,7 18,0" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
                  f'<ellipse cx="88" cy="-112" rx="6" ry="5" fill="#7a2a2a"/>')
@@ -3533,3 +3542,89 @@ def leaf_cup(x, y, s=1, water=True):
     """A little cup folded from a leaf (dona), base at (x, y), about 60*s wide."""
     return g('<path d="M-30,-22 Q0,10 30,-22 Z" fill="#3f9a55"/><path d="M-30,-22 Q0,-14 30,-22" fill="none" stroke="#2f7a45" stroke-width="3"/>'
              + ('<ellipse cx="0" cy="-20" rx="24" ry="4" fill="#5aa8e0"/>' if water else ""), x, y, s)
+
+
+def brass_bell(x, y, s=1, color="#e8b13a", shade="#b9832a", angle=0):
+    """A shiny little bell with a red bow, base centre at (x, y). About 60*s wide."""
+    return g(f'<g transform="rotate({angle} 0 -30)"><path d="M-30,0 C-30,-30 -22,-58 0,-60 C22,-58 30,-30 30,0 Z" fill="{color}"/>'
+             f'<path d="M-34,0 H34" stroke="{shade}" stroke-width="6" stroke-linecap="round"/>'
+             f'<circle cx="0" cy="6" r="7" fill="{shade}"/>'
+             '<path d="M-14,-48 C-20,-30 -20,-14 -18,-6" fill="none" stroke="#fff6c8" stroke-width="5" stroke-linecap="round" opacity="0.8"/>'
+             '<path d="M0,-60 l-14,-10 v16 Z M0,-60 l14,-10 v16 Z" fill="#e2445c"/><circle cx="0" cy="-60" r="4" fill="#c02f45"/></g>', x, y, s)
+
+
+def treasure_heap(x, y, s=1, top=None, spill=False):
+    """A dragon's heap of shiny odds and ends (coins, spoons, bells, buttons, a crown),
+    base centre at (x, y). About 340*s wide, 200*s tall. top: extra svg drawn on the peak
+    (local coordinates, peak at (0, -190)). spill=True: bits tumbling down the sides."""
+    gold, dark = "#ffd23f", "#d49a12"
+    p = [f'<path d="M-170,0 C-140,-70 -80,-170 0,-180 C80,-170 140,-70 170,0 Z" fill="{dark}"/>',
+         f'<path d="M-150,0 C-120,-60 -70,-150 0,-162 C70,-150 120,-60 150,0 Z" fill="{gold}"/>']
+    for cx, cy in ((-110, -20), (-80, -50), (-40, -90), (10, -120), (50, -80), (90, -40), (120, -14), (-20, -40), (30, -20), (-60, -10), (70, -110), (-10, -150)):
+        p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="16" ry="9" fill="#ffe680" stroke="{dark}" stroke-width="3"/>')
+    p.append('<g transform="translate(-70 -90) rotate(-30)"><ellipse cx="0" cy="-30" rx="11" ry="15" fill="#dfe6f2" stroke="#9aa7bd" stroke-width="3"/>'
+             '<rect x="-3" y="-16" width="6" height="40" rx="3" fill="#dfe6f2" stroke="#9aa7bd" stroke-width="2"/></g>')
+    p.append('<g transform="translate(80 -70) rotate(40)"><ellipse cx="0" cy="-30" rx="11" ry="15" fill="#dfe6f2" stroke="#9aa7bd" stroke-width="3"/>'
+             '<rect x="-3" y="-16" width="6" height="40" rx="3" fill="#dfe6f2" stroke="#9aa7bd" stroke-width="2"/></g>')
+    for bx, by, c in ((-30, -60, "#3f7be8"), (40, -140, "#e2445c"), (110, -60, "#4cbf6b"), (-120, -40, "#9b6ef3")):
+        p.append(f'<circle cx="{bx}" cy="{by}" r="11" fill="{c}"/><circle cx="{bx - 3}" cy="{by - 3}" r="2" fill="#fff"/><circle cx="{bx + 3}" cy="{by + 3}" r="2" fill="#fff"/>')
+    p.append('<g transform="translate(-6 -100)"><path d="M-30,0 L-30,-30 L-15,-16 L0,-36 L15,-16 L30,-30 L30,0 Z" fill="#ffe680" stroke="#c9861a" stroke-width="3"/>'
+             '<circle cx="0" cy="-12" r="6" fill="#e2445c"/></g>')
+    p.append(sparkles([(-90, -110), (60, -170), (130, -90), (-140, -60), (20, -60)], "#ffffff", 3))
+    if spill:
+        for cx, cy, a in ((-190, -30, 20), (-210, -8, -10), (190, -40, -20), (220, -12, 30), (160, -90, 10)):
+            p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="14" ry="8" fill="#ffe680" stroke="{dark}" stroke-width="3" transform="rotate({a} {cx} {cy})"/>')
+        p.append('<path d="M-200,-60 l-10,-8 M-186,-70 l-4,-12 M206,-70 l10,-8 M190,-80 l4,-12" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>')
+    if top:
+        p.append(top)
+    return g("".join(p), x, y, s)
+
+
+def kite_friend(x, y, s=1, color="#ffd23f", trim="#ef5350", mood="happy", string=None, cut=False, angle=0):
+    """A kite with a face, for a world where kites talk. Centred at (x, y), about 110*s tall.
+    mood: as _tiny_face (happy | laugh | surprised | sad | cross | sleepy).
+    string=(x2, y2) draws its string to that point; cut=True draws a short snapped string instead."""
+    out = ""
+    if string and not cut:
+        out += f'<path d="M{x},{y + 40*s:.0f} Q{(x + string[0]) / 2 + 40:.0f},{(y + string[1]) / 2:.0f} {string[0]},{string[1]}" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.9"/>'
+    inner = (f'<path d="M0,-60 L44,0 L0,60 L-44,0 Z" fill="{color}" stroke="{trim}" stroke-width="4" stroke-linejoin="round"/>'
+             '<path d="M0,60 q-20,20 0,40 q20,20 0,40" fill="none" stroke="#ffffff" stroke-width="2.5"/>'
+             + "".join(f'<path d="M-10,{86 + i*28} l10,6 l10,-6 l-10,-6 Z" fill="{c}"/>' for i, c in enumerate(("#ef5350", "#3f7be8", "#4cbf6b")))
+             + '<ellipse cx="0" cy="-6" rx="24" ry="20" fill="#ffffff" opacity="0.35"/>'
+             + _tiny_face(0, -10, mood, "#2c2250", 1.5))
+    if cut:
+        inner += ('<path d="M0,40 q10,14 -4,26 q-10,8 2,18" fill="none" stroke="#ffffff" stroke-width="2"/>'
+                  '<path d="M-6,84 l8,4 M-2,80 l10,-2" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>')
+    return out + g(f'<g transform="rotate({angle})">{inner}</g>', x, y, s)
+
+
+def giant_turnip(x, y, s=1, buried=True, mood=None):
+    """A giant white-and-purple turnip (Rübe), its middle at ground level (x, y).
+    About 300*s wide. buried=True: only the purple top and leaves show above the soil;
+    False: the whole round root with its tail, popped out of the ground.
+    mood: None | happy | surprised | sleepy (a little face on it)."""
+    leaves = "".join(f'<path d="M0,-120 C{dx * 0.4:.0f},-180 {dx},{-230 + abs(dx) * 0.3:.0f} {dx * 1.2:.0f},{-300 + abs(dx) * 0.6:.0f} '
+                     f'C{dx * 0.6 + 30:.0f},{-260 + abs(dx) * 0.4:.0f} {dx * 0.2 + 10:.0f},-190 0,-120 Z" fill="{c}"/>'
+                     for dx, c in ((-110, "#3f9a55"), (-40, "#4cbf6b"), (40, "#3fae6a"), (110, "#4cbf6b"), (0, "#5cc46a")))
+    body = ('<path d="M0,-130 C110,-130 150,-40 130,20 C110,80 40,100 0,140 C-40,100 -110,80 -130,20 C-150,-40 -110,-130 0,-130 Z" fill="#fbf6ee"/>'
+            '<path d="M0,-130 C110,-130 150,-40 136,-10 C80,-30 -80,-30 -136,-10 C-150,-40 -110,-130 0,-130 Z" fill="#9b4fb5"/>'
+            '<path d="M-60,-100 C-80,-80 -90,-50 -88,-30" fill="none" stroke="#c98ee0" stroke-width="10" stroke-linecap="round" opacity="0.7"/>'
+            '<path d="M0,140 q6,30 -4,60" fill="none" stroke="#e8dccb" stroke-width="6" stroke-linecap="round"/>'
+            '<path d="M-60,50 q20,6 30,0 M40,70 q16,4 26,-4" fill="none" stroke="#e8dccb" stroke-width="4" stroke-linecap="round"/>')
+    face = ""
+    if mood:
+        face = _tiny_face(0, -70, mood, "#3a1f4a", 2.2)
+    if buried:
+        inner = (leaves + f'<clipPath id="turnipclip"><rect x="-200" y="-200" width="400" height="200"/></clipPath>'
+                 f'<g clip-path="url(#turnipclip)">{body}{face}</g>'
+                 '<ellipse cx="0" cy="0" rx="170" ry="22" fill="#7a5236"/><ellipse cx="0" cy="-4" rx="150" ry="12" fill="#8a6446"/>')
+    else:
+        inner = leaves + body + face
+    return g(inner, x, y, s)
+
+
+def garden_bed(y=470, color="#8a6446", grass="#4cbf6b"):
+    """Grass and a dug brown vegetable patch from y down."""
+    return (f'<rect y="{y}" width="600" height="{600 - y}" fill="{grass}"/>'
+            f'<path d="M-10,{y + 30} Q300,{y + 10} 610,{y + 30} V{y + 110} Q300,{y + 130} -10,{y + 110} Z" fill="{color}"/>'
+            + "".join(f'<path d="M{x},{y + 60} q20,-10 40,0" fill="none" stroke="#6b4a32" stroke-width="4" stroke-linecap="round"/>' for x in range(20, 600, 90)))
