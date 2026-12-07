@@ -3628,3 +3628,300 @@ def garden_bed(y=470, color="#8a6446", grass="#4cbf6b"):
     return (f'<rect y="{y}" width="600" height="{600 - y}" fill="{grass}"/>'
             f'<path d="M-10,{y + 30} Q300,{y + 10} 610,{y + 30} V{y + 110} Q300,{y + 130} -10,{y + 110} Z" fill="{color}"/>'
             + "".join(f'<path d="M{x},{y + 60} q20,-10 40,0" fill="none" stroke="#6b4a32" stroke-width="4" stroke-linecap="round"/>' for x in range(20, 600, 90)))
+
+
+# ---------------------------------------------------------------- 2026-12-07: the puddle kingdom
+
+def puddle(x, y, rx=130, ry=28, sky_color="#bfe3ff"):
+    """A round, shiny rain puddle on the ground, centred at (x, y)."""
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#5a9ad8"/>'
+            f'<ellipse cx="{x}" cy="{y - 2}" rx="{rx - 10}" ry="{ry - 7}" fill="{sky_color}" opacity="0.55"/>'
+            f'<ellipse cx="{x - rx*0.35:.0f}" cy="{y - ry*0.3:.0f}" rx="{rx*0.25:.0f}" ry="{ry*0.18:.0f}" fill="#ffffff" opacity="0.7"/>'
+            f'<ellipse cx="{x + rx*0.3:.0f}" cy="{y + 2}" rx="{rx*0.5:.0f}" ry="{ry*0.45:.0f}" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5"/>')
+
+
+def puddle_world(gid="pw"):
+    """Inside the Puddle Kingdom: green-blue water light, the shiny puddle 'ceiling'
+    far above with light falling through, reeds at the sides and a mossy floor."""
+    rays = "".join(f'<path d="M{a},40 L{a - 40},470 L{a + 40},470 L{a + 30},40 Z" fill="#e8fff4" opacity="0.10"/>' for a in (140, 300, 450))
+    reeds = "".join(f'<path d="M{rx},600 Q{rx + bend},{380 - h} {rx + bend * 2},{300 - h}" fill="none" stroke="{c}" stroke-width="10" stroke-linecap="round"/>'
+                    f'<ellipse cx="{rx + bend * 2}" cy="{316 - h}" rx="9" ry="24" fill="#8a5a36"/>'
+                    for rx, bend, h, c in ((20, 6, 0, "#3f9a55"), (50, -4, 40, "#4cbf6b"), (565, -6, 20, "#3f9a55"), (590, 4, -20, "#4cbf6b")))
+    return (f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6c8"/>'
+            f'<stop offset="1" stop-color="#2f8a7a"/></linearGradient></defs><rect width="600" height="600" fill="url(#{gid})"/>'
+            '<path d="M0,40 Q75,26 150,40 T300,40 T450,40 T600,40 V0 H0 Z" fill="#bfe3ff" opacity="0.8"/>'
+            + rays + reeds
+            + '<path d="M0,480 Q150,460 300,476 T600,470 V600 H0 Z" fill="#3f9a55"/>'
+            + '<path d="M0,500 Q160,486 320,500 T600,494 V600 H0 Z" fill="#358a4a"/>')
+
+
+def lily_pad(x, y, s=1, bloom=False):
+    """A flat round lily pad with a notch, centred at (x, y). About 160*s wide."""
+    out = ('<path d="M0,0 L-14,-22 A80,26 0 1 0 14,-22 Z" fill="#4cbf6b" transform="translate(0 22)"/>'
+           '<path d="M0,22 L-40,10 M0,22 L40,8 M0,22 L0,-2" stroke="#3f9a55" stroke-width="2.5" stroke-linecap="round"/>')
+    if bloom:
+        out += ''.join(f'<ellipse cx="50" cy="-6" rx="8" ry="18" fill="#ffb3cf" transform="rotate({a} 50 6)"/>' for a in (-50, -25, 0, 25, 50)) \
+               + '<circle cx="50" cy="4" r="6" fill="#ffd23f"/>'
+    return g(out, x, y, s)
+
+
+def rain_drum(x, y, s=1, cracked=False):
+    """The Rain Drum of the Puddle Kingdom, base centre at (x, y). About 200*s wide, 180*s tall.
+    cracked=True draws a long crack across its skin."""
+    cords = "".join(f'<path d="M{-90 + i*30},-150 L{-75 + i*30},-30" stroke="#ffd23f" stroke-width="4"/>' for i in range(7)) \
+        + "".join(f'<path d="M{-75 + i*30},-150 L{-90 + i*30},-30" stroke="#ffd23f" stroke-width="4"/>' for i in range(7))
+    p = ['<ellipse cx="0" cy="-6" rx="100" ry="14" fill="#000000" opacity="0.18"/>',
+         '<path d="M-95,-150 L-95,-26 Q0,6 95,-26 L95,-150 Z" fill="#3f7be8"/>',
+         '<clipPath id="drumside"><path d="M-95,-150 L-95,-26 Q0,6 95,-26 L95,-150 Z"/></clipPath>',
+         f'<g clip-path="url(#drumside)">{cords}</g>',
+         '<path d="M-95,-34 Q0,-2 95,-34" fill="none" stroke="#d42f3c" stroke-width="12"/>',
+         '<path d="M-95,-140 Q0,-110 95,-140" fill="none" stroke="#d42f3c" stroke-width="10"/>',
+         '<ellipse cx="0" cy="-152" rx="98" ry="30" fill="#e8f6ff" stroke="#ffd23f" stroke-width="8"/>',
+         '<ellipse cx="-30" cy="-158" rx="26" ry="8" fill="#ffffff" opacity="0.8"/>',
+         raindrop(0, -80, 14, "#bfe3ff")]
+    if cracked:
+        p.append('<path d="M-80,-158 L-50,-146 L-30,-162 L0,-144 L20,-160 L48,-146 L70,-156" fill="none" stroke="#3a2a4a" stroke-width="4" stroke-linejoin="round"/>')
+    return g("".join(p), x, y, s)
+
+
+def tiny_crown(x, y, s=1, color="#ffd23f"):
+    """A little gold crown sitting with its base centre at (x, y). About 40*s wide."""
+    return g(f'<path d="M-20,0 L-22,-24 L-10,-12 L0,-28 L10,-12 L22,-24 L20,0 Z" fill="{color}" stroke="#c9861a" stroke-width="2" stroke-linejoin="round"/>'
+             '<circle cx="0" cy="-8" r="3.5" fill="#ef5350"/>', x, y, s)
+
+
+def frog_queen(x, y, s=1, mood="happy", croak=False):
+    """The Frog Queen: Dadu the frog's shape, in a little crown and a pearl necklace."""
+    extra = ('<path d="M-22,-18 Q0,-6 22,-18" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round"/>'
+             + tiny_crown(0, -66, 0.9))
+    return g(frog(0, 0, 1, mood, croak) + extra, x, y, s)
+
+
+def toad(x, y, s=1, mood="grumpy", croak=False):
+    """Grumbel the old toad, sitting and facing us, feet at (x, y). About 150*s wide.
+    mood: grumpy | sad | happy | surprised | proud. croak=True puffs out his big throat."""
+    skin, dark, belly, ink = "#a07a46", "#7a5a32", "#ead8a6", "#2a1d10"
+    warts = "".join(f'<circle cx="{wx}" cy="{wy}" r="{r}" fill="{dark}"/>' for wx, wy, r in
+                    ((-38, -48, 4), (-22, -66, 3), (30, -60, 4), (44, -40, 3), (-48, -30, 3), (12, -70, 2.5)))
+    p = [f'<ellipse cx="-50" cy="-8" rx="30" ry="13" fill="{dark}"/><ellipse cx="50" cy="-8" rx="30" ry="13" fill="{dark}"/>',
+         f'<ellipse cx="0" cy="-40" rx="62" ry="40" fill="{skin}"/><ellipse cx="0" cy="-24" rx="38" ry="22" fill="{belly}"/>', warts,
+         f'<path d="M-22,-8 l-10,8 M22,-8 l10,8" stroke="{skin}" stroke-width="10" stroke-linecap="round"/>',
+         f'<circle cx="-28" cy="-74" r="16" fill="{skin}"/><circle cx="28" cy="-74" r="16" fill="{skin}"/>',
+         '<circle cx="-28" cy="-74" r="9" fill="#ffe680"/><circle cx="28" cy="-74" r="9" fill="#ffe680"/>',
+         f'<circle cx="-27" cy="-73" r="4.6" fill="{ink}"/><circle cx="29" cy="-73" r="4.6" fill="{ink}"/>']
+    if mood in ("grumpy", "sad"):   # heavy, sleepy-looking lids over the top of each eye
+        p.append(f'<path d="M-45,-73 A17,17 0 0 1 -11,-73 Z" fill="{skin}"/><path d="M11,-73 A17,17 0 0 1 45,-73 Z" fill="{skin}"/>'
+                 f'<path d="M-45,-73 H-11 M11,-73 H45" stroke="{dark}" stroke-width="2.5" stroke-linecap="round"/>')
+    if croak:
+        p.append('<ellipse cx="0" cy="-22" rx="30" ry="24" fill="#f2d36a" opacity="0.95"/>'
+                 f'<ellipse cx="0" cy="-50" rx="14" ry="7" fill="#7a2a2a"/>')
+    elif mood == "grumpy":
+        p.append(f'<path d="M-24,-46 Q0,-56 24,-46" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>')
+    elif mood == "sad":
+        p.append(f'<path d="M-18,-44 Q0,-54 18,-44" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 '<path d="M-36,-62 q-5,10 0,14 q5,-4 0,-14 Z M36,-62 q-5,10 0,14 q5,-4 0,-14 Z" fill="#9fd0ff"/>')
+    elif mood == "surprised":
+        p.append(f'<ellipse cx="0" cy="-48" rx="8" ry="9" fill="{ink}"/>')
+    else:   # happy / proud
+        p.append(f'<path d="M-26,-54 Q0,-34 26,-54" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>'
+                 '<ellipse cx="-42" cy="-52" rx="7" ry="4" fill="#ff8fb1" opacity="0.6"/><ellipse cx="42" cy="-52" rx="7" ry="4" fill="#ff8fb1" opacity="0.6"/>')
+    return g("".join(p), x, y, s)
+
+
+def medal(x, y, s=1):
+    """A round gold medal on a red ribbon, hanging from (x, y)."""
+    return g('<path d="M-10,0 L0,26 L10,0" fill="none" stroke="#d42f3c" stroke-width="7"/>'
+             '<circle cx="0" cy="36" r="13" fill="#ffd23f" stroke="#c9861a" stroke-width="2.5"/>'
+             + star(0, 36, 6, "#fff3a8"), x, y, s)
+
+
+# ---------------------------------------------------------------- 2026-12-07: four old musicians
+
+def _animal_mouth(cx, cy, mood, ink, r=1.0):
+    if mood == "sing":
+        return f'<ellipse cx="{cx}" cy="{cy + 3*r:.1f}" rx="{6*r:.1f}" ry="{8*r:.1f}" fill="#7a2a2a" stroke="{ink}" stroke-width="{1.5*r:.1f}"/>'
+    if mood in ("surprised", "scared"):
+        return f'<ellipse cx="{cx}" cy="{cy + 2*r:.1f}" rx="{4*r:.1f}" ry="{5*r:.1f}" fill="{ink}"/>'
+    if mood == "sad":
+        return f'<path d="M{cx - 7*r:.1f},{cy + 4*r:.1f} Q{cx},{cy - 2*r:.1f} {cx + 7*r:.1f},{cy + 4*r:.1f}" fill="none" stroke="{ink}" stroke-width="{2.4*r:.1f}" stroke-linecap="round"/>'
+    return f'<path d="M{cx - 8*r:.1f},{cy - r:.1f} Q{cx},{cy + 8*r:.1f} {cx + 8*r:.1f},{cy - r:.1f}" fill="none" stroke="{ink}" stroke-width="{2.4*r:.1f}" stroke-linecap="round"/>'
+
+
+def _animal_eye(cx, cy, mood, ink, r=1.0):
+    if mood == "sing":
+        return f'<path d="M{cx - 5*r:.1f},{cy:.1f} q{5*r:.1f},{-5*r:.1f} {10*r:.1f},0" fill="none" stroke="{ink}" stroke-width="{2.4*r:.1f}" stroke-linecap="round"/>'
+    big = 5.2 if mood in ("surprised", "scared") else 4.2
+    out = f'<circle cx="{cx}" cy="{cy}" r="{big*r:.1f}" fill="{ink}"/><circle cx="{cx + 1.3*r:.1f}" cy="{cy - 1.5*r:.1f}" r="{1.4*r:.1f}" fill="#ffffff"/>'
+    if mood == "sad":
+        out += f'<path d="M{cx - 6*r:.1f},{cy - 9*r:.1f} l{11*r:.1f},{4*r:.1f}" stroke="{ink}" stroke-width="{2*r:.1f}" stroke-linecap="round"/>'
+    return out
+
+
+def donkey(x, y, s=1, mood="happy", flip=False):
+    """Esel the old grey donkey, standing, facing right, hooves at (x, y). About 260*s wide,
+    260*s tall. mood: happy | sad | sing | surprised."""
+    fur, dark, light, ink = "#9c9aa8", "#6d6b7a", "#dcd8e2", "#2a2433"
+    droop = 40 if mood == "sad" else 0
+    p = [f'<path d="M-82,-128 C-104,-110 -104,-80 -98,-60" fill="none" stroke="{fur}" stroke-width="7" stroke-linecap="round"/>'
+         f'<ellipse cx="-98" cy="-56" rx="7" ry="12" fill="{dark}"/>']
+    for lx in (-62, -36, 34, 60):
+        p.append(f'<rect x="{lx - 9}" y="-96" width="18" height="90" rx="8" fill="{fur}"/><rect x="{lx - 10}" y="-14" width="20" height="14" rx="4" fill="{dark}"/>')
+    p += [f'<ellipse cx="0" cy="-112" rx="92" ry="46" fill="{fur}"/><ellipse cx="0" cy="-96" rx="60" ry="22" fill="{light}" opacity="0.6"/>',
+          f'<path d="M46,-140 L84,-214 L122,-196 L92,-118 Z" fill="{fur}"/>',
+          f'<path d="M50,-146 L86,-216" stroke="{dark}" stroke-width="12" stroke-linecap="round"/>']
+    ears = (f'<ellipse cx="94" cy="-262" rx="11" ry="34" fill="{fur}" transform="rotate({-15 - droop} 96 -232)"/>'
+            f'<ellipse cx="94" cy="-262" rx="5" ry="24" fill="#e8b0c0" transform="rotate({-15 - droop} 96 -232)"/>'
+            f'<ellipse cx="114" cy="-258" rx="11" ry="34" fill="{fur}" transform="rotate({20 + droop} 112 -230)"/>')
+    p += [ears, f'<ellipse cx="114" cy="-210" rx="36" ry="30" fill="{fur}"/>',
+          f'<ellipse cx="140" cy="-188" rx="26" ry="22" fill="{light}"/>',
+          f'<circle cx="150" cy="-196" r="3" fill="{dark}"/>',
+          _animal_eye(112, -218, mood, ink), _animal_mouth(142, -176, mood, ink, 0.9),
+          '<ellipse cx="122" cy="-198" rx="6" ry="4" fill="#ff8fb1" opacity="0.6"/>']
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def dog(x, y, s=1, mood="happy", flip=False):
+    """Hund the old hound, standing, facing right, paws at (x, y). About 170*s wide, 150*s tall.
+    mood: happy | sad | sing | surprised."""
+    fur, dark, light, ink = "#c8955a", "#8a5a30", "#f2dcb8", "#2a1b14"
+    tail = "M-62,-66 Q-90,-80 -86,-110" if mood != "sad" else "M-62,-62 Q-84,-50 -88,-30"
+    p = [f'<path d="{tail}" fill="none" stroke="{fur}" stroke-width="10" stroke-linecap="round"/>']
+    for lx in (-44, -24, 26, 44):
+        p.append(f'<rect x="{lx - 7}" y="-56" width="14" height="54" rx="6" fill="{fur}"/><ellipse cx="{lx + 3}" cy="-3" rx="10" ry="5" fill="{light}"/>')
+    p += [f'<ellipse cx="0" cy="-64" rx="66" ry="30" fill="{fur}"/><ellipse cx="-14" cy="-72" rx="24" ry="14" fill="{dark}" opacity="0.6"/>',
+          f'<ellipse cx="62" cy="-104" rx="32" ry="30" fill="{fur}"/>',
+          f'<ellipse cx="90" cy="-94" rx="22" ry="15" fill="{light}"/><ellipse cx="108" cy="-100" rx="7" ry="6" fill="{ink}"/>',
+          f'<ellipse cx="46" cy="-92" rx="13" ry="28" fill="{dark}" transform="rotate({10 if mood != "sad" else 2} 46 -116)"/>',
+          _animal_eye(72, -114, mood, ink), _animal_mouth(94, -84, mood, ink, 0.8),
+          '<ellipse cx="80" cy="-98" rx="5" ry="3.5" fill="#ff8fb1" opacity="0.6"/>']
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def cat(x, y, s=1, mood="happy", color="#9a9aa6"):
+    """Katze the old tabby cat, sitting and facing us, feet at (x, y). About 110*s wide, 150*s tall.
+    mood: happy | sad | sing | surprised."""
+    ink, stripe = "#2a2433", "#6d6b7a"
+    p = [f'<path d="M30,-10 C70,-10 76,-60 54,-74" fill="none" stroke="{color}" stroke-width="10" stroke-linecap="round"/>',
+         f'<ellipse cx="0" cy="-44" rx="36" ry="44" fill="{color}"/><ellipse cx="0" cy="-34" rx="20" ry="28" fill="#eceaf2"/>',
+         f'<ellipse cx="-16" cy="-4" rx="12" ry="7" fill="{color}"/><ellipse cx="16" cy="-4" rx="12" ry="7" fill="{color}"/>',
+         f'<path d="M-30,-118 L-34,-150 L-8,-130 Z M30,-118 L34,-150 L8,-130 Z" fill="{color}"/>',
+         '<path d="M-28,-124 L-30,-142 L-16,-130 Z M28,-124 L30,-142 L16,-130 Z" fill="#e8b0c0"/>',
+         f'<circle cx="0" cy="-108" r="32" fill="{color}"/>',
+         f'<path d="M-10,-138 l2,10 M0,-140 v12 M10,-138 l-2,10" stroke="{stripe}" stroke-width="3" stroke-linecap="round"/>',
+         f'<path d="M-34,-50 h12 M-34,-38 h10 M34,-50 h-12 M34,-38 h-10" stroke="{stripe}" stroke-width="4" stroke-linecap="round"/>']
+    if mood == "sing":
+        p.append(_animal_eye(-12, -112, mood, ink) + _animal_eye(12, -112, mood, ink))
+    else:
+        for ex in (-12, 12):
+            big = 7 if mood in ("surprised", "scared") else 6
+            p.append(f'<ellipse cx="{ex}" cy="-112" rx="{big}" ry="{big + 1}" fill="#b8e06a"/><ellipse cx="{ex}" cy="-112" rx="2.4" ry="{big - 1}" fill="{ink}"/>')
+        if mood == "sad":
+            p.append(f'<path d="M-20,-124 l12,4 M20,-124 l-12,4" stroke="{ink}" stroke-width="2.2" stroke-linecap="round"/>')
+    p += ['<path d="M-4,-100 L4,-100 L0,-95 Z" fill="#ff8fb1"/>',
+          _animal_mouth(0, -90, mood, ink, 0.7),
+          f'<path d="M-8,-98 l-24,-4 M-8,-95 l-24,4 M8,-98 l24,-4 M8,-95 l24,4" stroke="{ink}" stroke-width="1.2" opacity="0.6"/>',
+          '<ellipse cx="-20" cy="-98" rx="5" ry="3.5" fill="#ff8fb1" opacity="0.6"/><ellipse cx="20" cy="-98" rx="5" ry="3.5" fill="#ff8fb1" opacity="0.6"/>']
+    return g("".join(p), x, y, s)
+
+
+def rooster(x, y, s=1, mood="happy", flip=False):
+    """Hahn the old rooster, standing, facing right, feet at (x, y). About 120*s wide, 140*s tall.
+    mood: happy | sad | sing | surprised."""
+    body, dark, ink = "#c8553a", "#9a3a26", "#2a1b14"
+    p = ['<path d="M-30,-60 C-70,-110 -60,-130 -40,-120 C-48,-100 -40,-80 -24,-66 Z" fill="#2f8a6a"/>',
+         '<path d="M-30,-56 C-80,-80 -78,-108 -60,-100 C-60,-84 -46,-70 -26,-60 Z" fill="#1f5f4a"/>',
+         '<path d="M-28,-52 C-70,-50 -76,-74 -60,-74 C-54,-62 -40,-58 -26,-56 Z" fill="#3fae7a"/>',
+         '<path d="M-6,-24 L-10,0 M10,-24 L12,0 M-16,0 h12 M4,0 h14" stroke="#f2b13a" stroke-width="4" stroke-linecap="round"/>',
+         f'<ellipse cx="0" cy="-48" rx="38" ry="30" fill="{body}"/><path d="M-20,-52 Q0,-34 22,-48" fill="none" stroke="{dark}" stroke-width="5" stroke-linecap="round"/>',
+         f'<path d="M14,-66 L26,-100 L46,-94 L34,-60 Z" fill="{body}"/>',
+         f'<circle cx="36" cy="-104" r="20" fill="{body}"/>',
+         '<path d="M22,-118 q2,-14 10,-12 q2,-12 10,-8 q6,-8 10,2 q-8,8 -30,18 Z" fill="#ef3340"/>',
+         '<path d="M44,-92 q4,12 -2,16 q-8,-4 -4,-16 Z" fill="#ef3340"/>']
+    if mood == "sing":
+        p.append('<path d="M54,-108 L74,-112 L56,-102 Z M54,-100 L72,-92 L54,-96 Z" fill="#f2b13a"/>')
+        p.append(_animal_eye(40, -110, "sing", ink, 0.8))
+    else:
+        p.append('<path d="M54,-108 L70,-102 L54,-96 Z" fill="#f2b13a"/>')
+        p.append(_animal_eye(42, -110, mood, ink, 0.8))
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def robber(x, y, s=1, mood="happy", shirt="#3a3a4a", flip=False):
+    """A round, rather silly robber in a striped shirt, woolly hat and eye mask, feet at (x, y).
+    About 220*s tall. mood: happy (munching cake) | scared (arms up, running) | surprised."""
+    skin, ink = "#e8b48a", "#1d1a24"
+    stripes = "".join(f'<rect x="-50" y="{-150 + i*20}" width="100" height="9" fill="#f4f1ea"/>' for i in range(6))
+    up = mood == "scared"
+    arm = ('<path d="M-46,-120 L-74,-178 M46,-120 L74,-178" stroke="{c}" stroke-width="18" stroke-linecap="round"/>'
+           '<circle cx="-74" cy="-180" r="11" fill="{k}"/><circle cx="74" cy="-180" r="11" fill="{k}"/>') if up else \
+          ('<path d="M-46,-120 L-62,-70 M46,-120 L62,-70" stroke="{c}" stroke-width="18" stroke-linecap="round"/>'
+           '<circle cx="-62" cy="-66" r="11" fill="{k}"/><circle cx="62" cy="-66" r="11" fill="{k}"/>')
+    p = ['<path d="M-20,-50 L-24,-6 M20,-50 L24,-6" stroke="#4a4a5a" stroke-width="20" stroke-linecap="round"/>',
+         '<ellipse cx="-26" cy="-4" rx="18" ry="8" fill="#2a2433"/><ellipse cx="26" cy="-4" rx="18" ry="8" fill="#2a2433"/>',
+         arm.format(c=shirt, k=skin),
+         f'<clipPath id="robberbody"><ellipse cx="0" cy="-96" rx="52" ry="60"/></clipPath><ellipse cx="0" cy="-96" rx="52" ry="60" fill="{shirt}"/>',
+         f'<g clip-path="url(#robberbody)">{stripes}</g>',
+         f'<circle cx="0" cy="-176" r="36" fill="{skin}"/>',
+         '<path d="M-36,-182 Q-38,-222 0,-224 Q38,-222 36,-182 Z" fill="#d42f3c"/><circle cx="0" cy="-226" r="9" fill="#d42f3c"/>',
+         '<rect x="-38" y="-186" width="76" height="20" rx="9" fill="#1d1a24"/>']
+    big = 6.5 if mood in ("scared", "surprised") else 5
+    p.append(f'<circle cx="-14" cy="-176" r="{big + 2}" fill="#ffffff"/><circle cx="14" cy="-176" r="{big + 2}" fill="#ffffff"/>'
+             f'<circle cx="-14" cy="-176" r="{big - 2}" fill="{ink}"/><circle cx="14" cy="-176" r="{big - 2}" fill="{ink}"/>')
+    if mood in ("scared", "surprised"):
+        p.append(f'<ellipse cx="0" cy="-152" rx="8" ry="10" fill="{ink}"/>')
+    else:
+        p.append(f'<path d="M-12,-156 Q0,-144 12,-156" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>')
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
+
+
+def loot_sack(x, y, s=1):
+    """A bulging brown sack with a candlestick, a spoon and a little clock peeping out, base centre (x, y)."""
+    return g('<rect x="-30" y="-150" width="10" height="60" fill="#ffd23f"/><ellipse cx="-25" cy="-150" rx="14" ry="4" fill="#ffd23f"/>'
+             '<path d="M14,-150 L24,-92" stroke="#cfd6e2" stroke-width="7" stroke-linecap="round"/><ellipse cx="12" cy="-158" rx="10" ry="14" fill="#cfd6e2"/>'
+             '<circle cx="40" cy="-110" r="20" fill="#ef5350"/><circle cx="40" cy="-110" r="14" fill="#fffdf7"/><path d="M40,-110 v-9 M40,-110 h7" stroke="#2a2433" stroke-width="2.5"/>'
+             '<path d="M-60,0 C-80,-60 -60,-110 -40,-112 Q0,-96 46,-112 C70,-100 82,-50 60,0 Z" fill="#b48a5a"/>'
+             '<path d="M-40,-112 Q0,-96 46,-112" fill="none" stroke="#7a5236" stroke-width="6"/>'
+             '<path d="M-30,-40 q20,8 40,0" fill="none" stroke="#8a6446" stroke-width="3" stroke-linecap="round"/>', x, y, s)
+
+
+def music_notes(points, color="#ffffff"):
+    """Little music notes floating at the given (x, y) points."""
+    return "".join(f'<g transform="translate({nx} {ny})"><ellipse cx="0" cy="0" rx="8" ry="6" fill="{color}" transform="rotate(-20)"/>'
+                   f'<path d="M7,-2 V-30 l12,6" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round"/></g>' for nx, ny in points)
+
+
+# ---------------------------------------------------------------- 2026-12-07: Timtim the firefly
+
+def jugnu(x, y, s=1, lit=True, mood="happy", flip=False):
+    """Timtim the little firefly as a character, centred at (x, y), facing right. About 90*s long.
+    lit=False: his tail lamp is dark and grey. mood: happy | scared | surprised | sad | laugh | sleepy."""
+    tail = "#e8ff7a" if lit else "#8a8c7a"
+    p = []
+    if lit:
+        p.append('<circle cx="-26" cy="6" r="46" fill="#e8ff7a" opacity="0.16"/><circle cx="-26" cy="6" r="26" fill="#e8ff7a" opacity="0.3"/>')
+    p += ['<ellipse cx="-4" cy="-20" rx="16" ry="11" fill="#ffffff" opacity="0.75" transform="rotate(-35 -4 -20)"/>',
+          '<ellipse cx="10" cy="-22" rx="16" ry="11" fill="#ffffff" opacity="0.75" transform="rotate(25 10 -22)"/>',
+          '<ellipse cx="0" cy="0" rx="24" ry="14" fill="#5a4a7a"/>',
+          f'<ellipse cx="-26" cy="6" rx="16" ry="13" fill="{tail}"/>',
+          '<path d="M30,-14 q4,-16 14,-18 M24,-16 q-2,-16 6,-22" fill="none" stroke="#3a2f4a" stroke-width="2.2" stroke-linecap="round"/>',
+          '<circle cx="46" cy="-32" r="3" fill="#3a2f4a"/><circle cx="30" cy="-38" r="3" fill="#3a2f4a"/>',
+          '<circle cx="28" cy="-2" r="17" fill="#ffcf7a"/>',
+          _tiny_face(30, -5, {"scared": "surprised"}.get(mood, mood), "#2c2250", 0.75)]
+    if mood == "scared":
+        p.append('<path d="M14,-22 l5,4 M42,-22 l-5,4" stroke="#2c2250" stroke-width="1.6" stroke-linecap="round"/>')
+    inner = "".join(p)
+    if flip:
+        inner = f'<g transform="scale(-1 1)">{inner}</g>'
+    return g(inner, x, y, s)
