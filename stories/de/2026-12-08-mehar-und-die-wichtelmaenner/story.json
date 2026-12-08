@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-08-mehar-und-die-wichtelmaenner",
+  "book": "de",
+  "number": 14,
+  "date": "2026-12-08",
+  "title": {
+    "de": "Mehar und die Wichtelmänner",
+    "en": "Mehar and the Elves and the Shoemaker",
+    "hi": "मेहर और नन्हे मोची",
+    "hi_roman": "Mehar aur nanhe mochi"
+  },
+  "inspired_by": "Die Wichtelmänner, ein Märchen der Brüder Grimm",
+  "themes": ["friends", "stars", "nature"],
+  "learning": "Wer dir hilft, dem sag Danke, und Freundlichkeit kommt immer zurück",
+  "characters": [
+    {"name": "Schuster Hans", "who": "ein alter, lieber Schuhmacher, der nur noch Leder für ein letztes Paar Schuhe hat"},
+    {"name": "Wichtel Tipp und Wichtel Topp", "who": "zwei winzige Wichtelmänner, die heimlich in der Nacht Schuhe nähen"}
+  ],
+  "cover": "cover.svg",
+  "pages": [
+    {"image": "01.svg",
+     "text": "Mehar blätterte in ihrem alten Märchenbuch. Auf einem Bild leuchtete ein kleines Fenster. Sie tippte darauf und... HUSCH! Schon stand sie in einer winzigen, verschneiten Schusterwerkstatt.",
+     "word": {"de": "das Märchen", "en": "fairy tale", "hi": "परी-कथा", "hi_roman": "pari-katha"},
+     "say": {"lang": "de", "text": "HUSCH!"}},
+    {"image": "02.svg",
+     "text": "Am Tisch saß der alte Schuster Hans und seufzte. \"Ich habe nur noch Leder für ein einziges Paar Schuhe. Dann ist alles weg.\" Mehar wurde ganz traurig.",
+     "word": {"de": "der Schuster", "en": "shoemaker", "hi": "मोची", "hi_roman": "mochi"}},
+    {"image": "03.svg",
+     "text": "Hans schnitt das Leder zu und legte es auf den Tisch. \"Morgen nähe ich die Schuhe\", gähnte er. Dann ging er schlafen. Mehar kuschelte sich auf die Bank am Ofen.",
+     "word": {"de": "das Leder", "en": "leather", "hi": "चमड़ा", "hi_roman": "chamda"}},
+    {"image": "04.svg",
+     "text": "Am Morgen rief Hans: \"Mehar, schau nur!\" Auf dem Tisch standen fertige Schuhe, wunderschön genäht, Stich für Stich. Wer war das bloß? Was glaubst du?",
+     "word": {"de": "die Schuhe", "en": "shoes", "hi": "जूते", "hi_roman": "joote"}},
+    {"image": "05.svg",
+     "text": "Eine Dame kaufte die Schuhe und gab viel Geld dafür. Hans kaufte Leder für zwei Paar. Und am nächsten Morgen? Wieder fertig! \"Heute Nacht passen wir auf\", flüsterte Mehar.",
+     "word": {"de": "aufpassen", "en": "to watch", "hi": "ध्यान रखना", "hi_roman": "dhyaan rakhna"}},
+    {"image": "06.svg",
+     "text": "Um Mitternacht versteckten sie sich hinter dem Vorhang. Da huschten zwei winzige Wichtel herein! Tipp und Topp. Sie hämmerten und nähten: \"Stich, stich, klopf, klopf, fertig ist der Schuh!\"",
+     "word": {"de": "der Wichtel", "en": "elf", "hi": "बौना", "hi_roman": "bauna"},
+     "say": {"lang": "de", "text": "Stich, stich, klopf, klopf, fertig ist der Schuh!"}},
+    {"image": "07.svg",
+     "text": "Da kitzelte der Staub Mehar an der Nase. \"Ha... ha... HATSCHI!\" Die Wichtel erstarrten. Oh nein! Mehar hielt die Luft an. Doch die beiden lauschten nur kurz und nähten weiter.",
+     "word": {"de": "niesen", "en": "to sneeze", "hi": "छींकना", "hi_roman": "chheenkna"},
+     "say": {"lang": "de", "text": "Ha... ha... HATSCHI!"}},
+    {"image": "08.svg",
+     "text": "Mehar sah genauer hin. Die Wichtel hatten nur dünne, zerrissene Hemdchen an und liefen barfuß. Sie zitterten vor Kälte! \"Die helfen uns jede Nacht\", flüsterte Mehar, \"und frieren dabei.\"",
+     "word": {"de": "frieren", "en": "to be cold", "hi": "ठिठुरना", "hi_roman": "thithurna"}},
+    {"image": "09.svg",
+     "text": "Mehar hatte eine Idee: \"Wir sagen Danke!\" Sie nähten winzige rote Jäckchen und grüne Höschen und strickten Mützchen. Und Hans? Der machte das kleinste Paar Schuhe seines Lebens.",
+     "word": {"de": "danke", "en": "thank you", "hi": "धन्यवाद", "hi_roman": "dhanyavaad"}},
+    {"image": "10.svg",
+     "text": "In der Nacht fanden Tipp und Topp die Geschenke. Was glaubst du, was sie taten? Sie zogen alles an, sprangen auf den Tisch und tanzten und sangen: \"Warm und fein, so soll es sein!\"",
+     "word": {"de": "tanzen", "en": "to dance", "hi": "नाचना", "hi_roman": "naachna"},
+     "say": {"lang": "de", "text": "Warm und fein, so soll es sein!"}},
+    {"image": "11.svg",
+     "text": "Dann winkten sie und hüpften durchs Fenster in den Schnee. Auf dem Tisch lag ein Zettelchen: \"Danke! Jetzt kannst du es wieder allein.\" Und von da an ging es Hans gut.",
+     "word": {"de": "der Schnee", "en": "snow", "hi": "बर्फ़", "hi_roman": "barf"}},
+    {"image": "12.svg",
+     "text": "Mehar schlüpfte zurück durch das Bild in ihr Bett. Neben ihrem Kissen stand ein winziger roter Schuh. Sie lächelte, gähnte und schlief ein. Gute Nacht, Tipp und Topp!",
+     "word": {"de": "gute Nacht", "en": "goodnight", "hi": "शुभ रात्रि", "hi_roman": "shubh raatri"}}
+  ],
+  "moral": {
+    "de": "Wenn jemand dir hilft, dann sag Danke, auch mit einer kleinen Tat. Die Wichtel halfen Hans, und Hans und Mehar halfen den Wichteln. So kommt Freundlichkeit immer wieder zurück.",
+    "en": "When someone helps you, say thank you, even with a small kind deed. The elves helped Hans, and Hans and Mehar helped the elves. That's how kindness keeps coming back around.",
+    "hi": "जब कोई तुम्हारी मदद करे, तो धन्यवाद कहो, चाहे एक छोटे-से काम से ही। नन्हे मोचियों ने हान्स की मदद की, और हान्स और मेहर ने उनकी। ऐसे ही भलाई घूमकर लौट आती है।",
+    "hi_roman": "Jab koi tumhaari madad kare, to dhanyavaad kaho, chaahe ek chhote-se kaam se hi. Nanhe mochiyon ne Hans ki madad ki, aur Hans aur Mehar ne unki. Aise hi bhalaai ghoomkar laut aati hai."
+  },
+  "questions": [
+    {"de": "Wer hat in der Nacht die Schuhe genäht? Hast du es vorher erraten?"},
+    {"de": "Warum haben Mehar und Hans den Wichteln Kleider genäht?"},
+    {"de": "Wer hat dir heute geholfen? Wie kannst du morgen Danke sagen?"}
+  ]
+}
