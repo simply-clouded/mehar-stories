@@ -5,6 +5,7 @@ and no photo files slipped into the repository.
 The shelf holds three books (stories/index.json "books"): English (en), German (de) and
 Hindi (hi). Each story lives in stories/<book>/<id>/ and is written in its book's language."""
 import json, os, sys
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ("en", "de", "hi")
@@ -70,6 +71,27 @@ for book in books:
         if os.path.isdir(os.path.join(ROOT, "stories", L, name)) and name not in book.get("stories", []):
             problems.append(f"{L}/{name}: folder is not listed in stories/index.json")
 
+# The comics: every page is there, is a sound SVG, and has its words in all three languages.
+issues = 0
+for comic in index.get("comics", []):
+    for issue in comic.get("issues", []):
+        issues += 1
+        folder = os.path.join(ROOT, "comics", comic["id"], issue["id"])
+        where = f"comics/{comic['id']}/{issue['id']}"
+        if not all(issue.get("title", {}).get(l) for l in LANGS):
+            problems.append(f"{where}: title needs en, de and hi")
+        for name in ["cover.svg", "cover-art.svg"] + [f"{n:02d}.svg" for n in range(1, issue["pages"] + 1)]:
+            path = os.path.join(folder, name)
+            if not os.path.exists(path):
+                problems.append(f"{where}: {name} not found"); continue
+            try:
+                svg = ET.parse(path)
+            except ET.ParseError as e:
+                problems.append(f"{where}: {name} is broken ({e})"); continue
+            shown = [t.get("lang") for t in svg.iter("{http://www.w3.org/2000/svg}text")]
+            if len({shown.count(l) for l in LANGS}) != 1:
+                problems.append(f"{where}: {name} is missing words in one language")
+
 for dirpath, dirs, files in os.walk(ROOT):
     dirs[:] = [d for d in dirs if d not in (".git", "private", "node_modules")]
     for f in files:
@@ -78,4 +100,4 @@ for dirpath, dirs, files in os.walk(ROOT):
 
 if problems:
     print("\n".join(problems)); sys.exit(1)
-print(f"All {total} stories in {len(books)} books look good.")
+print(f"All {total} stories in {len(books)} books and {issues} comic(s) look good.")

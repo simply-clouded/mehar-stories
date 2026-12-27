@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141743'/%3E%3Cpath d='M40 12a22 22 0 1 0 12 36A18 18 0 1 1 40 12z' fill='%23ffe9a8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Bangers&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   /* A picture book on a night sky: two-page spreads on wide screens, one page on phones */
@@ -161,6 +161,9 @@ body {
 .bigbook .bb-pic img { width: 100%; height: 100%; object-fit: cover; }
 .bigbook .bb-pic .moonie { width: 60px; height: 60px; }
 .bigbook .bb-sub { font: 700 0.95rem/1.2 var(--round); }
+.comicbook .bb-title { font-family: Bangers, var(--round); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.04em; color: #ffdf4d; text-shadow: 3px 3px 0 #1b1030; }
+.comicbook .bb-pic { position: relative; }
+.comicbook .bb-pic img { position: absolute; inset: 0; object-position: 50% 68%; }
 .book-card.big:hover .bigbook, .book-card.big:focus-visible .bigbook { transform: rotate(0) translateY(-6px); }
 .book-card .tonight-t { max-width: 210px; text-align: center; color: var(--moon); }
 .crumbs { width: 100%; max-width: 980px; }
@@ -188,14 +191,16 @@ body {
 #stage.nolib { overflow-y: auto; height: calc(100vh - 90px); display: flex; flex-direction: column; gap: 16px; }
 #stage.nolib .page { position: relative; flex: 0 0 auto; }
 
+@media (max-width: 990px) { .books-row { max-width: 540px; align-self: center; } }
 @media (max-width: 560px) {
   #controls { font-size: 0.84rem; gap: 5px; }
   .label-long { display: none; }
   .tonight .info { align-items: center; text-align: center; }
   .readbtn { align-self: center; }
   .book-card .mini { width: 104px; }
-  .books-row { gap: 10px; flex-wrap: nowrap; padding: 18px 0 0; }
-  .book-card.big { width: calc((100vw - 52px) / 3); }
+  .books-row { gap: 14px 12px; padding: 18px 0 0; }
+  .book-card.big { width: min(150px, calc((100vw - 60px) / 2)); }
+  .comicbook .bb-title { font-size: 1.3rem; text-shadow: 2px 2px 0 #1b1030; }
   .bigbook { width: 100%; padding: 8px 6px 8px 12px; gap: 4px; border-radius: 4px 10px 10px 4px; }
   .bigbook .bb-lang { font-size: 0.55rem; letter-spacing: 0.12em; }
   .bigbook .bb-title { font-size: 0.85rem; }
@@ -555,6 +560,18 @@ body {
           h("div", { class: "bb-sub" }, b.subtitle)),
         h("div", { class: "meta" }, T[b.lang].count(list.length)),
         latest ? h("div", { class: "meta tonight-t" }, "🌙 " + txt(latest.title, b.lang)) : null));
+    });
+    // comics stand on the same shelf but open in their own reader, comic.html
+    (library.comics || []).forEach(c => {
+      const issue = c.issues[c.issues.length - 1];
+      row.append(h("a", { class: "book-card big", href: "comic.html#" + c.id + "/" + issue.id, "aria-label": c.title + ", comic book" },
+        h("div", { class: "bigbook comicbook", style: `--bc: ${c.color}; --tilt: 2deg` },
+          h("div", { class: "bb-lang" }, "Comic"),
+          h("div", { class: "bb-title" }, c.title),
+          h("div", { class: "bb-pic" }, h("img", { src: "comics/" + c.id + "/" + issue.id + "/cover-art.svg", alt: "", loading: "lazy" })),
+          h("div", { class: "bb-sub" }, c.subtitle)),
+        h("div", { class: "meta" }, c.issues.length + (c.issues.length === 1 ? " comic" : " comics")),
+        h("div", { class: "meta tonight-t" }, "💥 " + issue.title.en)));
     });
     shelf.append(h("div", { class: "shelf-wrap" }, row));
     shelf.append(h("p", { class: "shelf-foot" }, "English · Deutsch · हिंदी: a new story in every book, every night."));
