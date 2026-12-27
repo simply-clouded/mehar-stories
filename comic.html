@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Mehar</title>
+<meta name="description" content="A comic book with very few words and one small superhero.">
+<!-- A child's picture book: ask search engines not to list it. -->
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#2a1763">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z' fill='%23ffc928' stroke='%231b1030' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bangers&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #1b1030; --round: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background-color: #2a1763;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 24%, transparent 26%), radial-gradient(ellipse at 50% 40%, #6b3fd1 0%, #2a1763 78%);
+  background-size: 22px 22px, 100% 100%;
+  color: #fff; font: 700 0.95rem/1 var(--round); overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+#app { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 10px 10px max(10px, env(safe-area-inset-bottom)); }
+#stage { position: relative; }
+#loading { font-size: 1.1rem; opacity: 0.8; text-align: center; }
+.page { background: #fff; overflow: hidden; }
+.page svg.comic-art { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.page.back { background: #ffdf4d; color: var(--ink); }
+.page.back > div { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2em; text-align: center; padding: 1.5em; }
+.page.back svg { width: 34%; }
+.page.back p { margin: 0; font: 800 1.5rem/1.25 var(--round); }
+.page.back a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.3em; border: 4px solid var(--ink); border-radius: 999px; background: #ff3f4f; color: #fff; text-decoration: none; font: 800 1.05rem/1 var(--round); }
+
+#controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4em; min-width: 44px; min-height: 44px; padding: 0 0.95em; border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 var(--ink); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn:focus-visible, .page.back a:focus-visible { outline: 3px solid #37b6f0; outline-offset: 2px; }
+.btn[aria-pressed="true"] { background: #ffdf4d; }
+.btn svg { width: 1.2em; height: 1.2em; }
+.langs { display: inline-flex; gap: 4px; }
+.langs .btn { padding: 0 0.6em; }
+#pageinfo { min-width: 4.4em; text-align: center; opacity: 0.85; }
+
+#stage.nolib { overflow-y: auto; height: calc(100vh - 90px); display: flex; flex-direction: column; gap: 14px; }
+#stage.nolib .page { flex: 0 0 auto; }
+
+/* ---------------- the panels come alive ----------------
+   body.anim is set by the script; without it, or with reduced motion, every panel simply shows. */
+.anim .page:not(.on) .panel { opacity: 0; }
+.anim .page.on .panel { animation: panel-in 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both; animation-delay: calc(var(--i) * 0.65s + 0.1s); }
+.anim .page.on .pop { animation: pop-in 0.45s cubic-bezier(0.2, 1.9, 0.4, 1) both; animation-delay: calc(var(--i, 0) * 0.65s + 0.5s); }
+@keyframes panel-in { from { opacity: 0; transform: scale(0.86) rotate(-1.5deg); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.2) rotate(-10deg); } to { opacity: 1; transform: none; } }
+.anim .page.on .bob { animation: bob 2.6s ease-in-out infinite; }
+.anim .page.on .hop { animation: hop 0.75s ease-in-out infinite; }
+.anim .page.on .shake { animation: shake 0.28s linear infinite; }
+.anim .page.on .pulse { animation: pulse 1.1s ease-in-out infinite; }
+.anim .page.on .sway { animation: sway 1.7s ease-in-out infinite; }
+.anim .page.on .teeter { animation: teeter 1s ease-in-out infinite; }
+.anim .page.on .tumble { animation: tumble 1.8s ease-in-out infinite; }
+.anim .page.on .swirl { animation: swirl 1.2s ease-in-out infinite; }
+.anim .page.on .spin { animation: spin 70s linear infinite; }
+.anim .page.on .flicker { animation: flicker 0.36s steps(2) infinite; }
+.anim .page.on .twinkle { animation: twinkle 1.5s ease-in-out infinite; }
+.anim .page.on .rush { animation: rush 0.7s linear infinite; }
+.anim .page.on .drip { animation: drip 1.7s ease-in infinite; }
+.anim .page.on .drop { animation: drop 3s linear infinite; }
+@keyframes bob { 50% { transform: translateY(-16px); } }
+@keyframes hop { 50% { transform: translateY(-22px); } }
+@keyframes shake { 25% { transform: translate(5px, -4px); } 50% { transform: translate(-5px, 3px); } 75% { transform: translate(3px, 5px); } }
+@keyframes pulse { 50% { transform: scale(1.06) rotate(1.2deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes teeter { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+@keyframes tumble { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg) translateY(-14px); } }
+@keyframes swirl { 0%, 100% { transform: translateY(70px) scaleX(0.85); } 50% { transform: translateY(-90px) scaleX(1.08); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes flicker { 50% { transform: scale(1.05) rotate(2deg); } }
+@keyframes twinkle { 50% { transform: scale(0.35) rotate(40deg); opacity: 0.5; } }
+@keyframes rush { from { transform: translateX(170px); opacity: 0; } 25%, 75% { opacity: 1; } to { transform: translateX(-170px); opacity: 0; } }
+@keyframes drip { 0% { transform: scale(0.2); } 35% { transform: none; } 100% { transform: translateY(260px); opacity: 0.2; } }
+@keyframes drop { from { transform: translateY(-160px); } to { transform: translateY(620px); } }
+
+@media (max-width: 560px) {
+  body { font-size: 0.86rem; }
+  .btn { min-width: 40px; padding: 0 0.4em; }
+  .langs .btn { padding: 0 0.3em; }
+  .wide { display: none; }
+  #controls { gap: 6px 4px; }
+  #pageinfo { min-width: 3em; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><p id="loading">Opening the comic…</p></div>
+  <nav id="controls" aria-label="Comic controls">
+    <a class="btn" href="./#shelf" aria-label="Back to the bookshelf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M9 19V5M14 19l3-14 4 1-3 14z"/><path d="M3 19h18"/></svg>
+      <span class="wide">All books</span></a>
+    <button class="btn" id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="pageinfo" aria-live="polite"></span>
+    <button class="btn" id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="langs" role="group" aria-label="Language">
+      <button class="btn" type="button" data-setlang="en" aria-label="English">EN</button>
+      <button class="btn" type="button" data-setlang="de" aria-label="Deutsch">DE</button>
+      <button class="btn" type="button" data-setlang="hi" lang="hi" aria-label="हिंदी">हिं</button>
+    </span>
+    <button class="btn" id="sound" type="button" aria-pressed="false" aria-label="Sounds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <span class="wide">Sounds</span></button>
+  </nav>
+</div>
+<script src="lib/page-flip.js"></script>
+<script>
+(function () {
+  "use strict";
+  const stage = document.getElementById("stage"), info = document.getElementById("pageinfo");
+  const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced) document.body.classList.add("anim");
+  const RATIO = 1000 / 1400;
+  const END = { en: ["The hero needs her sleep.", "Back to the bookshelf"], de: ["Auch Heldinnen müssen schlafen.", "Zurück zum Bücherregal"], hi: ["अब हीरो के सोने का समय है।", "किताबों की ओर वापस"] };
+  let art = [], pages = [], flip = null, at = 0, base = "", route = "", lang = "en", timers = [];
+  try { lang = localStorage.getItem("comic-lang") || "en"; } catch (e) {}
+  if (!END[lang]) lang = "en";
+
+  /* ---------------- sounds, made live in the browser ---------------- */
+  const snd = {
+    on: false, ctx: null,
+    async toggle() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!this.ctx) {
+        this.ctx = new AC();
+        this.out = this.ctx.createGain(); this.out.gain.value = 0.5; this.out.connect(this.ctx.destination);
+        const n = this.ctx.sampleRate; this.noise = this.ctx.createBuffer(1, n, n);
+        const d = this.noise.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (this.ctx.state === "suspended") await this.ctx.resume();
+      this.on = !this.on;
+    },
+    env(t, peak, len) {
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      g.connect(this.out); return g;
+    },
+    tone(type, f0, f1, len, peak, wait) {
+      const t = this.ctx.currentTime + (wait || 0), o = this.ctx.createOscillator();
+      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+      o.connect(this.env(t, peak, len)); o.start(t); o.stop(t + len + 0.05);
+    },
+    hiss(f0, f1, len, peak, q) {
+      const t = this.ctx.currentTime, s = this.ctx.createBufferSource(), b = this.ctx.createBiquadFilter();
+      s.buffer = this.noise; s.loop = true; b.type = "bandpass"; b.Q.value = q || 1;
+      b.frequency.setValueAtTime(f0, t); b.frequency.exponentialRampToValueAtTime(f1, t + len);
+      s.connect(b); b.connect(this.env(t, peak, len)); s.start(t); s.stop(t + len + 0.05);
+    },
+    play(name) {
+      if (!this.on) return;
+      const n = (f, w, l) => this.tone("triangle", f, f, l || 0.3, 0.35, w);
+      switch (name) {
+        case "boom": this.tone("sine", 130, 34, 0.8, 0.9); this.hiss(300, 60, 0.5, 0.5); break;
+        case "roar": this.tone("sawtooth", 150, 60, 0.9, 0.28); this.hiss(500, 160, 0.9, 0.5, 2); break;
+        case "whoosh": this.hiss(300, 2600, 0.7, 0.5, 1.5); break;
+        case "plink": this.tone("sine", 1700, 1500, 0.25, 0.4); this.tone("sine", 2300, 2000, 0.2, 0.25, 0.16); break;
+        case "click": this.tone("square", 1200, 700, 0.06, 0.25); n(1320, 0.08, 0.5); break;
+        case "zing": [660, 880, 1108, 1320, 1760].forEach((f, i) => n(f, i * 0.07, 0.4)); break;
+        case "pop": this.tone("sine", 240, 1100, 0.13, 0.8); this.hiss(900, 3000, 0.12, 0.3); break;
+        case "boing": this.tone("triangle", 180, 420, 0.35, 0.5); this.tone("triangle", 420, 200, 0.3, 0.35, 0.3); break;
+        case "sniff": this.hiss(1800, 2600, 0.18, 0.12, 3); setTimeout(() => this.on && this.hiss(1800, 2800, 0.24, 0.12, 3), 380); break;
+        case "slurp": this.tone("sine", 260, 900, 0.5, 0.4); this.hiss(500, 1800, 0.5, 0.2, 4); break;
+        case "fanfare": [[523, 0], [523, 0.14], [523, 0.28], [784, 0.42, 0.7], [659, 0.42, 0.7]].forEach(a => n(...a)); break;
+        case "lull": [[784, 0], [659, 0.4], [523, 0.8, 1]].forEach(a => n(...a)); break;
+      }
+    }
+  };
+
+  /* ---------------- pages ---------------- */
+  function node(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem("comic-lang", l); } catch (e) {}
+    document.documentElement.lang = l;
+    document.querySelectorAll("svg.comic-art").forEach(s => s.setAttribute("data-lang", l));
+    document.querySelectorAll("[data-setlang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
+    document.querySelectorAll(".page.back p").forEach(p => p.textContent = END[l][0]);
+    document.querySelectorAll(".page.back a").forEach(a => a.textContent = END[l][1]);
+  }
+  function build() {
+    const list = art.map(svg => { const p = document.createElement("div"); p.className = "page"; p.append(node(svg)); return p; });
+    const back = node('<div class="page back"><div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#fff" stroke="#1b1030" stroke-width="4" stroke-linejoin="round"/></svg><p></p><a href="./#shelf"></a></div></div>');
+    list.push(back);
+    list[0].dataset.density = back.dataset.density = "hard";
+    return list;
+  }
+  function spread() { return window.innerWidth >= 820 && window.innerWidth > window.innerHeight; }
+  function geometry() {
+    const availH = window.innerHeight - document.getElementById("controls").offsetHeight - 36, two = spread();
+    let hgt = Math.min(availH, 1100), w = hgt * RATIO;
+    const maxW = two ? (window.innerWidth - 40) / 2 : window.innerWidth - 20;
+    if (w > maxW) { w = maxW; hgt = w / RATIO; }
+    return { w: Math.floor(w), h: Math.floor(hgt), two };
+  }
+  function visible() { return spread() && at > 0 && at < pages.length - 1 ? [at, at + 1] : [at]; }
+  function show(i) {
+    at = i;
+    const now = visible();
+    timers.forEach(clearTimeout); timers = [];
+    let wait = 0;
+    pages.forEach((p, k) => {
+      const on = now.includes(k), svg = p.querySelector("svg.comic-art");
+      if (on && !p.classList.contains("on")) {
+        // on a two-page spread the right-hand page waits for the left one to finish
+        const panels = p.querySelectorAll(".panel");
+        panels.forEach((el, n) => el.style.setProperty("--i", n + wait));
+        panels.forEach((el, n) => { if (el.dataset.sound) timers.push(setTimeout(() => snd.play(el.dataset.sound), reduced ? 0 : (n + wait) * 650 + 480)); });
+        wait += panels.length;
+      }
+      p.classList.toggle("on", on);
+      if (svg && svg.pauseAnimations) { if (on && !reduced) svg.unpauseAnimations(); else svg.pauseAnimations(); }
+    });
+    const total = pages.length - 2;
+    info.textContent = i === 0 ? "★" : i >= pages.length - 1 ? "★" : (now.length > 1 ? now.join("–") : i) + " / " + total;
+    document.getElementById("prev").disabled = i === 0;
+    history.replaceState(null, "", "#" + route + (i ? "/" + i : ""));
+  }
+  function open(start) {
+    if (flip) { try { flip.destroy(); } catch (e) {} flip = null; }
+    stage.innerHTML = ""; stage.className = "";
+    const geo = geometry(), block = document.createElement("div");
+    pages = build();
+    pages.forEach(p => block.append(p));
+    stage.style.width = (geo.two ? 2 : 1) * geo.w + "px";
+    stage.append(block);
+    setLang(lang);
+    start = Math.max(0, Math.min(pages.length - 1, start || 0));
+    if (geo.two && start > 0 && start % 2 === 0) start--;   // spreads start on odd pages
+    if (!window.St || !St.PageFlip) {
+      stage.classList.add("nolib");
+      pages.forEach(p => { p.style.width = geo.w + "px"; p.style.height = geo.h + "px"; p.classList.add("on"); });
+      return;
+    }
+    flip = new St.PageFlip(block, {
+      width: geo.w, height: geo.h, size: "fixed", showCover: true, usePortrait: true, autoSize: true,
+      drawShadow: true, maxShadowOpacity: 0.35, flippingTime: reduced ? 200 : 700, mobileScrollSupport: false, startPage: start
+    });
+    flip.loadFromHTML(pages);
+    flip.on("flip", e => show(e.data));
+    show(start);
+  }
+
+  document.getElementById("prev").addEventListener("click", () => flip && flip.flipPrev());
+  document.getElementById("next").addEventListener("click", () => flip && flip.flipNext());
+  document.querySelectorAll("[data-setlang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setlang)));
+  const sb = document.getElementById("sound");
+  sb.addEventListener("click", async () => {
+    try { await snd.toggle(); } catch (e) { sb.disabled = true; return; }
+    sb.setAttribute("aria-pressed", String(snd.on));
+    snd.play("pop");
+  });
+  document.addEventListener("keydown", e => {
+    if (!flip) return;
+    if (e.key === "ArrowRight") { flip.flipNext(); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { flip.flipPrev(); e.preventDefault(); }
+    if (e.key === "Escape") location.href = "./#shelf";
+  });
+  let rt, seen = window.innerWidth + "x" + window.innerHeight;
+  window.addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { const s = window.innerWidth + "x" + window.innerHeight; if (s !== seen && art.length) { seen = s; open(at); } }, 250);
+  });
+
+  (async function boot() {
+    try {
+      const comics = (await (await fetch("stories/index.json", { cache: "no-cache" })).json()).comics;
+      const want = decodeURIComponent(location.hash.slice(1)).split("/");
+      const comic = comics.find(c => c.id === want[0]) || comics[0];
+      const issue = comic.issues.find(i => i.id === want[1]) || comic.issues[comic.issues.length - 1];
+      route = comic.id + "/" + issue.id; base = "comics/" + route + "/";
+      document.title = issue.title.en;
+      const files = ["cover.svg"];
+      for (let n = 1; n <= issue.pages; n++) files.push(String(n).padStart(2, "0") + ".svg");
+      art = await Promise.all(files.map(async f => { const r = await fetch(base + f, { cache: "no-cache" }); if (!r.ok) throw new Error(f); return r.text(); }));
+      open(parseInt(want[2] || "0", 10) || 0);
+    } catch (e) {
+      stage.innerHTML = '<p id="loading">The comic could not be opened. Please try again in a moment.</p>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>

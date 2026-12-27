@@ -33,6 +33,23 @@ Each book and story has its own link, for example `…/#de` for the German book 
 
 To publish the nightly stories, see [PUBLISHING.md](PUBLISHING.md).
 
+## The comics
+
+A fourth book on the shelf, **Super Mehar**, is a comic with very few words: her white
+hair clip turns into a star and she becomes a superhero. It opens in its own reader,
+`comic.html`, where the panels pop in one by one, her cape flutters and the sound words
+shake. The words can be switched between English, Deutsch and हिंदी, and a Sounds button
+adds booms and whooshes. Comics are not part of the nightly stories.
+
+- `comics/<comic>/<issue>/`: one issue. `cover.svg`, `cover-art.svg` (no title, for the
+  shelf) and `01.svg`, `02.svg`..., all drawn by its `make_art.py`.
+- `stories/index.json`, `comics`: the list of comics and their issues.
+- `tools/comicart.py`: the inked drawing kit: `hero(pose=, face=, suit=)`, `dino()`, `Page.panel()`,
+  `sfx()` for sound words and `bubble()` for speech.
+
+To make a new issue, copy an issue folder, change its `make_art.py`, run it, and add the
+issue to `stories/index.json`.
+
 ## Privacy
 
 This is a public site about a young child, so it is careful by design:

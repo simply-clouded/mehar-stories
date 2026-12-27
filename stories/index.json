@@ -3,7 +3,7 @@
     "title_en": "Goodnight, Mehar",
     "title_de": "Gute Nacht, Mehar",
     "title_hi": "शुभ रात्रि, मेहर",
-    "tagline": "three books, a new story in each every night"
+    "tagline": "three books with a new story every night, and a comic"
   },
   "books": [
     {
@@ -74,6 +74,27 @@
         "2026-12-06-mehar-aur-patangon-ka-mela",
         "2026-12-07-mehar-aur-darpok-jugnu",
         "2026-12-08-mehar-aur-gubbaaron-ka-shahar"
+      ]
+    }
+  ],
+  "comics": [
+    {
+      "id": "super-mehar",
+      "title": "Super Mehar",
+      "subtitle": "Comic · EN · DE · हिंदी",
+      "color": "#7b3fe4",
+      "issues": [
+        {
+          "id": "01-the-big-stomp",
+          "number": 1,
+          "date": "2026-12-27",
+          "pages": 10,
+          "title": {
+            "en": "Super Mehar and the Big Stomp",
+            "de": "Super Mehar und das große Stampfen",
+            "hi": "सुपर मेहर और बड़ी धम-धम"
+          }
+        }
       ]
     }
   ]
